@@ -4895,7 +4895,7 @@ Astragalus polyacanthus,medicinal,Used in traditional medicine (Kew). Not a surv
 Astragalus praelongus,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Astragalus preussii,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
 Astragalus pro,toxic,,"Some parts are poisonous. A food use is recorded by PFAF, but it is not safe to rely on.",,PFAF,Plantae,,1
-Astragalus propinquus,toxic,,Some parts are poisonous.,,PFAF,Plantae,,1
+Astragalus propinquus,toxic,,Some parts are poisonous.,,PFAF; Wikipedia/Commons,Plantae,5345203,2
 Astragalus pterocarpus,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
 Astragalus pubentissimus,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
 Astragalus purshii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -12337,7 +12337,7 @@ Curcuma inodora,medicinal,Used in traditional medicine (Kew). Not a survival foo
 Curcuma involucrata,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Curcuma kwangsiensis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Curcuma leucorrhiza,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
-Curcuma longa,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal,Kew; Wikipedia/Commons,Plantae,2757624,2
+Curcuma longa,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal,Kew; Wikipedia/Commons,Plantae,,2
 Curcuma mangga,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew; Wikipedia/Commons,Plantae,2757639,2
 Curcuma montana,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Curcuma neilgherrensis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -14395,7 +14395,7 @@ Distimake aegyptius,medicinal,Used in traditional medicine (Kew). Not a survival
 Distimake dissectus,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
 Distimake kentrocaulos,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Distimake quinquefolius,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Distimake tuberosus,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
+Distimake tuberosus,psychoactive,,Kew records it as a poison plant.,,Kew,Plantae,9636531,1
 Distyliopsis dunnii,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal;fire,Kew,Plantae,,1
 Distylium racemosum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal;shelter,Kew; PFAF,Plantae,,1
 Ditaxis cyanophylla,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -23817,6 +23817,7 @@ Lychnophora ericoides,medicinal,Used in traditional medicine (Kew). Not a surviv
 Lycianthes kaernbachii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Lycianthes moszkowskii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Lycianthes parasitica,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Lycianthes peduncularis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3799140,1
 Lycianthes repens,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Lycianthes virgata,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Lycium acutifolium,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -31389,7 +31390,6 @@ Prunus arabica,deadly,,"Some parts can kill, even in small amounts. Can release 
 Prunus arborea,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3021654,1
 Prunus argentea,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3023068,1
 Prunus armeniaca,toxic,"Only the fruit, oil and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw. Kew records it as a poison plant.",fire;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,3021245,3
-Prunus arnoldiana,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3021040,1
 Prunus aspera,edible_cooked,Edible: fruit. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.,,food;cordage;shelter,PFAF,Plantae,,1
 Prunus avium,toxic,"Only the fruit and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",shelter,Kew; PFAF; Wikipedia/Commons,Plantae,3020791,3
 Prunus beccarii,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3023077,1
@@ -31456,7 +31456,6 @@ Prunus dulcis,toxic,"Only the oil and seed are eaten, by people who know this pl
 Prunus eburnea,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3023348,1
 Prunus elaeagrifolia,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,4938493,1
 Prunus emarginata,deadly,,"Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",cordage;fire;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,3020783,3
-Prunus eminens,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3021135,1
 Prunus eremophila,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3022526,1
 Prunus erioclada,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,4938488,1
 Prunus erythroxylon,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3023081,1
@@ -31532,7 +31531,6 @@ Prunus microphylla,edible_cooked,Used as food. Eat it cooked. Food use recorded 
 Prunus minutiflora,edible_cooked,Used as food. Eat it cooked. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food,Kew; Wikipedia/Commons,Plantae,3021644,2
 Prunus mira,deadly,,"Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",,Kew; PFAF; Wikipedia/Commons,Plantae,3022504,3
 Prunus mirabilis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3021182,1
-Prunus mohacsyana,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3020781,1
 Prunus moldavica,toxic,"Only the flowers, fruit and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",shelter,PFAF,Plantae,,1
 Prunus mongolica,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3023152,1
 Prunus mugus,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3020618,1
@@ -31548,7 +31546,7 @@ Prunus oblonga,edible_cooked,Used as food. Eat it cooked. Food use recorded by o
 Prunus obtusata,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3022651,1
 Prunus occidentalis,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal,Kew; Wikipedia/Commons,Plantae,3020745,2
 Prunus oleifolia,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3022467,1
-Prunus orthosepala,toxic,"Only the fruit and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",,PFAF; Wikipedia/Commons,Plantae,3023733,2
+Prunus orthosepala,toxic,"Only the fruit and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",,PFAF,Plantae,,1
 Prunus padus,toxic,"Only the flowers, fruit, leaves and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",shelter,Kew; PFAF; Wikipedia/Commons,Plantae,3021037,3
 Prunus paniculata,edible_cooked,Edible: fruit. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal;shelter,PFAF,Plantae,,1
 Prunus pedunculata,deadly,,"Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",,Kew; PFAF; Wikipedia/Commons,Plantae,3022277,3
@@ -31565,7 +31563,6 @@ Prunus prostrata,deadly,,"Some parts can kill, even in small amounts. Can releas
 Prunus pseudoarmeniaca,deadly,,"Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",,PFAF,Plantae,,1
 Prunus pseudocerasus,toxic,"Only the fruit and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",,Kew; PFAF; Wikipedia/Commons,Plantae,3021437,3
 Prunus puddum,deadly,,"Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",shelter,PFAF,Plantae,,1
-Prunus pugetensis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3853940,1
 Prunus pulgarensis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3022110,1
 Prunus pullei,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3021941,1
 Prunus pumila,toxic,"Only the fruit and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",,Kew; PFAF; Wikipedia/Commons,Plantae,3021605,3
@@ -31652,12 +31649,6 @@ Prunus xueluoensis,edible_cooked,Used as food. Eat it cooked. Food use recorded 
 Prunus yunnanensis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3023718,1
 Prunus zhengheensis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,7906471,1
 Prunus zippeliana,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food;medicinal,Kew; Wikipedia/Commons,Plantae,3023356,2
-Prunus ×,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,,1
-Prunus ×hillieri,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,9625780,1
-Prunus ×incam,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,4938479,1
-Prunus ×palmeri,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3023493,1
-Prunus ×rossica,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3853892,1
-Prunus ×schmittii,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3021036,1
 Przewalskia tangutica,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Psacalium decompositum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Psamma arenaria,edible_cooked,Edible: root. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.,,food;cordage;shelter,PFAF,Plantae,,1
@@ -37288,7 +37279,7 @@ Stiburus alopecuroides,medicinal,Used in traditional medicine (Kew). Not a survi
 Sticherus hirtus,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Stichoneuron caudatum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Stictocardia beraviensis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Stictocardia tiliifolia,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Stictocardia tiliifolia,psychoactive,,Mind-altering and poisonous in many cases; illegal in many countries.,,Kew,Plantae,3677765,1
 Stigmaphyllon convolvulifolium,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Stigmaphyllon emarginatum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Stigmaphyllon pseudopuberum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1

@@ -9853,6 +9853,7 @@ Astragalus pro,PFAF,poison,https://pfaf.org/user/Plant.aspx?LatinName=Astragalus
 Astragalus pro,PFAF,hazard:poison,https://pfaf.org/user/Plant.aspx?LatinName=Astragalus+massiliensis
 Astragalus propinquus,PFAF,poison,https://pfaf.org/user/Plant.aspx?LatinName=Astragalus+membranaceus
 Astragalus propinquus,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Astragalus+membranaceus
+Astragalus propinquus,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Astragalus propinquus,PFAF,hazard:poison,https://pfaf.org/user/Plant.aspx?LatinName=Astragalus+membranaceus
 Astragalus pterocarpus,Kew,poison,https://doi.org/10.5063/F1CV4G34
 Astragalus pubentissimus,Kew,poison,https://doi.org/10.5063/F1CV4G34
@@ -43262,6 +43263,7 @@ Lychnophora ericoides,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Lycianthes kaernbachii,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Lycianthes moszkowskii,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Lycianthes parasitica,Kew,medicine,https://doi.org/10.5063/F1CV4G34
+Lycianthes peduncularis,Wikipedia/Commons,food,https://www.wikidata.org/
 Lycianthes repens,Kew,food,https://doi.org/10.5063/F1CV4G34
 Lycianthes repens,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Lycianthes virgata,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -57040,7 +57042,6 @@ Prunus armeniaca,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Prunus armeniaca,PFAF,hazard:cyanide,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+armeniaca
 Prunus armeniaca,PFAF,hazard:lethal,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+armeniaca
 Prunus armeniaca,PFAF,hazard:poison,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+armeniaca
-Prunus arnoldiana,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus aspera,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Aphananthe+aspera
 Prunus avium,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+avium
 Prunus avium,Kew,food,https://doi.org/10.5063/F1CV4G34
@@ -57329,7 +57330,6 @@ Prunus emarginata,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Prunus emarginata,PFAF,hazard:cyanide,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+emarginata
 Prunus emarginata,PFAF,hazard:lethal,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+emarginata
 Prunus emarginata,PFAF,hazard:poison,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+emarginata
-Prunus eminens,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus eremophila,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus erioclada,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus erythroxylon,Wikipedia/Commons,food,https://www.wikidata.org/
@@ -57637,7 +57637,6 @@ Prunus mira,PFAF,hazard:cyanide,https://pfaf.org/user/Plant.aspx?LatinName=Prunu
 Prunus mira,PFAF,hazard:lethal,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+mira
 Prunus mira,PFAF,hazard:poison,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+mira
 Prunus mirabilis,Wikipedia/Commons,food,https://www.wikidata.org/
-Prunus mohacsyana,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus moldavica,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+spinosa
 Prunus moldavica,PFAF,poison,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+spinosa
 Prunus moldavica,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+spinosa
@@ -57700,7 +57699,6 @@ Prunus occidentalis,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus occidentalis,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Prunus oleifolia,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus orthosepala,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+orthosepala
-Prunus orthosepala,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus orthosepala,PFAF,poison,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+orthosepala
 Prunus orthosepala,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+orthosepala
 Prunus orthosepala,PFAF,hazard:cyanide,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+orthosepala
@@ -57784,7 +57782,6 @@ Prunus puddum,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+ce
 Prunus puddum,PFAF,hazard:cyanide,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+cerasoides
 Prunus puddum,PFAF,hazard:lethal,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+cerasoides
 Prunus puddum,PFAF,hazard:poison,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+cerasoides
-Prunus pugetensis,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus pulgarensis,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus pullei,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus pumila,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Prunus+pumila
@@ -58100,12 +58097,6 @@ Prunus yunnanensis,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus zhengheensis,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus zippeliana,Wikipedia/Commons,food,https://www.wikidata.org/
 Prunus zippeliana,Kew,medicine,https://doi.org/10.5063/F1CV4G34
-Prunus ×,Wikipedia/Commons,food,https://www.wikidata.org/
-Prunus ×hillieri,Wikipedia/Commons,food,https://www.wikidata.org/
-Prunus ×incam,Wikipedia/Commons,food,https://www.wikidata.org/
-Prunus ×palmeri,Wikipedia/Commons,food,https://www.wikidata.org/
-Prunus ×rossica,Wikipedia/Commons,food,https://www.wikidata.org/
-Prunus ×schmittii,Wikipedia/Commons,food,https://www.wikidata.org/
 Przewalskia tangutica,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Psacalium decompositum,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Psamma arenaria,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Ammophila+arenaria
