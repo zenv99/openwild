@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat leaf mark. Lime #B7E36A on Forest #0F3D2E (Theme.kt). Drawn inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#B7E36A"
+        android:fillType="evenOdd"
+        android:pathData="M54,22C57,34 73,46 76,62C78,74 66,80 59,80.5L59,85C59,86.6 49,86.6 49,85L49,80.5C42,80 30,74 32,62C35,46 51,34 54,22ZM54,34C56.4,36 57.3,49 56.4,65C55.9,70.5 55,74 54,75.4C53,74 52.1,70.5 51.6,65C50.7,49 51.6,36 54,34Z" />
+</vector>

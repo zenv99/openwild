@@ -1,10 +1,8 @@
-<p align="center"><img src="docs/images/banner.jpg" alt="OpenWild — free offline plant & mushroom ID" width="100%"></p>
+<p align="center"><img src="docs/images/banner.png" alt="OpenWild — free, offline plant and mushroom identification" width="100%"></p>
 
 # OpenWild
 
 **Free, offline plant and mushroom identification for everyone — built for the moment you have no signal and need to know what you're looking at.**
-
-*Created by EDM producer **Zen V**. "I'm a US Marine, and we may be foraging for survival one day. This is the go-to app. Hope you enjoy."*
 
 OpenWild is a free, open-source, non-commercial Android app. Point the camera at a plant or mushroom, take a few photos, and the app tells you what it most likely is, how confident it is, and what happens if it's eaten — harms first. Everything runs on the phone. No account, no ads, no tracking, no internet required after you download your region.
 
@@ -71,7 +69,6 @@ Full walkthrough: [pipeline/README.md](pipeline/README.md).
 4. **Expert review of all content in `content/curated/`** (status must read `expert_reviewed`).
 5. Field-test in at least 3 regions (tropical, temperate, arid); tune thresholds via `calibrate`.
 6. Have counsel confirm data licensing (DATA_SOURCES.md) and the app's disclaimers.
-7. Replace the placeholder launcher icon.
 
 ## Zero-cost operation
 
@@ -88,6 +85,8 @@ Full walkthrough: [pipeline/README.md](pipeline/README.md).
 OpenWild is free with no ads. Tips over Bitcoin Lightning: **zenv9@cake.cash**
 
 Feedback: open an issue (in-app **About → Send feedback** does this for you).
+
+Who started OpenWild: [docs/ABOUT.md](docs/ABOUT.md).
 
 > Google Play restricts in-app donation links for individuals. Build Play releases with `-PshowDonations=false`; keep the tip button in GitHub/F-Droid builds.
 
