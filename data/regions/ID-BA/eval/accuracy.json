@@ -1,30 +1,15 @@
 {
- "photos_tested": 38433,
- "species_tested": 3195,
+ "photos_tested": 30764,
+ "species_tested": 3098,
  "species_total": 3301,
  "top_k": {
-  "top1": 0.5241,
-  "top3": 0.6457,
-  "top5": 0.692,
-  "top10": 0.754
+  "top1": 0.4661,
+  "top3": 0.5943,
+  "top5": 0.6465,
+  "top10": 0.7109
  },
- "median_rank": 1.0,
+ "median_rank": 2.0,
  "most_confused": [
-  {
-   "true": "Thelypteris heterocarpos",
-   "shown_first": "Sphaerostephanos heterocarpos",
-   "times": 12
-  },
-  {
-   "true": "Sphaerostephanos heterocarpos",
-   "shown_first": "Thelypteris heterocarpos",
-   "times": 12
-  },
-  {
-   "true": "Glochidion obscurum",
-   "shown_first": "Phyllanthus obscurus",
-   "times": 10
-  },
   {
    "true": "Microsorum membranifolium",
    "shown_first": "Phymatosorus membranifolius",
@@ -38,6 +23,16 @@
   {
    "true": "Thelypteris callosa",
    "shown_first": "Pneumatopteris callosa",
+   "times": 9
+  },
+  {
+   "true": "Thelypteris heterocarpos",
+   "shown_first": "Sphaerostephanos heterocarpos",
+   "times": 9
+  },
+  {
+   "true": "Sphaerostephanos heterocarpos",
+   "shown_first": "Thelypteris heterocarpos",
    "times": 9
   },
   {
@@ -56,8 +51,18 @@
    "times": 7
   },
   {
-   "true": "Phyllanthus obscurus",
-   "shown_first": "Glochidion obscurum",
+   "true": "Amblovenatum immersum",
+   "shown_first": "Thelypteris immersa",
+   "times": 7
+  },
+  {
+   "true": "Glochidion obscurum",
+   "shown_first": "Phyllanthus obscurus",
+   "times": 7
+  },
+  {
+   "true": "Marsilea crenata",
+   "shown_first": "Marsilea minuta",
    "times": 7
   },
   {
@@ -66,38 +71,13 @@
    "times": 7
   },
   {
-   "true": "Thelypteris immersa",
-   "shown_first": "Amblovenatum immersum",
-   "times": 7
-  },
-  {
    "true": "Sieruela rutidosperma",
    "shown_first": "Cleome rutidosperma",
    "times": 6
   },
   {
-   "true": "Pachystachys spicata",
-   "shown_first": "Pachystachys coccinea",
-   "times": 6
-  },
-  {
-   "true": "Myrica javanica",
-   "shown_first": "Morella javanica",
-   "times": 6
-  },
-  {
-   "true": "Clematis javana",
-   "shown_first": "Clematis gouriana",
-   "times": 6
-  },
-  {
    "true": "Araucaria heterophylla",
    "shown_first": "Araucaria columnaris",
-   "times": 6
-  },
-  {
-   "true": "Amblovenatum immersum",
-   "shown_first": "Thelypteris immersa",
    "times": 6
   },
   {
@@ -126,8 +106,13 @@
    "times": 6
   },
   {
-   "true": "Morella javanica",
-   "shown_first": "Myrica javanica",
+   "true": "Torenia violacea",
+   "shown_first": "Torenia cordifolia",
+   "times": 6
+  },
+  {
+   "true": "Vanda tricolor",
+   "shown_first": "Vanda suavis",
    "times": 6
   },
   {
@@ -146,8 +131,8 @@
    "times": 5
   },
   {
-   "true": "Pachystachys coccinea",
-   "shown_first": "Pachystachys spicata",
+   "true": "Pachystachys spicata",
+   "shown_first": "Pachystachys coccinea",
    "times": 5
   },
   {
@@ -156,13 +141,18 @@
    "times": 5
   },
   {
-   "true": "Stachytarpheta jamaicensis",
-   "shown_first": "Stachytarpheta urticifolia",
+   "true": "Vanda perplexa",
+   "shown_first": "Vanda limbata",
    "times": 5
   },
   {
-   "true": "Spinifex littoreus",
-   "shown_first": "Spinifex longifolius",
+   "true": "Boergesenia forbesii",
+   "shown_first": "Valonia utricularis",
+   "times": 5
+  },
+  {
+   "true": "Stachytarpheta jamaicensis",
+   "shown_first": "Stachytarpheta urticifolia",
    "times": 5
   },
   {
@@ -171,8 +161,8 @@
    "times": 5
   },
   {
-   "true": "Marsilea crenata",
-   "shown_first": "Marsilea minuta",
+   "true": "Phyllanthus obscurus",
+   "shown_first": "Glochidion obscurum",
    "times": 5
   },
   {
@@ -183,11 +173,6 @@
   {
    "true": "Passiflora foetida",
    "shown_first": "Passiflora vesicaria",
-   "times": 5
-  },
-  {
-   "true": "Melastoma malabathricum",
-   "shown_first": "Melastoma sanguineum",
    "times": 5
   },
   {
@@ -206,8 +191,23 @@
    "times": 5
   },
   {
-   "true": "Torenia fournieri",
-   "shown_first": "Torenia violacea",
+   "true": "Nephrolepis hirsutula",
+   "shown_first": "Nephrolepis obliterata",
+   "times": 5
+  },
+  {
+   "true": "Heliconia psittacorum",
+   "shown_first": "Heliconia nickeriensis",
+   "times": 5
+  },
+  {
+   "true": "Tabernaemontana corymbosa",
+   "shown_first": "Tabernaemontana divaricata",
+   "times": 5
+  },
+  {
+   "true": "Thelypteris immersa",
+   "shown_first": "Amblovenatum immersum",
    "times": 5
   }
  ],
@@ -228,17 +228,17 @@
    "top1": 0.0
   },
   {
-   "species": "Bischofia javanica",
-   "photos": 14,
-   "top1": 0.0
-  },
-  {
    "species": "Angiopteris evecta",
    "photos": 14,
    "top1": 0.0
   },
   {
    "species": "Diplazium esculentum",
+   "photos": 13,
+   "top1": 0.0
+  },
+  {
+   "species": "Syzygium cerasiforme",
    "photos": 13,
    "top1": 0.0
   },
@@ -253,117 +253,7 @@
    "top1": 0.0
   },
   {
-   "species": "Thelypteris heterocarpos",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Syzygium paniculatum",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Ficus caulocarpa",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Zanthoxylum avicennae",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Vigna radiata",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Deparia japonica",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Sphaerostephanos heterocarpos",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Leea nova-guineensis",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
    "species": "Panicum repens",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Paspalum conjugatum",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Adenia heterophylla",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Capparis tomentosa",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Terminalia microcarpa",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Secamone elliptica",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Meniscium macrophyllum",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Cleistanthus oblongifolius",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Diplazium bantamense",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Melastoma malabathricum",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Dichanthium annulatum",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Ganophyllum falcatum",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Diplazium dilatatum",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Anogramma leptophylla",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Microstegium biaristatum",
    "photos": 12,
    "top1": 0.0
   },
@@ -373,43 +263,153 @@
    "top1": 0.0
   },
   {
-   "species": "Cordia dichotoma",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
    "species": "Artabotrys suaveolens",
    "photos": 12,
    "top1": 0.0
   },
   {
-   "species": "Vincetoxicum flexuosum",
+   "species": "Glochidion zeylanicum",
    "photos": 12,
    "top1": 0.0
   },
   {
-   "species": "Pleocnemia irregularis",
-   "photos": 12,
+   "species": "Syzygium paniculatum",
+   "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Reholttumia truncata",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Thelypteris immersa",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Harpullia cupanioides",
-   "photos": 12,
+   "species": "Ficus caulocarpa",
+   "photos": 11,
    "top1": 0.0
   },
   {
    "species": "Amydrium zippelianum",
    "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Paspalum conjugatum",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Lespedeza cuneata",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Phyllostachys nigra",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Diplazium dilatatum",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Cordia dichotoma",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Pleocnemia irregularis",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Syzygium nervosum",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Ehretia acuminata",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Cyperus polystachyos",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Capparis sepiaria",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Dillenia pentagyna",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Derris trifoliata",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Oplismenus compositus",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Pogostemon cablin",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus hispida",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus virgata",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Vigna radiata",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Flueggea virosa",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Panicum sumatrense",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Amblovenatum immersum",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Ticanto crista",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Adenia heterophylla",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Rhus taitensis",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Neptunia oleracea",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus nervosa",
+   "photos": 10,
    "top1": 0.0
   }
  ]
