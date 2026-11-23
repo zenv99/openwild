@@ -3,10 +3,10 @@
 Leave-one-out on the pack's own reference photos: each photo is matched as if a user had just taken it,
 with its own fingerprint hidden. Good labelled photos, so treat this as an upper bound for real use.
 
-- Photos tested: 21631 across 4449 species (of 4991 with photos; a species needs 2+ photos to be tested)
-- Right plant shown first: 38.3%
-- In the top 3: 50.6% · top 5: 55.5% · top 10: 61.8%
-- Median position of the right plant: 3.0
+- Photos tested: 22981 across 4875 species (of 5602 with photos; a species needs 2+ photos to be tested)
+- Right plant shown first: 37.0%
+- In the top 3: 49.0% · top 5: 53.9% · top 10: 60.3%
+- Median position of the right plant: 4.0
 
 ## Most often confused (true plant -> shown first instead)
 
@@ -25,6 +25,7 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Indigofera hendecaphylla -> Indigofera spicata (4x)
 - Murraya koenigii -> Bergera koenigii (4x)
 - Amanita vestita -> Amanita fritillaria (4x)
+- Ceropegia trichantha -> Ceropegia lucida (4x)
 - Galinsoga parviflora -> Galinsoga quadriradiata (4x)
 - Kayea manii -> Kayea ferruginea (4x)
 - Pandanus odorifer -> Pandanus tectorius (4x)
@@ -34,7 +35,6 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Portulaca quadrifida -> Portulaca oleracea (4x)
 - Ageratum houstonianum -> Ageratum conyzoides (4x)
 - Asplenium musifolium -> Asplenium nidus (4x)
-- Aeschynanthus radicans -> Aeschynanthus pulcher (4x)
 
 ## Hardest species (3+ test photos, lowest top-1)
 
@@ -54,6 +54,8 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Syzygium aqueum: 0% top-1 over 9 photos
 - Leuenbergeria bleo: 0% top-1 over 9 photos
 - Heritiera littoralis: 0% top-1 over 9 photos
+- Thysanolaena latifolia: 0% top-1 over 9 photos
+- Morella esculenta: 0% top-1 over 9 photos
 - Scaevola taccada: 0% top-1 over 8 photos
 - Cymbopogon nardus: 0% top-1 over 8 photos
 - Persicaria posumbu: 0% top-1 over 8 photos
@@ -61,5 +63,3 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Derris trifoliata: 0% top-1 over 8 photos
 - Cyperus odoratus: 0% top-1 over 8 photos
 - Delonix regia: 0% top-1 over 8 photos
-- Fimbristylis ferruginea: 0% top-1 over 8 photos
-- Canavalia cathartica: 0% top-1 over 8 photos

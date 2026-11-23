@@ -1,14 +1,14 @@
 {
- "photos_tested": 21631,
- "species_tested": 4449,
- "species_total": 4991,
+ "photos_tested": 22981,
+ "species_tested": 4875,
+ "species_total": 5602,
  "top_k": {
-  "top1": 0.3826,
-  "top3": 0.5058,
-  "top5": 0.5548,
-  "top10": 0.6176
+  "top1": 0.37,
+  "top3": 0.4901,
+  "top5": 0.5391,
+  "top10": 0.6029
  },
- "median_rank": 3.0,
+ "median_rank": 4.0,
  "most_confused": [
   {
    "true": "Phyllanthus androgynus",
@@ -86,6 +86,11 @@
    "times": 4
   },
   {
+   "true": "Ceropegia trichantha",
+   "shown_first": "Ceropegia lucida",
+   "times": 4
+  },
+  {
    "true": "Galinsoga parviflora",
    "shown_first": "Galinsoga quadriradiata",
    "times": 4
@@ -131,8 +136,8 @@
    "times": 4
   },
   {
-   "true": "Aeschynanthus radicans",
-   "shown_first": "Aeschynanthus pulcher",
+   "true": "Mitrephora teysmannii",
+   "shown_first": "Mitrephora maingayi",
    "times": 4
   },
   {
@@ -161,11 +166,6 @@
    "times": 3
   },
   {
-   "true": "Ceropegia trichantha",
-   "shown_first": "Ceropegia lucida",
-   "times": 3
-  },
-  {
    "true": "Solanum chrysotrichum",
    "shown_first": "Solanum torvum",
    "times": 3
@@ -173,6 +173,11 @@
   {
    "true": "Paphiopedilum barbatum",
    "shown_first": "Paphiopedilum callosum",
+   "times": 3
+  },
+  {
+   "true": "Mitrephora maingayi",
+   "shown_first": "Mitrephora teysmannii",
    "times": 3
   },
   {
@@ -201,13 +206,8 @@
    "times": 3
   },
   {
-   "true": "Erythrina poeppigiana",
-   "shown_first": "Erythrina suberosa",
-   "times": 3
-  },
-  {
-   "true": "Gaultheria leucocarpa",
-   "shown_first": "Gaultheria cumingiana",
+   "true": "Breynia spatulifolia",
+   "shown_first": "Gymnostachyum ceylanicum",
    "times": 3
   }
  ],
@@ -289,6 +289,16 @@
   },
   {
    "species": "Heritiera littoralis",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Thysanolaena latifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Morella esculenta",
    "photos": 9,
    "top1": 0.0
   },
@@ -399,16 +409,6 @@
   },
   {
    "species": "Dendrolobium umbellatum",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Ricinus communis",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Artocarpus lacucha",
    "photos": 7,
    "top1": 0.0
   }
