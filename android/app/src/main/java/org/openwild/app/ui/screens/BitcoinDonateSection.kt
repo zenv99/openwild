@@ -37,21 +37,25 @@ import androidx.compose.ui.unit.dp
 import org.openwild.app.R
 import org.openwild.app.ui.BitcoinDonation
 import org.openwild.app.ui.BitcoinQr
+import org.openwild.app.ui.MoneroDonation
 import org.openwild.app.ui.SectionCard
 import org.openwild.app.ui.theme.Leaf
 
-/** Quiet Bitcoin address on the About screen. No wallet intent and no network. */
+/** Quiet Bitcoin and Monero addresses on the About screen. No wallet intent and no network. */
 @Composable
 fun BitcoinDonateSection() {
     val context = LocalContext.current
-    val address = BitcoinDonation.displayedAddress()
-    var copied by remember { mutableStateOf(false) }
-    val qr = remember(address) { BitcoinQr.bitmap(BitcoinDonation.qrPayload()) }
+    val bitcoin = BitcoinDonation.displayedAddress()
+    val monero = MoneroDonation.displayedAddress()
+    var copiedBitcoin by remember { mutableStateOf(false) }
+    var copiedMonero by remember { mutableStateOf(false) }
+    val qr = remember(bitcoin) { BitcoinQr.bitmap(BitcoinDonation.qrPayload()) }
     SectionCard(stringResource(R.string.donate_bitcoin), Icons.Filled.CurrencyBitcoin, Leaf) {
         Text(stringResource(R.string.donate_bitcoin_body))
+        Text(stringResource(R.string.donate_btc_label), fontWeight = FontWeight.SemiBold)
         SelectionContainer(Modifier.fillMaxWidth()) {
             Text(
-                address,
+                bitcoin,
                 fontFamily = FontFamily.Monospace,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -66,24 +70,44 @@ fun BitcoinDonateSection() {
                 .background(Color.White)
                 .padding(10.dp),
         )
-        OutlinedButton(
-            onClick = {
-                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                cm.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.donate_bitcoin), address))
-                copied = true
-            },
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.donate_bitcoin_copy))
-        }
-        if (copied) {
+        CopyAddressButton(context.getString(R.string.donate_btc_label), bitcoin) { copiedBitcoin = true }
+        if (copiedBitcoin) CopiedNote()
+
+        Text(stringResource(R.string.donate_xmr_label), fontWeight = FontWeight.SemiBold)
+        SelectionContainer(Modifier.fillMaxWidth()) {
             Text(
-                stringResource(R.string.donate_bitcoin_copied),
-                color = Leaf,
-                fontWeight = FontWeight.SemiBold,
+                monero,
+                fontFamily = FontFamily.Monospace,
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
+        CopyAddressButton(context.getString(R.string.donate_xmr_label), monero) { copiedMonero = true }
+        if (copiedMonero) CopiedNote()
     }
+}
+
+@Composable
+private fun CopyAddressButton(clipLabel: String, address: String, onCopied: () -> Unit) {
+    val context = LocalContext.current
+    OutlinedButton(
+        onClick = {
+            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.setPrimaryClip(ClipData.newPlainText(clipLabel, address))
+            onCopied()
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(R.string.donate_bitcoin_copy))
+    }
+}
+
+@Composable
+private fun CopiedNote() {
+    Text(
+        stringResource(R.string.donate_bitcoin_copied),
+        color = Leaf,
+        fontWeight = FontWeight.SemiBold,
+    )
 }

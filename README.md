@@ -89,17 +89,25 @@ OpenWild is free with no ads. Tips over Bitcoin Lightning: **zenv9@cake.cash**
 
 Feedback: open an issue (in-app **About → Send feedback** does this for you).
 
-> Google Play restricts in-app donation links for individuals. Build Play releases with `-PshowDonations=false`; that build hides the Lightning tip and the Bitcoin address. GitHub and F-Droid builds keep both.
+> Google Play restricts in-app donation links for individuals. Build Play releases with `-PshowDonations=false`; that build hides the Lightning tip and the Bitcoin and Monero addresses. GitHub and F-Droid builds keep both.
 
 ## Support the project
 
-OpenWild stays free. If it helped you, you can send Bitcoin to this address:
+OpenWild stays free. If it helped you, you can send Bitcoin or Monero:
+
+Bitcoin (BTC)
 
 ```
 bc1qgj3ce8qeq22s37py9s6m2ksjpz9v3zhls5re3a
 ```
 
-The About screen shows the same address, with a button that copies it. The app does not open a wallet or send anything.
+Monero (XMR)
+
+```
+42yot1mtHB1hj4763eugvF4iTFHDhc6F4M7BAHWiuRgtWEaZaqoR48YGHsTQPoVckH7SkaM1KupXaPcUXu32NaHzDUEnAzq
+```
+
+The About screen shows the same addresses, each with a button that copies it. The app does not open a wallet or send anything.
 
 ## Automation
 

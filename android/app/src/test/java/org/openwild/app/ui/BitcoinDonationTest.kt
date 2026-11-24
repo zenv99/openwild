@@ -22,20 +22,38 @@ class BitcoinDonationTest {
     }
 
     @Test
+    fun displayedMoneroAddressEqualsTheConstantExactly() {
+        val expected = "42yot1mtHB1hj4763eugvF4iTFHDhc6F4M7BAHWiuRgtWEaZaqoR48YGHsTQPoVckH7SkaM1KupXaPcUXu32NaHzDUEnAzq"
+        val shown = MoneroDonation.displayedAddress()
+        assertEquals(expected, MoneroDonation.ADDRESS)
+        assertEquals(MoneroDonation.ADDRESS, shown)
+        assertEquals(expected.length, shown.length)
+        for (i in expected.indices) {
+            assertEquals("character at $i", expected[i], shown[i])
+        }
+        assertFalse(shown == BitcoinDonation.displayedAddress())
+    }
+
+    @Test
     fun aboutScreenAndReadmeShowThatSameAddress() {
         val root = repoRoot()
         val about = File(root, "android/app/src/main/java/org/openwild/app/ui/screens/AboutScreen.kt").readText()
         val section = File(root, "android/app/src/main/java/org/openwild/app/ui/screens/BitcoinDonateSection.kt").readText()
         val readme = File(root, "README.md").readText()
         val funding = File(root, ".github/FUNDING.yml").readText()
-        val address = BitcoinDonation.displayedAddress()
+        val bitcoin = BitcoinDonation.displayedAddress()
+        val monero = MoneroDonation.displayedAddress()
 
         assertTrue(about.contains("BitcoinDonateSection()"))
         assertTrue(section.contains("BitcoinDonation.displayedAddress()"))
-        assertFalse(about.contains(address))
-        assertFalse(section.contains(address))
+        assertTrue(section.contains("MoneroDonation.displayedAddress()"))
+        assertFalse(about.contains(bitcoin))
+        assertFalse(section.contains(bitcoin))
+        assertFalse(about.contains(monero))
+        assertFalse(section.contains(monero))
         assertTrue(readme.contains("## Support the project"))
-        assertTrue(readme.contains("```\n$address\n```"))
+        assertTrue(readme.contains("```\n$bitcoin\n```"))
+        assertTrue(readme.contains("```\n$monero\n```"))
         assertTrue(funding.contains("https://github.com/zenv99/openwild#support-the-project"))
         assertTrue(readme.contains("#support-the-project") || readme.contains("## Support the project"))
     }
