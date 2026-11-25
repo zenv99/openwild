@@ -1,18 +1,23 @@
 {
- "photos_tested": 23521,
- "species_tested": 4663,
- "species_total": 5125,
+ "photos_tested": 26645,
+ "species_tested": 5480,
+ "species_total": 6162,
  "top_k": {
-  "top1": 0.3833,
-  "top3": 0.5056,
-  "top5": 0.5572,
-  "top10": 0.6234
+  "top1": 0.375,
+  "top3": 0.4935,
+  "top5": 0.545,
+  "top10": 0.6107
  },
- "median_rank": 3.0,
+ "median_rank": 4.0,
  "most_confused": [
   {
    "true": "Thelypteris gracilescens",
    "shown_first": "Metathelypteris gracilescens",
+   "times": 6
+  },
+  {
+   "true": "Morella javanica",
+   "shown_first": "Myrica javanica",
    "times": 6
   },
   {
@@ -61,13 +66,13 @@
    "times": 6
   },
   {
-   "true": "Morella javanica",
-   "shown_first": "Myrica javanica",
+   "true": "Myrica javanica",
+   "shown_first": "Morella javanica",
    "times": 5
   },
   {
-   "true": "Myrica javanica",
-   "shown_first": "Morella javanica",
+   "true": "Lasianthus formosensis",
+   "shown_first": "Lasianthus fordii",
    "times": 5
   },
   {
@@ -91,13 +96,18 @@
    "times": 5
   },
   {
+   "true": "Austroblechnum melanocaulon",
+   "shown_first": "Blechnum melanocaulon",
+   "times": 5
+  },
+  {
    "true": "Pseuderanthemum graciliflorum",
    "shown_first": "Pseuderanthemum curtatum",
    "times": 4
   },
   {
-   "true": "Lasianthus formosensis",
-   "shown_first": "Lasianthus fordii",
+   "true": "Blechnum melanocaulon",
+   "shown_first": "Austroblechnum melanocaulon",
    "times": 4
   },
   {
@@ -106,29 +116,19 @@
    "times": 4
   },
   {
-   "true": "Glycosmis pentaphylla",
-   "shown_first": "Glycosmis parviflora",
+   "true": "Leptospermum javanicum",
+   "shown_first": "Pemphis acidula",
    "times": 4
   },
   {
-   "true": "Leptospermum javanicum",
-   "shown_first": "Pemphis acidula",
+   "true": "Arnicratea grahamii",
+   "shown_first": "Reissantia grahamii",
    "times": 4
   },
   {
    "true": "Asplenium musifolium",
    "shown_first": "Asplenium nidus",
    "times": 4
-  },
-  {
-   "true": "Cyperus brevifolius",
-   "shown_first": "Cyperus hortensis",
-   "times": 4
-  },
-  {
-   "true": "Homalomena philippinensis",
-   "shown_first": "Homalomena rubescens",
-   "times": 3
   },
   {
    "true": "Pandanus tectorius",
@@ -166,16 +166,6 @@
    "times": 3
   },
   {
-   "true": "Rafflesia verrucosa",
-   "shown_first": "Rafflesia mira",
-   "times": 3
-  },
-  {
-   "true": "Piper betle",
-   "shown_first": "Piper lanatum",
-   "times": 3
-  },
-  {
    "true": "Ochna serrulata",
    "shown_first": "Ochna thomasiana",
    "times": 3
@@ -191,11 +181,6 @@
    "times": 3
   },
   {
-   "true": "Alternanthera ficoidea",
-   "shown_first": "Alternanthera bettzickiana",
-   "times": 3
-  },
-  {
    "true": "Euphorbia prostrata",
    "shown_first": "Euphorbia makinoi",
    "times": 3
@@ -208,6 +193,21 @@
   {
    "true": "Blumea lacera",
    "shown_first": "Blumea densiflora",
+   "times": 3
+  },
+  {
+   "true": "Cycas edentata",
+   "shown_first": "Cycas circinalis",
+   "times": 3
+  },
+  {
+   "true": "Nymphaea nouchali",
+   "shown_first": "Nymphaea pubescens",
+   "times": 3
+  },
+  {
+   "true": "Drosera rotundifolia",
+   "shown_first": "Drosera burmanni",
    "times": 3
   }
  ],
@@ -278,11 +278,6 @@
    "top1": 0.0
   },
   {
-   "species": "Alloteropsis semialata",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
    "species": "Trichosanthes costata",
    "photos": 9,
    "top1": 0.0
@@ -294,6 +289,11 @@
   },
   {
    "species": "Digitaria violascens",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Carallia brachiata",
    "photos": 9,
    "top1": 0.0
   },
@@ -328,6 +328,11 @@
    "top1": 0.0
   },
   {
+   "species": "Amaranthus spinosus",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
    "species": "Cyperus odoratus",
    "photos": 8,
    "top1": 0.0
@@ -348,6 +353,11 @@
    "top1": 0.0
   },
   {
+   "species": "Zehneria japonica",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
    "species": "Solanum lycopersicum",
    "photos": 8,
    "top1": 0.0
@@ -364,6 +374,11 @@
   },
   {
    "species": "Diplospora dubia",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Cymbopogon nardus",
    "photos": 8,
    "top1": 0.0
   },
@@ -395,21 +410,6 @@
   {
    "species": "Sapindus saponaria",
    "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Celastrus paniculatus",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Spigelia anthelmia",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Gonostegia pentandra",
-   "photos": 7,
    "top1": 0.0
   }
  ]

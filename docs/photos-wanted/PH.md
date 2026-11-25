@@ -16,7 +16,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Piper celtidiforme* | 0 |
 | Banitan (*Mitrephora lanotan*) | 0 |
 | *Symplocos ophirensis* | 0 |
-| *Psychotria luzoniensis* | 0 |
+| Psychotria luconiensis (*Psychotria luzoniensis*) | 0 |
 | *Ficus scaberrima* | 0 |
 | dalingdingan (*Hopea acuminata*) | 0 |
 | *Palisada patentiramea* | 0 |
@@ -60,7 +60,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Homaliodendron pinnatelloides* | 0 |
 | *Trismegistia calderensis* | 0 |
 | *Alsophila fuliginosa* | 0 |
-| *Betaphycus gelatinus* | 0 |
+| Betaphycus gelatinum (*Betaphycus gelatinus*) | 0 |
 | *Bornetella oligospora* | 0 |
 | *Sphaeropteris integra* | 0 |
 | *Leea aculeata* | 0 |
@@ -211,7 +211,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Cleistanthus pedicellatus* | 0 |
 | *Neo-Uvaria acuminatissima* | 0 |
 | Dungoi (*Litsea luzonica*) | 0 |
-| *Calamus ornatus* | 0 |
+| C. ornatus (*Calamus ornatus*) | 0 |
 | *Sphaeropteris elmeri* | 0 |
 | *Itea macrophylla* | 0 |
 | *Ficus cuneiformis* | 0 |
@@ -230,7 +230,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Peperomia rapensis* | 0 |
 | *Gardenia barnesii* | 0 |
 | *Aquilaria urdanetensis* | 0 |
-| *Alsophila callosa* | 0 |
+| Cyathea callosa (*Alsophila callosa*) | 0 |
 | *Ficus linearifolia* | 0 |
 | *Melicope frutescens* | 0 |
 | Bilukau (*Garcinia dives*) | 0 |
