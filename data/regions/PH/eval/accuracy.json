@@ -1,12 +1,12 @@
 {
- "photos_tested": 26645,
- "species_tested": 5480,
- "species_total": 6162,
+ "photos_tested": 26779,
+ "species_tested": 5519,
+ "species_total": 6209,
  "top_k": {
-  "top1": 0.375,
-  "top3": 0.4935,
-  "top5": 0.545,
-  "top10": 0.6107
+  "top1": 0.3741,
+  "top3": 0.4923,
+  "top5": 0.5438,
+  "top10": 0.6098
  },
  "median_rank": 4.0,
  "most_confused": [
@@ -66,13 +66,13 @@
    "times": 6
   },
   {
-   "true": "Myrica javanica",
-   "shown_first": "Morella javanica",
-   "times": 5
+   "true": "Austroblechnum melanocaulon",
+   "shown_first": "Blechnum melanocaulon",
+   "times": 6
   },
   {
-   "true": "Lasianthus formosensis",
-   "shown_first": "Lasianthus fordii",
+   "true": "Myrica javanica",
+   "shown_first": "Morella javanica",
    "times": 5
   },
   {
@@ -96,9 +96,9 @@
    "times": 5
   },
   {
-   "true": "Austroblechnum melanocaulon",
-   "shown_first": "Blechnum melanocaulon",
-   "times": 5
+   "true": "Dicranopteris linearis",
+   "shown_first": "Dicranopteris latiloba",
+   "times": 4
   },
   {
    "true": "Pseuderanthemum graciliflorum",
@@ -108,6 +108,11 @@
   {
    "true": "Blechnum melanocaulon",
    "shown_first": "Austroblechnum melanocaulon",
+   "times": 4
+  },
+  {
+   "true": "Lasianthus formosensis",
+   "shown_first": "Lasianthus fordii",
    "times": 4
   },
   {
@@ -129,6 +134,11 @@
    "true": "Asplenium musifolium",
    "shown_first": "Asplenium nidus",
    "times": 4
+  },
+  {
+   "true": "Homalomena philippinensis",
+   "shown_first": "Homalomena rubescens",
+   "times": 3
   },
   {
    "true": "Pandanus tectorius",
@@ -166,6 +176,11 @@
    "times": 3
   },
   {
+   "true": "Piper betle",
+   "shown_first": "Piper lanatum",
+   "times": 3
+  },
+  {
    "true": "Ochna serrulata",
    "shown_first": "Ochna thomasiana",
    "times": 3
@@ -181,6 +196,11 @@
    "times": 3
   },
   {
+   "true": "Alternanthera ficoidea",
+   "shown_first": "Alternanthera bettzickiana",
+   "times": 3
+  },
+  {
    "true": "Euphorbia prostrata",
    "shown_first": "Euphorbia makinoi",
    "times": 3
@@ -188,26 +208,6 @@
   {
    "true": "Ipomoea littoralis",
    "shown_first": "Ipomoea aquatica",
-   "times": 3
-  },
-  {
-   "true": "Blumea lacera",
-   "shown_first": "Blumea densiflora",
-   "times": 3
-  },
-  {
-   "true": "Cycas edentata",
-   "shown_first": "Cycas circinalis",
-   "times": 3
-  },
-  {
-   "true": "Nymphaea nouchali",
-   "shown_first": "Nymphaea pubescens",
-   "times": 3
-  },
-  {
-   "true": "Drosera rotundifolia",
-   "shown_first": "Drosera burmanni",
    "times": 3
   }
  ],
@@ -278,6 +278,11 @@
    "top1": 0.0
   },
   {
+   "species": "Alloteropsis semialata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Trichosanthes costata",
    "photos": 9,
    "top1": 0.0
@@ -289,11 +294,6 @@
   },
   {
    "species": "Digitaria violascens",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Carallia brachiata",
    "photos": 9,
    "top1": 0.0
   },
@@ -325,11 +325,6 @@
   {
    "species": "Amydrium zippelianum",
    "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Amaranthus spinosus",
-   "photos": 8,
    "top1": 0.0
   },
   {
@@ -410,6 +405,11 @@
   {
    "species": "Sapindus saponaria",
    "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Celastrus paniculatus",
+   "photos": 7,
    "top1": 0.0
   }
  ]
