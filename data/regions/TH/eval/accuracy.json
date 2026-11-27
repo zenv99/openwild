@@ -1,0 +1,416 @@
+{
+ "photos_tested": 27043,
+ "species_tested": 5481,
+ "species_total": 6052,
+ "top_k": {
+  "top1": 0.3686,
+  "top3": 0.4859,
+  "top5": 0.5352,
+  "top10": 0.6022
+ },
+ "median_rank": 4.0,
+ "most_confused": [
+  {
+   "true": "Erycibe peguensis",
+   "shown_first": "Argyreia capitiformis",
+   "times": 8
+  },
+  {
+   "true": "Argyreia capitiformis",
+   "shown_first": "Erycibe peguensis",
+   "times": 7
+  },
+  {
+   "true": "Phyllanthus androgynus",
+   "shown_first": "Breynia androgyna",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris parasitica",
+   "shown_first": "Christella parasitica",
+   "times": 6
+  },
+  {
+   "true": "Breynia androgyna",
+   "shown_first": "Phyllanthus androgynus",
+   "times": 6
+  },
+  {
+   "true": "Microsorum membranifolium",
+   "shown_first": "Phymatosorus membranifolius",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris arida",
+   "shown_first": "Christella arida",
+   "times": 6
+  },
+  {
+   "true": "Adenia cardiophylla",
+   "shown_first": "Adenia heterophylla",
+   "times": 6
+  },
+  {
+   "true": "Phymatosorus membranifolius",
+   "shown_first": "Microsorum membranifolium",
+   "times": 6
+  },
+  {
+   "true": "Christella parasitica",
+   "shown_first": "Thelypteris parasitica",
+   "times": 6
+  },
+  {
+   "true": "Adenia heterophylla",
+   "shown_first": "Adenia cardiophylla",
+   "times": 6
+  },
+  {
+   "true": "Christella arida",
+   "shown_first": "Thelypteris arida",
+   "times": 6
+  },
+  {
+   "true": "Pandanus tectorius",
+   "shown_first": "Pandanus odorifer",
+   "times": 5
+  },
+  {
+   "true": "Breynia vitis-idaea",
+   "shown_first": "Phyllanthus vitis-idaea",
+   "times": 5
+  },
+  {
+   "true": "Camphora parthenoxylon",
+   "shown_first": "Cinnamomum parthenoxylon",
+   "times": 5
+  },
+  {
+   "true": "Cinnamomum parthenoxylon",
+   "shown_first": "Camphora parthenoxylon",
+   "times": 5
+  },
+  {
+   "true": "Allamanda schottii",
+   "shown_first": "Allamanda cathartica",
+   "times": 5
+  },
+  {
+   "true": "Phyllanthus vitis-idaea",
+   "shown_first": "Breynia vitis-idaea",
+   "times": 5
+  },
+  {
+   "true": "Hemionitis anceps",
+   "shown_first": "Aleuritopteris anceps",
+   "times": 5
+  },
+  {
+   "true": "Aleuritopteris anceps",
+   "shown_first": "Hemionitis anceps",
+   "times": 5
+  },
+  {
+   "true": "Plantago major",
+   "shown_first": "Plantago asiatica",
+   "times": 4
+  },
+  {
+   "true": "Aeschynanthus radicans",
+   "shown_first": "Aeschynanthus pulcher",
+   "times": 4
+  },
+  {
+   "true": "Licuala peltata",
+   "shown_first": "Licuala grandis",
+   "times": 4
+  },
+  {
+   "true": "Leucas aspera",
+   "shown_first": "Leucas zeylanica",
+   "times": 4
+  },
+  {
+   "true": "Cymbidium crassifolium",
+   "shown_first": "Cymbidium bicolor",
+   "times": 4
+  },
+  {
+   "true": "Hemionitis gmorgana",
+   "shown_first": "Aleuritopteris rufa",
+   "times": 4
+  },
+  {
+   "true": "Ayenia grandifolia",
+   "shown_first": "Byttneria grandifolia",
+   "times": 4
+  },
+  {
+   "true": "Aleuritopteris rufa",
+   "shown_first": "Hemionitis gmorgana",
+   "times": 4
+  },
+  {
+   "true": "Trichophaea woolhopeia",
+   "shown_first": "Wilcoxina rehmii",
+   "times": 4
+  },
+  {
+   "true": "Licuala grandis",
+   "shown_first": "Licuala peltata",
+   "times": 4
+  },
+  {
+   "true": "Murraya koenigii",
+   "shown_first": "Bergera koenigii",
+   "times": 4
+  },
+  {
+   "true": "Agrostistachys borneensis",
+   "shown_first": "Agrostistachys gaudichaudii",
+   "times": 4
+  },
+  {
+   "true": "Agave americana",
+   "shown_first": "Agave sisalana",
+   "times": 4
+  },
+  {
+   "true": "Azanza lampas",
+   "shown_first": "Thespesia lampas",
+   "times": 4
+  },
+  {
+   "true": "Hydrocotyle verticillata",
+   "shown_first": "Hydrocotyle umbellata",
+   "times": 4
+  },
+  {
+   "true": "Pandanus odorifer",
+   "shown_first": "Pandanus tectorius",
+   "times": 4
+  },
+  {
+   "true": "Macaranga tanarius",
+   "shown_first": "Macaranga peltata",
+   "times": 3
+  },
+  {
+   "true": "Scleria levis",
+   "shown_first": "Scleria lithosperma",
+   "times": 3
+  },
+  {
+   "true": "Cibotium barometz",
+   "shown_first": "Diplazium polypodioides",
+   "times": 3
+  },
+  {
+   "true": "Cymbidium bicolor",
+   "shown_first": "Cymbidium crassifolium",
+   "times": 3
+  }
+ ],
+ "hardest_species": [
+  {
+   "species": "Chukrasia tabularis",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Dillenia pentagyna",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Scleria levis",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Aristolochia acuminata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Buchanania cochinchinensis",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Capparis sepiaria",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Epipremnum aureum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Artocarpus lacucha",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Vitex glabrata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Ceiba pentandra",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Limonia acidissima",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Ayenia grandifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Pongamia pinnata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Thysanolaena latifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Ximenia americana",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Persicaria posumbu",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Helicteres angustifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Paspalum scrobiculatum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Vincetoxicum hirsutum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Morella esculenta",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Trichosanthes costata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Citrus maxima",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Averrhoa carambola",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Terminalia chebula",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Malachra capitata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Callicarpa bodinieri",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Polystachya concreta",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Mimusops elengi",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Phoenix loureiroi",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus racemosa",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Heynea trijuga",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Morinda coreia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Heritiera littoralis",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Bidens pilosa",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Argyreia capitiformis",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Indigofera hirsuta",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Canavalia cathartica",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Intsia bijuga",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Cymbidium lancifolium",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Terminalia catappa",
+   "photos": 8,
+   "top1": 0.0
+  }
+ ]
+}
