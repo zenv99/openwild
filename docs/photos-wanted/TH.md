@@ -62,13 +62,13 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Garcinia merguensis* | 0 |
 | *Piper boehmeriifolium* | 0 |
 | *Tetrapilus salicifolius* | 0 |
-| *Urobotrya siamensis* | 0 |
+| ผักหวานเมา (*Urobotrya siamensis*) | 0 |
 | *Niesslia ligustica* | 0 |
 | *Rhizophlyctis rosea* | 0 |
 | *Castanediella couratarii* | 0 |
 | Kreideschimmel (*Hyphopichia burtonii*) | 0 |
 | *Pseuduvaria rugosa* | 0 |
-| *Embelia sessiliflora* | 0 |
+| ส้มกุ่ย (*Embelia sessiliflora*) | 0 |
 | *Memecylon plebejum* | 0 |
 | *Diospyros bejaudii* | 0 |
 | *Aporosa aurea* | 0 |
@@ -110,7 +110,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Geminibasidium hirsutum* | 0 |
 | *Syrrhopodon gardneri* | 0 |
 | *Fimbristylis hookeriana* | 0 |
-| *Indigofera caloneura* | 0 |
+| ครามขาว (*Indigofera caloneura*) | 0 |
 | *Orophea polycarpa* | 0 |
 | *Marsdenia glabra* | 0 |
 | *Gymnosporia stylosa* | 0 |
@@ -122,9 +122,9 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Tabernaemontana peduncularis* | 0 |
 | *Christella subelata* | 0 |
 | *Walsura pinnata* | 0 |
-| *Sphenodesme pentandra* | 0 |
+| ฮ่อสะพายควาย (*Sphenodesme pentandra*) | 0 |
 | *Lithocarpus lindleyanus* | 0 |
-| *Lithocarpus sootepensis* | 0 |
+| ก่อหัวหมู (*Lithocarpus sootepensis*) | 0 |
 | *Castanopsis diversifolia* | 0 |
 | *Crinitomyces ghanaensis* | 0 |
 | *Flemingia sootepensis* | 0 |
@@ -154,7 +154,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Fimbristylis fusca* | 0 |
 | *Crotalaria lejoloba* | 0 |
 | *Strobilanthes speciosa* | 0 |
-| *Platostoma cochinchinense* | 0 |
+| Mesona capitata (*Platostoma cochinchinense*) | 0 |
 | *Thunbergia similis* | 0 |
 | *Ardisia fulva* | 0 |
 | *Strobilanthes esquirolii* | 0 |
@@ -174,7 +174,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Tabernaemontana bufalina* | 0 |
 | *Cymaria dichotoma* | 0 |
 | *Flemingia stricta* | 0 |
-| *Lagerstroemia cochinchinensis* | 0 |
+| ตะแบกเกรียบ (*Lagerstroemia cochinchinensis*) | 0 |
 | *Lactifluus midnapurensis* | 0 |
 | *Pseudorhypophila marina* | 0 |
 | *Tomentella changbaiensis* | 0 |
@@ -245,17 +245,17 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Calyptothecium wightii* | 0 |
 | *Mussaenda parva* | 0 |
 | *Paederia pilifera* | 0 |
-| *Indigofera squalida* | 0 |
+| ครามคาย (*Indigofera squalida*) | 0 |
 | *Aristolochia cambodiana* | 0 |
 | *Maclura fruticosa* | 0 |
 | *Micromelum hirsutum* | 0 |
 | *Urophyllum longifolium* | 0 |
-| *Isodon ternifolius* | 0 |
+| ผักอีหลืน (*Isodon ternifolius*) | 0 |
 | *Moullava digyna* | 0 |
 | *Ochronectria thailandica* | 0 |
 | *Claopodium assurgens* | 0 |
 | *Trigonostemon quocensis* | 0 |
-| *Syzygium lineatum* | 0 |
+| ฝาด (*Syzygium lineatum*) | 0 |
 | *Gluta obovata* | 0 |
 | *Knema elegans* | 0 |
 | *Viburnum sambucinum* | 0 |
@@ -286,7 +286,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Taxithelium instratum* | 0 |
 | *Globba garrettii* | 0 |
 | *Hyptianthera stricta* | 0 |
-| *Indigofera dosua* | 0 |
+| ถั่วดิน (*Indigofera dosua*) | 0 |
 | *Croton kongensis* | 0 |
 | *Cleistanthus papyraceus* | 0 |
 | *Leucomeris decora* | 0 |
@@ -294,13 +294,13 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Lithocarpus garrettianus* | 0 |
 | *Rungia parviflora* | 0 |
 | *Vatica odorata* | 0 |
-| *Phanera curtisii* | 0 |
+| Bauhinia curtisii (*Phanera curtisii*) | 0 |
 | *Wurfbainia testacea* | 0 |
 | *Holomitrium densifolium* | 0 |
 | *Zingiber smilesianum* | 0 |
 | *Ixora brunonis* | 0 |
 | *Argostemma diversifolium* | 0 |
 | *Crotalaria kurzii* | 0 |
-| *Macaranga siamensis* | 0 |
+| ตองสยาม (*Macaranga siamensis*) | 0 |
 | *Epigynum cochinchinensis* | 0 |
 | *Toxicodendron rhetsoides* | 0 |

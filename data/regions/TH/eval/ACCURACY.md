@@ -3,15 +3,15 @@
 Leave-one-out on the pack's own reference photos: each photo is matched as if a user had just taken it,
 with its own fingerprint hidden. Good labelled photos, so treat this as an upper bound for real use.
 
-- Photos tested: 27043 across 5481 species (of 6052 with photos; a species needs 2+ photos to be tested)
-- Right plant shown first: 36.9%
-- In the top 3: 48.6% · top 5: 53.5% · top 10: 60.2%
+- Photos tested: 32542 across 6859 species (of 7784 with photos; a species needs 2+ photos to be tested)
+- Right plant shown first: 36.1%
+- In the top 3: 47.9% · top 5: 52.8% · top 10: 59.2%
 - Median position of the right plant: 4.0
 
 ## Most often confused (true plant -> shown first instead)
 
-- Erycibe peguensis -> Argyreia capitiformis (8x)
 - Argyreia capitiformis -> Erycibe peguensis (7x)
+- Erycibe peguensis -> Argyreia capitiformis (7x)
 - Phyllanthus androgynus -> Breynia androgyna (6x)
 - Thelypteris parasitica -> Christella parasitica (6x)
 - Breynia androgyna -> Phyllanthus androgynus (6x)
@@ -23,6 +23,7 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Adenia heterophylla -> Adenia cardiophylla (6x)
 - Christella arida -> Thelypteris arida (6x)
 - Pandanus tectorius -> Pandanus odorifer (5x)
+- Aleuritopteris rufa -> Hemionitis gmorgana (5x)
 - Breynia vitis-idaea -> Phyllanthus vitis-idaea (5x)
 - Camphora parthenoxylon -> Cinnamomum parthenoxylon (5x)
 - Cinnamomum parthenoxylon -> Camphora parthenoxylon (5x)
@@ -32,9 +33,8 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Aleuritopteris anceps -> Hemionitis anceps (5x)
 - Plantago major -> Plantago asiatica (4x)
 - Aeschynanthus radicans -> Aeschynanthus pulcher (4x)
+- Fusarium concentricum -> Sarocladium strictum (4x)
 - Licuala peltata -> Licuala grandis (4x)
-- Leucas aspera -> Leucas zeylanica (4x)
-- Cymbidium crassifolium -> Cymbidium bicolor (4x)
 
 ## Hardest species (3+ test photos, lowest top-1)
 

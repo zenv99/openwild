@@ -1,23 +1,23 @@
 {
- "photos_tested": 27043,
- "species_tested": 5481,
- "species_total": 6052,
+ "photos_tested": 32542,
+ "species_tested": 6859,
+ "species_total": 7784,
  "top_k": {
-  "top1": 0.3686,
-  "top3": 0.4859,
-  "top5": 0.5352,
-  "top10": 0.6022
+  "top1": 0.3613,
+  "top3": 0.4787,
+  "top5": 0.5275,
+  "top10": 0.5922
  },
  "median_rank": 4.0,
  "most_confused": [
   {
-   "true": "Erycibe peguensis",
-   "shown_first": "Argyreia capitiformis",
-   "times": 8
-  },
-  {
    "true": "Argyreia capitiformis",
    "shown_first": "Erycibe peguensis",
+   "times": 7
+  },
+  {
+   "true": "Erycibe peguensis",
+   "shown_first": "Argyreia capitiformis",
    "times": 7
   },
   {
@@ -76,6 +76,11 @@
    "times": 5
   },
   {
+   "true": "Aleuritopteris rufa",
+   "shown_first": "Hemionitis gmorgana",
+   "times": 5
+  },
+  {
    "true": "Breynia vitis-idaea",
    "shown_first": "Phyllanthus vitis-idaea",
    "times": 5
@@ -121,6 +126,11 @@
    "times": 4
   },
   {
+   "true": "Fusarium concentricum",
+   "shown_first": "Sarocladium strictum",
+   "times": 4
+  },
+  {
    "true": "Licuala peltata",
    "shown_first": "Licuala grandis",
    "times": 4
@@ -146,11 +156,6 @@
    "times": 4
   },
   {
-   "true": "Aleuritopteris rufa",
-   "shown_first": "Hemionitis gmorgana",
-   "times": 4
-  },
-  {
    "true": "Trichophaea woolhopeia",
    "shown_first": "Wilcoxina rehmii",
    "times": 4
@@ -171,6 +176,11 @@
    "times": 4
   },
   {
+   "true": "Glochidion obscurum",
+   "shown_first": "Phyllanthus obscurus",
+   "times": 4
+  },
+  {
    "true": "Agave americana",
    "shown_first": "Agave sisalana",
    "times": 4
@@ -178,6 +188,11 @@
   {
    "true": "Azanza lampas",
    "shown_first": "Thespesia lampas",
+   "times": 4
+  },
+  {
+   "true": "Staurogyne spathulata",
+   "shown_first": "Staurogyne spatulata",
    "times": 4
   },
   {
@@ -191,24 +206,9 @@
    "times": 4
   },
   {
-   "true": "Macaranga tanarius",
-   "shown_first": "Macaranga peltata",
-   "times": 3
-  },
-  {
-   "true": "Scleria levis",
-   "shown_first": "Scleria lithosperma",
-   "times": 3
-  },
-  {
-   "true": "Cibotium barometz",
-   "shown_first": "Diplazium polypodioides",
-   "times": 3
-  },
-  {
-   "true": "Cymbidium bicolor",
-   "shown_first": "Cymbidium crassifolium",
-   "times": 3
+   "true": "Blumeopsis flava",
+   "shown_first": "Blumea flava",
+   "times": 4
   }
  ],
  "hardest_species": [
@@ -348,6 +348,11 @@
    "top1": 0.0
   },
   {
+   "species": "Nicotiana tabacum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Mimusops elengi",
    "photos": 9,
    "top1": 0.0
@@ -398,17 +403,12 @@
    "top1": 0.0
   },
   {
+   "species": "Aristida adscensionis",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
    "species": "Intsia bijuga",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Cymbidium lancifolium",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Terminalia catappa",
    "photos": 8,
    "top1": 0.0
   }
