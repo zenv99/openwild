@@ -17,3 +17,19 @@ android/.idea/
 # Built artefacts: packs via GitHub Releases (bundled packs + the model live in android assets)
 *.owpack
 !android/app/src/main/assets/packs/*.owpack
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+key.properties
+keystore.properties
+google-services.json
+service-account*.json
+.dev.vars
+keys-local/
