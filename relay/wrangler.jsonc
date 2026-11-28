@@ -1,0 +1,26 @@
+{
+  // OpenWild upload relay. Deploy: npx wrangler deploy (from relay/).
+  // Secrets (never in this file): TICKET_KEY, and GH_APP_ID + GH_APP_PRIVATE_KEY (GitHub App, preferred)
+  // or GH_TOKEN (fine-grained token, contents:write on the inbox repo only). Set with: npx wrangler secret put NAME
+  "name": "openwild-relay",
+  "main": "src/index.js",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // No request logs: the app promises no location or device data, so the relay keeps none either.
+  "observability": { "enabled": false },
+  "vars": {
+    "INBOX_REPO": "zenv99/openwild-inbox",
+    "SETUP_OWNER": "zenv99",
+    // Public half of an offline key; only used by /setup to hand the new app key over encrypted.
+    "SETUP_PUBKEY": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAjOJswJMfJtW9Iri2vWgZJdc/K0e4gkb+e2AGiDN35ksi0JDu4EEs6prp2G8PohyJUxmnPrUVhRO7I1w2Z52ZjgaS7g81ztugZItWSGB8xdp2rb1oTow0KMQeS+yWXWkYABpF7x0zYUhKBga0tkgdHcDu1c8gBKJFz658ISrU9HiLzFeGa5eGo5YVHg9BFLw3c2hOmu9zrJ/Hl4mwKHqjoEEuEaeuR95qas6wrvSPB4ApaFbxgaGnOKdfZt/RG/hsZxLn+FS1KY0kTeys9RWSBsnmwYHaJWk3eNCWFXigM/Q0eTJ1Ef2bAoMjz0c/RZDv6LZhL+UFAqpvy+AirDyzlxM2xLxEfaaZFZ6TVGCeJsOAdl5LraReIc7/sqJ18y5fl963M2jrviU81Eu0YXxyXOEpJRn0u+YnJO+2gqFRmcGKefL5F69kh0pQH/qG2WwEf7v0p2iNNxHrBOjRRUcWZK32G56Rn5GYtBmpvSqEudPS+ED5hBx/q0EwkFcNSGGbAgMBAAE="
+  },
+  "kv_namespaces": [{ "binding": "SETUP_KV", "id": "814bfb00cadc4f0d98a86d13825a9fd4" }],
+  // Per-IP limits (per Cloudflare location). Generous, because phones on one carrier often share an IP.
+  "ratelimits": [
+    { "name": "RL_WRITE", "namespace_id": "41001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RL_PHOTO", "namespace_id": "41002", "simple": { "limit": 120, "period": 60 } },
+    { "name": "RL_READ", "namespace_id": "41003", "simple": { "limit": 120, "period": 60 } }
+  ]
+}

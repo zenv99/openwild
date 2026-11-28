@@ -1,0 +1,36 @@
+# OpenWild upload relay
+
+A small Cloudflare Worker between the app and the private `openwild-inbox` repository. The app carries
+no key; the relay holds the only credential, checks every request and writes exactly the files the app
+used to write itself, so the inbox bots did not change.
+
+| Request | What it does |
+| --- | --- |
+| `POST /v1/begin` `{type: submission\|report\|scan, region, name}` | Picks the folder and id, returns `{id, ticket}` (signed, 1 hour) |
+| `PUT /v1/photo?n=1&tag=leaves` + `X-Upload-Ticket`, body `image/jpeg` | Writes `<folder>/<n>_<tag>.jpg` (JPEG only, at most 4 MB) |
+| `POST /v1/finish` `{ticket, photos:[{n,tag}], ...}` | Writes `submission.json` / `report.json` / `meta.json` last, built by the relay |
+| `POST /v1/feedback` `{region, species, kind, fields}` | Writes `feedback/<region>/<plant>/<kind>_<id>.json` |
+| `GET /v1/scan/<id>` | The online-check answer, or 404 while it is pending |
+| `GET /v1/health` | `{ok, ready}` |
+
+Safety: the relay chooses every path (region, kind and tag are pattern-checked, plant names only reach a
+path through the same slug rule the app used), never overwrites a file, caps sizes, rate-limits per IP,
+keeps no request logs, and never logs or returns its credential.
+
+## Credential
+
+Preferred: a private GitHub App installed on `openwild-inbox` only, with Contents: write. The relay
+signs a JWT with the app key and gets a 1-hour installation token limited to that repository. Set it up
+once by opening `https://openwild-relay.q-21f.workers.dev/setup` (GitHub's manifest flow: create, then
+install on the inbox only); then a maintainer runs `node scripts/finish-setup.mjs <setup-key.pem>` to
+move the key into Worker secrets. `/setup` switches itself off once the relay has a credential.
+
+Fallback: a fine-grained token (Contents: write on `openwild-inbox` only) in the `GH_TOKEN` secret.
+
+Secrets, set with `npx wrangler secret put NAME`, never committed: `TICKET_KEY`, `GH_APP_ID`,
+`GH_APP_PRIVATE_KEY` (PKCS#8 PEM), or `GH_TOKEN`.
+
+## Develop
+
+    npm test              # node:test, no network
+    npx wrangler deploy   # from relay/
