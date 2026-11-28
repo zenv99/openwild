@@ -4,7 +4,7 @@
 
 **Free, offline plant and mushroom identification for everyone — built for the moment you have no signal and need to know what you're looking at.**
 
-<p align="center"><img src="docs/images/archon-aerospace-logo.png" alt="Archon Aerospace" height="40"></p>
+<p align="center"><img src="docs/images/archon-aerospace-logo.jpg" alt="Archon Aerospace" height="40"></p>
 
 *Owned and published by Archon Aerospace Inc. "I'm a US Marine, and we may be foraging for survival one day. This is the go-to app. Hope you enjoy."*
 
