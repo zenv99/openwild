@@ -4,7 +4,9 @@
 
 **Free, offline plant and mushroom identification for everyone — built for the moment you have no signal and need to know what you're looking at.**
 
-*An Archon Aerospace project. "I'm a US Marine, and we may be foraging for survival one day. This is the go-to app. Hope you enjoy."*
+<p align="center"><img src="docs/images/archon-aerospace-logo.png" alt="Archon Aerospace" height="40"></p>
+
+*Owned and published by Archon Aerospace Inc. "I'm a US Marine, and we may be foraging for survival one day. This is the go-to app. Hope you enjoy."*
 
 OpenWild is a free, open-source, non-commercial Android app. Point the camera at a plant or mushroom, take a few photos, and the app tells you what it most likely is, how confident it is, and what happens if it's eaten — harms first. Everything runs on the phone. No account, no ads, no tracking, no internet required after you download your region.
 
