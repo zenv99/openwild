@@ -1,0 +1,11 @@
+{
+  "name": "openwild-relay",
+  "private": true,
+  "type": "module",
+  "description": "Upload relay for the OpenWild app: holds the inbox credential so the app carries none.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler deploy"
+  },
+  "engines": { "node": ">=20" }
+}

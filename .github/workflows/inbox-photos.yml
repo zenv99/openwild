@@ -9,8 +9,8 @@ name: Photo inbox -> library
 #   review  -> moved to review/ in the inbox and a "inbox-review" issue opened; add the label "approved" to accept
 #   reject  -> deleted from the inbox
 # Needs the repo secret INBOX_DEPLOY_KEY: the private half of an SSH deploy key on zenv99/openwild-inbox
-# with write access (the job moves or deletes processed submissions). The app's API token is a separate
-# secret (INBOX_TOKEN) and is not used here.
+# with write access (the job moves or deletes processed submissions). The app itself holds no key: it
+# uploads through the OpenWild relay (relay/), which writes the same inbox layout.
 on:
   schedule:
     - cron: "*/30 * * * *"

@@ -37,12 +37,9 @@ android {
         // The app has no INTERNET permission; keep network code paths switched off too.
         buildConfigField("boolean", "ALLOW_NETWORK", "true")
         // Photo inbox: users can send their plant photos (after a permission screen) to a private repo,
-        // where a bot checks them. The key only allows writing files to that one repo. Empty = feature off,
-        // and the app falls back to the GitHub upload form.
-        val inboxRepo = (findProperty("inboxRepo") as String?) ?: "zenv99/openwild-inbox"
-        val inboxToken = System.getenv("OW_INBOX_TOKEN") ?: ""
-        buildConfigField("String", "INBOX_REPO", "\"$inboxRepo\"")
-        buildConfigField("String", "INBOX_TOKEN", "\"$inboxToken\"")
+        // where a bot checks them. Uploads go through the OpenWild relay (relay/), which holds the only
+        // credential; the APK carries no key. Release builds send; debug builds only with -PinboxDebug=true.
+        buildConfigField("boolean", "INBOX_ENABLED", "true")
         // Optional Pl@ntNet key for a private build. Empty in source and in CI.
         // A key typed in the app replaces this. Never commit a real key.
         val plantnetKey = (System.getenv("OW_PLANTNET_API_KEY") ?: (findProperty("plantnetApiKey") as String?) ?: "")
@@ -74,6 +71,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            val inboxDebug = (findProperty("inboxDebug") as String?) == "true"
+            buildConfigField("boolean", "INBOX_ENABLED", "$inboxDebug")
+        }
         release {
             // Not debuggable, shrunk and obfuscated. Signed with the private release key when CI has it.
             signingConfig = signingConfigs.getByName(if (releaseStore != null) "release" else "debug")
