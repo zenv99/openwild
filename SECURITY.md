@@ -20,7 +20,7 @@ Any APK installed outside the Play Store from a developer Google doesn't know tr
 
 ## Signing key
 
-Builds are currently signed with the key in `android/app/openwild-dev.keystore`, which is public in this repo. **Only install OpenWild from this repo's Releases page.** Before public distribution, create a private release key and add it as GitHub secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`); the build will be switched to use it.
+Releases are signed with a private key held only in CI secrets. **Only install OpenWild from this repo's Releases page.** Local debug builds use the default Android debug key.
 
 ## Reporting a problem
 

@@ -14,6 +14,20 @@ val feedbackEmail: String = (findProperty("feedbackEmail") as String?) ?: ""
 // Google Play restricts in-app donation links; build Play releases with -PshowDonations=false.
 val showDonations: Boolean = ((findProperty("showDonations") as String?) ?: "true").toBoolean()
 
+// Private release key, supplied by CI from GitHub secrets (never committed).
+// Debug builds use the default Android debug key. A release task that needs
+// signing fails if the private key is missing (no fallback). CI pull requests
+// can package an unsigned release with -PunsignedRelease=true.
+val releaseStorePath = System.getenv("OW_KEYSTORE")?.takeIf { it.isNotBlank() && file(it).exists() }
+val releaseStorePassword = System.getenv("OW_STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+val releaseKeyAlias = System.getenv("OW_KEY_ALIAS")?.takeIf { it.isNotBlank() }
+val releaseKeyPassword = System.getenv("OW_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+val hasReleaseSigning = releaseStorePath != null &&
+    releaseStorePassword != null &&
+    releaseKeyAlias != null &&
+    releaseKeyPassword != null
+val allowUnsignedRelease = (findProperty("unsignedRelease") as String?) == "true"
+
 android {
     namespace = "org.openwild.app"
     compileSdk = 35
@@ -47,26 +61,12 @@ android {
         buildConfigField("String", "PLANTNET_API_KEY", "\"$plantnetKey\"")
     }
 
-    signingConfigs {
-        // Shared debug key committed to the repo so every CI build can be installed over the last one.
-        // NOT for Play Store releases — create a private release key for that.
-        getByName("debug") {
-            storeFile = file("openwild-dev.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-    }
-
-    // Private release key, supplied by CI from GitHub secrets (never committed). Without it (forks,
-    // local builds) the release APK falls back to the public dev key and cannot update an official install.
-    val releaseStore = System.getenv("OW_KEYSTORE")?.takeIf { file(it).exists() }
-    if (releaseStore != null) {
+    if (hasReleaseSigning) {
         signingConfigs.create("release") {
-            storeFile = file(releaseStore)
-            storePassword = System.getenv("OW_STORE_PASSWORD")
-            keyAlias = System.getenv("OW_KEY_ALIAS")
-            keyPassword = System.getenv("OW_KEY_PASSWORD")
+            storeFile = file(releaseStorePath!!)
+            storePassword = releaseStorePassword!!
+            keyAlias = releaseKeyAlias!!
+            keyPassword = releaseKeyPassword!!
         }
     }
 
@@ -76,8 +76,10 @@ android {
             buildConfigField("boolean", "INBOX_ENABLED", "$inboxDebug")
         }
         release {
-            // Not debuggable, shrunk and obfuscated. Signed with the private release key when CI has it.
-            signingConfig = signingConfigs.getByName(if (releaseStore != null) "release" else "debug")
+            // Not debuggable, shrunk and obfuscated. Signed only with the private release key.
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
@@ -117,4 +119,22 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation(libs.junit)
+}
+
+gradle.taskGraph.whenReady {
+    val needsSignedRelease = allTasks.any { task ->
+        val n = task.name
+        n == "assembleRelease" ||
+            n == "bundleRelease" ||
+            n.startsWith("signRelease") ||
+            n == "packageReleaseBundle"
+    }
+    if (needsSignedRelease && !hasReleaseSigning && !allowUnsignedRelease) {
+        throw GradleException(
+            "Release signing requires OW_KEYSTORE, OW_STORE_PASSWORD, OW_KEY_ALIAS, and OW_KEY_PASSWORD. " +
+                "These come from CI secrets and are never committed. " +
+                "Debug builds use the default Android debug key. " +
+                "For an unsigned release APK (CI checks), pass -PunsignedRelease=true."
+        )
+    }
 }
