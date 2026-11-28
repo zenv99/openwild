@@ -226,7 +226,7 @@
     <string name="survival_rules">Survival priorities: shelter, water, fire, then food. Never eat anything you can\'t identify with certainty. Plants first; mushrooms last.</string>
 
     <!-- about -->
-    <string name="created_by">Owned and published by Archon Aerospace Inc</string>
+    <string name="created_by">A project of Archon Aerospace Inc</string>
     <string name="creator_bio">I\'m a US Marine, and we may be foraging for survival one day. This is the go-to app. Hope you enjoy.</string>
     <string name="gift_line">Free forever, open source, and private. A gift to anyone who finds themselves in the wild.</string>
     <string name="donate">Support OpenWild</string>
