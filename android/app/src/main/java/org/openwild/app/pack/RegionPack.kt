@@ -8,7 +8,6 @@ import org.openwild.app.core.PrototypeIndex
 import org.openwild.app.core.SpeciesContent
 import org.openwild.app.core.SpeciesTable
 import org.openwild.app.data.ContentParser
-import java.io.ByteArrayOutputStream
 import java.io.Closeable
 import java.io.File
 
@@ -41,7 +40,19 @@ class RegionPack(file: File) : Closeable {
 
     val species: SpeciesTable
     private lateinit var akaJson: Array<String?>
-    private lateinit var akaSearch: Array<String>
+
+    /** Lowercase text of every other name, for search ("biduri", "jaba", "crown flower" all find Calotropis).
+     *  Built on the first search rather than at pack load, so opening a pack stays fast. */
+    private val akaSearch: Array<String> by lazy {
+        Array(akaJson.size) { i ->
+            akaJson[i]?.let { j -> runCatching { org.json.JSONObject(j).let { o -> o.keys().asSequence().joinToString(" | ") { o.optString(it) } } }.getOrNull() }
+                ?.lowercase() ?: ""
+        }
+    }
+
+    /** Lowercase names, built once instead of on every keystroke of a search. */
+    private val sciLower: Array<String> by lazy { Array(species.size) { species.scientificNames[it].lowercase() } }
+    private val commonLower: Array<String?> by lazy { Array(species.size) { species.commonNames[it]?.lowercase() } }
     private val idToIndex: Map<Long, Int>
     val index: PrototypeIndex
 
@@ -65,32 +76,12 @@ class RegionPack(file: File) : Closeable {
             }
         }
         akaJson = akaRows.toTypedArray()
-        // Lowercase text of every other name, for search ("biduri", "jaba", "crown flower" all find Calotropis).
-        akaSearch = Array(akaRows.size) { i ->
-            akaRows[i]?.let { j -> runCatching { org.json.JSONObject(j).let { o -> o.keys().asSequence().joinToString(" | ") { o.optString(it) } } }.getOrNull() }
-                ?.lowercase() ?: ""
-        }
         val n = ids.size
         val months = Array(12) { m -> IntArray(n) { i -> monthRows[i]?.getOrNull(m)?.toInt()?.and(0xFF) ?: 128 } }
         species = SpeciesTable(ids.toLongArray(), sci.toTypedArray(), common.toTypedArray(), fungus.toBooleanArray(), counts.toIntArray(), months)
         idToIndex = ids.withIndex().associate { (i, id) -> id to i }
 
-        val vecs = ByteArrayOutputStream()
-        val scales = ArrayList<Float>()
-        val owner = ArrayList<Int>()
-        val isText = ArrayList<Boolean>()
-        db.rawQuery("SELECT species_id, vec, scale, kind FROM prototype ORDER BY id", null).use { c ->
-            while (c.moveToNext()) {
-                val sp = idToIndex[c.getLong(0)] ?: continue
-                val blob = c.getBlob(1)
-                if (blob.size != dim) continue
-                vecs.write(blob)
-                scales += c.getFloat(2)
-                owner += sp
-                isText += c.getString(3) == "text"
-            }
-        }
-        index = PrototypeIndex(dim, vecs.toByteArray(), scales.toFloatArray(), owner.toIntArray(), isText.toBooleanArray(), n)
+        index = loadPrototypes(db, dim, idToIndex, n) ?: PrototypeIndex(dim, ByteArray(0), FloatArray(0), IntArray(0), BooleanArray(0), n)
     }
 
     /**
@@ -107,24 +98,9 @@ class RegionPack(file: File) : Closeable {
             b.rawQuery("SELECT key, value FROM meta", null).use { c -> while (c.moveToNext()) bm[c.getString(0)] = c.getString(1) }
             if (bm["region_id"] != regionId || !boostFits(bm["pack_version"]?.toIntOrNull() ?: -1)) return@use null
             val bdim = bm["embedding_dim"]?.toIntOrNull() ?: return@use null
-            val vecs = ByteArrayOutputStream()
-            val scales = ArrayList<Float>()
-            val owner = ArrayList<Int>()
-            val text = ArrayList<Boolean>()
-            b.rawQuery("SELECT species_id, vec, scale, kind FROM prototype ORDER BY id", null).use { c ->
-                while (c.moveToNext()) {
-                    val sp = idToIndex[c.getLong(0)] ?: continue
-                    val blob = c.getBlob(1)
-                    if (blob.size != bdim) continue
-                    vecs.write(blob)
-                    scales += c.getFloat(2)
-                    owner += sp
-                    text += c.getString(3) == "text"
-                }
-            }
+            val loaded = loadPrototypes(b, bdim, idToIndex, species.ids.size)
             boostTextOffset = bm["text_offset"]?.toDoubleOrNull() ?: 0.0
-            if (scales.isEmpty()) null
-            else PrototypeIndex(bdim, vecs.toByteArray(), scales.toFloatArray(), owner.toIntArray(), text.toBooleanArray(), species.ids.size)
+            loaded
         }
     }.getOrNull()
 
@@ -244,7 +220,7 @@ class RegionPack(file: File) : Closeable {
     /** Offline search over scientific and common names, most-observed first. */
     fun search(query: String, filter: ExploreFilter, limit: Int = 300): List<Int> {
         val q = query.trim().lowercase()
-        val flags = if (filter in setOf(ExploreFilter.DEADLY, ExploreFilter.SURVIVAL, ExploreFilter.PSYCHOACTIVE)) safety else null
+        val flags = if (filter == ExploreFilter.DEADLY || filter == ExploreFilter.SURVIVAL || filter == ExploreFilter.PSYCHOACTIVE) safety else null
         return species.ids.indices.asSequence()
             .filter { i ->
                 when (filter) {
@@ -258,8 +234,8 @@ class RegionPack(file: File) : Closeable {
                 }
             }
             .filter { i ->
-                q.isEmpty() || species.scientificNames[i].lowercase().contains(q) ||
-                    (species.commonNames[i]?.lowercase()?.contains(q) == true) ||
+                q.isEmpty() || sciLower[i].contains(q) ||
+                    (commonLower[i]?.contains(q) == true) ||
                     akaSearch.getOrNull(i)?.contains(q) == true
             }
             .sortedByDescending { species.obsCounts[it] }
@@ -394,6 +370,37 @@ class RegionPack(file: File) : Closeable {
     companion object {
         const val WANTED_MIN = 3
         val WANTED_STAGES = listOf("closeup", "leaves", "flower", "fruit", "bark", "seedling")
+
+        /**
+         * Reads a pack's prototype table straight into pre-sized primitive arrays (no boxing, no growing buffer
+         * copied at the end), so loading a 25k-prototype pack needs about one copy of the vectors in memory instead of
+         * two to three. Rows for unknown species or with the wrong length are skipped, as before.
+         * Returns null when no row fits.
+         */
+        private fun loadPrototypes(db: SQLiteDatabase, dim: Int, idToIndex: Map<Long, Int>, speciesCount: Int): PrototypeIndex? {
+            val expected = db.rawQuery("SELECT count(*) FROM prototype", null).use { c -> if (c.moveToFirst()) c.getInt(0) else 0 }
+            if (expected <= 0 || dim <= 0) return null
+            val vecs = ByteArray(expected * dim)
+            val scales = FloatArray(expected)
+            val owner = IntArray(expected)
+            val isText = BooleanArray(expected)
+            var n = 0
+            db.rawQuery("SELECT species_id, vec, scale, kind = 'text' FROM prototype ORDER BY id", null).use { c ->
+                while (n < expected && c.moveToNext()) {
+                    val sp = idToIndex[c.getLong(0)] ?: continue
+                    val blob = c.getBlob(1)
+                    if (blob.size != dim) continue
+                    System.arraycopy(blob, 0, vecs, n * dim, dim)
+                    scales[n] = c.getFloat(2)
+                    owner[n] = sp
+                    isText[n] = c.getInt(3) == 1
+                    n++
+                }
+            }
+            if (n == 0) return null
+            return if (n == expected) PrototypeIndex(dim, vecs, scales, owner, isText, speciesCount)
+            else PrototypeIndex(dim, vecs.copyOf(n * dim), scales.copyOf(n), owner.copyOf(n), isText.copyOf(n), speciesCount)
+        }
 
         private fun floats(blob: ByteArray): FloatArray {
             val buf = java.nio.ByteBuffer.wrap(blob).order(java.nio.ByteOrder.LITTLE_ENDIAN).asFloatBuffer()

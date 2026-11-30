@@ -46,6 +46,7 @@ class PrototypeIndex(
     ): Array<DoubleArray> {
         embeddings.forEach { require(it.size == dim) { "embedding has ${it.size} dims, pack expects $dim" } }
         val n = embeddings.size
+        val queries = embeddings.toTypedArray()   // plain array: no List/iterator access in the hot loop
         val chunks = if (parallel && size >= PARALLEL_MIN) Runtime.getRuntime().availableProcessors().coerceIn(1, 8) else 1
         val partial = Array(chunks) { Array(n) { DoubleArray(speciesCount) { Double.NEGATIVE_INFINITY } } }
         val per = (size + chunks - 1) / chunks
@@ -57,8 +58,9 @@ class PrototypeIndex(
                 if (allowed != null && !allowed[sp]) continue
                 val base = j * dim
                 val penalty = if (isText[j]) textPenalty else 0.0
+                val scale = scales[j]
                 for (p in 0 until n) {
-                    val sim = dot(embeddings[p], base) * scales[j] - penalty
+                    val sim = dot(queries[p], base) * scale - penalty
                     if (sim > out[p][sp]) out[p][sp] = sim
                 }
             }

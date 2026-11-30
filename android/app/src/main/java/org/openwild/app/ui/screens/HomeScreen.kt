@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.Role
 import org.openwild.app.R
 import org.openwild.app.pack.RegionPack
 import org.openwild.app.ui.AppViewModel
@@ -112,7 +113,7 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
                                     else -> Color.White.copy(alpha = 0.3f)
                                 },
                             )
-                            .clickable(enabled = regionOn) { vm.startCapture() }
+                            .clickable(enabled = regionOn, role = Role.Button) { vm.startCapture() }
                             .padding(horizontal = 28.dp, vertical = 16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

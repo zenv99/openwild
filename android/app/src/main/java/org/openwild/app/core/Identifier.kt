@@ -25,6 +25,9 @@ class Identifier(
     private val params: ConfidenceParams,
     private val projection: Projection? = null,
 ) {
+    /** Observation counts with the cultivated-plant floor. The species table never changes, so this is computed once. */
+    private val flooredCounts: IntArray by lazy { Cultivated.floorCounts(species.scientificNames, species.obsCounts) }
+
     fun identify(embeddings: List<FloatArray>, filter: KingdomFilter, month: Int /* 1..12 */): ConfidenceResult {
         val allowed = when (filter) {
             KingdomFilter.ANY -> null
@@ -33,8 +36,7 @@ class Identifier(
         }
         val inputs = if (projection != null) embeddings.map { projection.apply(it) } else embeddings
         val sim = index.similarityBatch(inputs, params.textProtoPenalty, allowed)
-        val counts = Cultivated.floorCounts(species.scientificNames, species.obsCounts)
-        val prior = Confidence.prior(counts, species.months[(month - 1).coerceIn(0, 11)])
+        val prior = Confidence.prior(flooredCounts, species.months[(month - 1).coerceIn(0, 11)])
         val logPrior = DoubleArray(prior.size) { ln(prior[it]) }
         return Confidence.score(sim, logPrior, params)
     }
