@@ -278,6 +278,11 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
 
         if (state.photos.isNotEmpty()) {
             Text(stringResource(R.string.photo_part), style = MaterialTheme.typography.labelLarge)
+            Text(
+                stringResource(if (state.filter == KingdomFilter.FUNGI) R.string.photo_order_fungi else R.string.photo_order_plants),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 itemsIndexed(state.photos) { i, photo -> Thumb(i, photo, state.filter, vm) }
             }

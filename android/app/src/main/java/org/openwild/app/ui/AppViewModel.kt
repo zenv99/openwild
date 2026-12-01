@@ -29,6 +29,7 @@ import org.openwild.app.ml.ImageUtils
 import org.openwild.app.pack.Location
 import org.openwild.app.pack.PackManager
 import org.openwild.app.pack.RegionPack
+import org.openwild.app.pack.TransferProgress
 import java.util.Calendar
 
 enum class PhotoPart(val label: Int, val forFungus: Boolean, val isUnderside: Boolean = false) {
@@ -103,7 +104,7 @@ data class UiState(
     val updateReminders: Boolean = true,
     /** "Not now" on a home-screen offer: region -> the version that was dismissed. */
     val dismissedUpdates: Map<String, Int> = emptyMap(),
-    val downloading: Map<String, Float> = emptyMap(),
+    val downloading: Map<String, TransferProgress> = emptyMap(),
     val filter: KingdomFilter = KingdomFilter.ANY,
     val photos: List<Photo> = emptyList(),
     val busy: Boolean = false,
@@ -147,7 +148,7 @@ data class UpgradeState(
     val regionAvailable: Boolean = false,
     /** The boost file for the open pack is already on the phone. */
     val boostInstalled: Boolean = false,
-    val progress: Float? = null,
+    val progress: TransferProgress? = null,
     val error: String? = null,
 )
 
@@ -225,12 +226,27 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Install the pack for a region the user explicitly chose. Does nothing for unfinished regions. */
     fun installRegion(regionId: String) = viewModelScope.launch {
-        _state.update { it.copy(installingRegion = regionId) }
-        val ok = withContext(Dispatchers.IO) { runCatching { ow.packs.installBundled(regionId) }.getOrDefault(false) }
+        _state.update {
+            it.copy(
+                installingRegion = regionId,
+                downloading = it.downloading + (regionId to TransferProgress(0, 0, installing = true)),
+            )
+        }
+        val ok = withContext(Dispatchers.IO) {
+            runCatching {
+                ow.packs.installBundled(regionId) { p ->
+                    _state.update { s -> s.copy(downloading = s.downloading + (regionId to p)) }
+                }
+            }.getOrDefault(false)
+        }
         if (!ok) {
             val name = _state.value.regions.firstOrNull { it.id == regionId }?.name ?: regionId
             _state.update {
-                it.copy(installingRegion = null, message = getApplication<Application>().getString(R.string.region_not_ready, name))
+                it.copy(
+                    installingRegion = null,
+                    downloading = it.downloading - regionId,
+                    message = getApplication<Application>().getString(R.string.region_not_ready, name),
+                )
             }
             return@launch
         }
@@ -240,7 +256,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         ow.packs.setEnabledRegions(enabled)
         ow.packs.activeRegionId = regionId
         loadActivePack()
-        _state.update { it.copy(installingRegion = null) }
+        _state.update { it.copy(installingRegion = null, downloading = it.downloading - regionId) }
     }
 
     fun loadReview(regionId: String, scientificName: String): ReviewStore.Review? = ow.reviews.get(regionId, scientificName)
@@ -415,20 +431,32 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Download the model (once) and the boost files for every installed region that has one, then switch on. */
     fun installUpgrade() = viewModelScope.launch {
-        _state.update { it.copy(upgrade = it.upgrade.copy(progress = 0f, error = null)) }
+        _state.update { it.copy(upgrade = it.upgrade.copy(progress = TransferProgress(0, 0), error = null)) }
         val r = withContext(Dispatchers.IO) {
             runCatching {
                 val u = upgradeInfo ?: ow.packs.fetchUpgrade().also { upgradeInfo = it }
+                data class Job(val url: String, val sha: String, val size: Long, val dest: java.io.File)
+                val jobs = mutableListOf<Job>()
                 if (!ow.packs.upgradeModel.exists()) {
-                    ow.packs.downloadVerified(u.modelUrl, u.modelSha256, u.modelSize, ow.packs.upgradeModel) { f ->
-                        _state.update { s -> s.copy(upgrade = s.upgrade.copy(progress = f * 0.9f)) }
-                    }
+                    jobs += Job(u.modelUrl, u.modelSha256, u.modelSize, ow.packs.upgradeModel)
                 }
                 val regions = _state.value.installed.map { it.regionId }
                 regions.mapNotNull { u.boosts[it] }.forEach { b ->
-                    ow.packs.downloadVerified(b.url, b.sha256, b.size, ow.packs.boostFile(b.regionId)) { f ->
-                        _state.update { s -> s.copy(upgrade = s.upgrade.copy(progress = 0.9f + f * 0.1f)) }
+                    val dest = ow.packs.boostFile(b.regionId)
+                    if (!dest.exists()) jobs += Job(b.url, b.sha256, b.size, dest)
+                }
+                val known = jobs.all { it.size > 0 }
+                val total = if (known) jobs.sumOf { it.size } else 0L
+                var finished = 0L
+                jobs.forEach { job ->
+                    ow.packs.downloadVerified(job.url, job.sha, job.size, job.dest) { p ->
+                        val done = finished + p.bytesDone
+                        val all = if (total > 0) total else 0L
+                        _state.update { s ->
+                            s.copy(upgrade = s.upgrade.copy(progress = TransferProgress(done, all)))
+                        }
                     }
+                    finished += if (job.dest.exists()) job.dest.length() else job.size
                 }
                 ow.packs.brainModel = org.openwild.app.pack.PackManager.BRAIN_BIOCLIP
                 ow.packs.betterRecognition = true
@@ -550,10 +578,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun download(p: PackManager.RemotePack) = viewModelScope.launch {
-        _state.update { it.copy(downloading = it.downloading + (p.regionId to 0f)) }
+        _state.update { it.copy(downloading = it.downloading + (p.regionId to TransferProgress(0, p.size))) }
         val r = withContext(Dispatchers.IO) {
             runCatching {
-                ow.packs.download(p) { f -> _state.update { s -> s.copy(downloading = s.downloading + (p.regionId to f)) } }
+                ow.packs.download(p) { prog -> _state.update { s -> s.copy(downloading = s.downloading + (p.regionId to prog)) } }
             }
         }
         _state.update { it.copy(downloading = it.downloading - p.regionId, message = r.exceptionOrNull()?.message) }
@@ -659,13 +687,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun addBitmap(bmp: android.graphics.Bitmap) {
         _state.update { s ->
-            val defaultPart = defaultPartFor(s.filter, s.photos.size)
+            val defaultPart = PhotoIdentifyOrder.defaultPart(s.filter, s.photos.size)
             s.copy(photos = (s.photos + Photo(bmp, defaultPart)).take(MAX_PHOTOS))
         }
     }
 
     fun setPart(i: Int, part: PhotoPart) =
-        _state.update { s -> s.copy(photos = s.photos.mapIndexed { j, p -> if (j == i) p.copy(part = part) else p }) }
+        _state.update { s ->
+            val updated = s.photos.mapIndexed { j, p -> if (j == i) p.copy(part = part) else p }
+            s.copy(photos = PhotoIdentifyOrder.photos(updated))
+        }
 
     fun removePhoto(i: Int) = _state.update { s -> s.copy(photos = s.photos.filterIndexed { j, _ -> j != i }) }
 
@@ -698,13 +729,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             _state.update { it.copy(message = app.getString(R.string.identify_no_fingerprints)) }
             return@launch
         }
-        _state.update { it.copy(busy = true) }
+        val photos = PhotoIdentifyOrder.photos(s.photos)
+        _state.update { it.copy(busy = true, photos = photos) }
         val careful = s.scanCareful
         val requested = s.brainModel
         val ran = org.openwild.app.core.BrainList.ran(requested, s.upgrade.active)
         val scan = org.openwild.app.core.BrainList.scanDetail(careful)
         val res = withContext(Dispatchers.Default) {
-            val embeddings = s.photos.map { emb.embed(it.bitmap, careful) }
+            val embeddings = photos.map { emb.embed(it.bitmap, careful) }
             val month = Calendar.getInstance().get(Calendar.MONTH) + 1
             if (libs.isNotEmpty()) {
                 val fused = RegionFusion.identify(libs, embeddings, s.filter, month, p?.regionId)
@@ -713,13 +745,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val r = fused.result
                 val deadly = SafetyPolicy.deadlyCandidates(r) { display.content(it)?.isDeadly == true }
                 val cands = r.order.take(MAX_MATCHES).map { Candidate(it, r.probs[it], display.content(it)?.isDeadly == true) }
-                display to IdResult(r, cands, deadly, s.photos.size, s.photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
+                display to IdResult(r, cands, deadly, photos.size, photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
             } else {
                 val shown = p ?: return@withContext null
                 val r = id!!.identify(embeddings, s.filter, month)
                 val deadly = SafetyPolicy.deadlyCandidates(r) { shown.content(it)?.isDeadly == true }
                 val cands = r.order.take(MAX_MATCHES).map { Candidate(it, r.probs[it], shown.content(it)?.isDeadly == true) }
-                shown to IdResult(r, cands, deadly, s.photos.size, s.photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
+                shown to IdResult(r, cands, deadly, photos.size, photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
             }
         }
         if (res == null) {
@@ -774,10 +806,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         const val MAX_MATCHES = 30
         const val MAX_PHOTOS = 5
 
-        fun defaultPartFor(filter: KingdomFilter, n: Int): PhotoPart = when (filter) {
-            KingdomFilter.FUNGI -> listOf(PhotoPart.CAP, PhotoPart.UNDERSIDE, PhotoPart.STEM_BASE).getOrElse(n) { PhotoPart.CAP }
-            else -> listOf(PhotoPart.WHOLE, PhotoPart.LEAF, PhotoPart.FLOWER_FRUIT).getOrElse(n) { PhotoPart.WHOLE }
-        }
+        fun defaultPartFor(filter: KingdomFilter, n: Int): PhotoPart = PhotoIdentifyOrder.defaultPart(filter, n)
     }
 
     override fun onCleared() {
