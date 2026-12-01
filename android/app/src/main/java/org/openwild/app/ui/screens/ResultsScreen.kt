@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Refresh
@@ -37,7 +36,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -50,7 +48,8 @@ import org.openwild.app.ui.AppViewModel
 import org.openwild.app.ui.PlantNetCard
 import org.openwild.app.ui.Candidate
 import org.openwild.app.ui.ConfidenceRing
-import org.openwild.app.ui.Contribute
+import org.openwild.app.ui.rememberSightingSender
+import org.openwild.app.ui.sightingFields
 import org.openwild.app.ui.DangerBadge
 import org.openwild.app.ui.Footer
 import org.openwild.app.ui.Pill
@@ -69,7 +68,6 @@ import kotlin.math.roundToInt
 fun ResultsScreen(state: UiState, vm: AppViewModel) {
     val res = state.result ?: return
     val pack = vm.pack ?: return
-    val context = LocalContext.current
     val tier = res.result.tier
     val top = res.candidates.first()
     val sp = pack.species
@@ -163,25 +161,36 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
             }
         }
 
-        // Privacy-first contribution: nothing leaves the phone unless the user shares it.
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = { Contribute.shareSighting(context, state, vm) }) {
-                Icon(Icons.AutoMirrored.Filled.Send, null, Modifier.size(16.dp))
+        val reports = rememberReportSender(suggestions = vm::suggestNames)
+        val sightings = rememberSightingSender()
+        fun sendSighting() {
+            sightings.send(
+                org.openwild.app.ui.SightingSender.Request(
+                    regionId = pack.regionId,
+                    fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
+                    photos = state.photos,
+                )
+            )
+        }
+        if (tier == Tier.LOW || tier == Tier.UNKNOWN) {
+            Button(onClick = { sendSighting() }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Filled.Flag, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.share_sighting))
+                Text(stringResource(R.string.sighting_title))
             }
-            val reports = rememberReportSender(suggestions = vm::suggestNames)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            TextButton(onClick = { sendSighting() }) {
+                Text(stringResource(R.string.sighting_none_match))
+            }
             TextButton(onClick = {
-                val pk = vm.pack
-                if (pk != null) {
-                    reports.send(ReportSender.Request(
-                        regionId = pk.regionId,
-                        predicted = pk.species.scientificNames[res.result.top],
-                        chosen = null,
-                        fields = org.openwild.app.ui.wrongIdFields(res, pk.species.scientificNames, pk.version, state.modelId, "wrong"),
-                        photos = state.photos,
-                    ))
-                }
+                reports.send(ReportSender.Request(
+                    regionId = pack.regionId,
+                    predicted = pack.species.scientificNames[res.result.top],
+                    chosen = null,
+                    fields = org.openwild.app.ui.wrongIdFields(res, pack.species.scientificNames, pack.version, state.modelId, "wrong"),
+                    photos = state.photos,
+                ))
             }) {
                 Icon(Icons.Filled.Flag, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))

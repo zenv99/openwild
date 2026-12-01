@@ -19,28 +19,6 @@ import java.io.File
  */
 object Contribute {
 
-    /** Share the first photo + the result through any app (e.g. iNaturalist, messaging). */
-    fun shareSighting(context: Context, state: UiState, vm: AppViewModel) {
-        val res = state.result ?: return
-        val sp = vm.pack?.species ?: return
-        val top = res.result.top
-        val name = sp.commonNames[top]?.let { "$it (${sp.scientificNames[top]})" } ?: sp.scientificNames[top]
-        val text = context.getString(R.string.share_text, name, res.result.score)
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            putExtra(Intent.EXTRA_TEXT, text)
-            val photo = state.photos.firstOrNull()?.bitmap
-            if (photo != null) {
-                val uri = cacheShareImage(context, photo)
-                type = "image/jpeg"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            } else {
-                type = "text/plain"
-            }
-        }
-        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_sighting)))
-    }
-
     /** Opens a pre-filled GitHub issue. No photo or location is included. */
     fun reportWrongId(context: Context, vm: AppViewModel, res: IdResult) {
         val pack = vm.pack ?: return
@@ -205,10 +183,4 @@ object Contribute {
         }
     }
 
-    private fun cacheShareImage(context: Context, bmp: Bitmap): Uri {
-        val dir = File(context.cacheDir, "share").apply { mkdirs() }
-        val file = File(dir, "sighting.jpg")
-        file.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 88, it) }
-        return FileProvider.getUriForFile(context, "${context.packageName}.share", file)
-    }
 }
