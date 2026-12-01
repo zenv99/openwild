@@ -3,6 +3,9 @@ package org.openwild.app.ui
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -327,3 +330,32 @@ private fun plantNetReason(reason: String): Int = when (reason) {
     "none" -> R.string.plantnet_none
     else -> R.string.plantnet_failed
 }
+
+/** Load a Pl@ntNet HTTPS thumbnail. Allowed hosts only; used by the online result list and compare view. */
+internal fun fetchRemoteImage(url: String, hops: Int = 0): ImageBitmap? {
+    if (hops > 1 || !PlantNetRequest.isAllowedImageUrl(url)) return null
+    return runCatching {
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+            instanceFollowRedirects = false
+            connectTimeout = 10_000
+            readTimeout = 15_000
+            setRequestProperty("Accept", "image/*")
+        }
+        try {
+            val code = conn.responseCode
+            if (code in 301..308) {
+                val loc = conn.getHeaderField("Location") ?: return@runCatching null
+                return@runCatching fetchRemoteImage(loc, hops + 1)
+            }
+            if (code != 200) return@runCatching null
+            val len = conn.contentLength
+            if (len > 1_500_000) return@runCatching null
+            val bytes = conn.inputStream.use { it.readBytes() }
+            if (bytes.size > 1_500_000) return@runCatching null
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+}
+

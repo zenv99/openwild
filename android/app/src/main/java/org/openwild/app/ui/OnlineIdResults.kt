@@ -51,12 +51,9 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.openwild.app.R
-import org.openwild.app.core.PlantNetRequest
 import org.openwild.app.core.Tier
 import org.openwild.app.pack.RegionPack
 import org.openwild.app.ui.theme.Leaf
-import java.net.HttpURLConnection
-import java.net.URL
 import kotlin.math.roundToInt
 
 /** One ranked suggestion from an online identification check. */
@@ -336,29 +333,3 @@ private fun ReferencePager(suggestion: OnlineSuggestion, pack: RegionPack?, name
     }
 }
 
-internal fun fetchRemoteImage(url: String, hops: Int = 0): ImageBitmap? {
-    if (hops > 1 || !PlantNetRequest.isAllowedImageUrl(url)) return null
-    return runCatching {
-        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-            instanceFollowRedirects = false
-            connectTimeout = 10_000
-            readTimeout = 15_000
-            setRequestProperty("Accept", "image/*")
-        }
-        try {
-            val code = conn.responseCode
-            if (code in 301..308) {
-                val loc = conn.getHeaderField("Location") ?: return@runCatching null
-                return@runCatching fetchRemoteImage(loc, hops + 1)
-            }
-            if (code != 200) return@runCatching null
-            val len = conn.contentLength
-            if (len > 1_500_000) return@runCatching null
-            val bytes = conn.inputStream.use { it.readBytes() }
-            if (bytes.size > 1_500_000) return@runCatching null
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
-        } finally {
-            conn.disconnect()
-        }
-    }.getOrNull()
-}
