@@ -70,6 +70,7 @@ import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.openwild.app.R
+import org.openwild.app.pack.PhotoOrder
 import org.openwild.app.pack.RegionPack
 
 /** Decoded thumbnails, so scrolling a long list doesn't re-decode. Photos never leave the phone. */
@@ -198,21 +199,24 @@ private fun PagerDots(count: Int, current: Int, modifier: Modifier = Modifier) {
     }
 }
 
-private val LifeStages = listOf("seedling", "leaves", "flower", "fruit", "closeup")
-
 @Composable
-fun stageLabel(stage: String): String = stringResource(
+fun stageLabel(stage: String, fungus: Boolean = false): String = stringResource(
     when (stage) {
         "seedling" -> R.string.stage_seedling
-        "leaves" -> R.string.stage_leaves
+        "leaves", "leaf", "leaf_top" -> R.string.stage_leaves
+        "leaf_underside" -> R.string.stage_leaf_underside
         "flower" -> R.string.stage_flower
         "fruit" -> R.string.stage_fruit
         "closeup" -> R.string.stage_closeup
         "bark" -> R.string.stage_bark
+        "stem" -> R.string.stage_stem
+        "gills" -> R.string.stage_gills
+        "cap" -> R.string.stage_cap
+        "habitat" -> R.string.stage_habitat
         "related" -> R.string.stage_related
         "example" -> R.string.stage_example
         "exact_specimen" -> R.string.stage_exact_specimen
-        "field" -> R.string.stage_field
+        "field", "whole", "habit" -> if (fungus) R.string.stage_field_fungus else R.string.stage_field
         "specimen" -> R.string.stage_specimen
         else -> R.string.stage_unspecified
     },
@@ -252,6 +256,17 @@ fun SpeciesPhotoHeader(pack: RegionPack, i: Int, name: String, onAdd: ((String?)
                         modifier = Modifier.fillMaxSize().clickable { viewerAt = page },
                     )
                     if (photos[page].first.stage.isBorrowedStage()) RelatedBanner(photos[page].first, Modifier.align(Alignment.TopStart))
+                    val part = photos[page].first.stage
+                    if (PhotoOrder.isLabeled(part) && !part.isBorrowedStage()) {
+                        Text(
+                            stageLabel(part, pack.species.isFungus[i]),
+                            color = Color.White,
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.align(Alignment.BottomStart).padding(start = 10.dp, bottom = 14.dp)
+                                .clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.55f))
+                                .padding(horizontal = 8.dp, vertical = 3.dp),
+                        )
+                    }
                 }
             }
             PagerDots(photos.size, pager.currentPage, Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp))
@@ -283,7 +298,11 @@ fun SpeciesPhotoHeader(pack: RegionPack, i: Int, name: String, onAdd: ((String?)
                 }
             }
         }
-        LifeStageStrip(photos.filter { !it.first.stage.isBorrowedStage() }, onAdd = onAdd?.let { f -> { st: String -> f(st) } }) { st ->
+        LifeStageStrip(
+            photos.filter { !it.first.stage.isBorrowedStage() },
+            fungus = pack.species.isFungus[i],
+            onAdd = onAdd?.let { f -> { st: String -> f(st) } },
+        ) { st ->
             viewerAt = photos.indexOfFirst { it.first.stage == st }.coerceAtLeast(0)
         }
     }
@@ -449,23 +468,25 @@ fun CandidatePhotos(pack: RegionPack, i: Int, name: String, modifier: Modifier =
 @Composable
 private fun LifeStageStrip(
     photos: List<Pair<RegionPack.Photo, ImageBitmap>>,
+    fungus: Boolean = false,
     onAdd: ((String) -> Unit)? = null,
     onOpen: (String) -> Unit = {},
 ) {
     val byStage = photos.groupBy { it.first.stage }
+    val stages = PhotoOrder.stripStages(byStage.keys, fungus)
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(LifeStages) { stage ->
+        items(stages) { stage ->
             val hit = byStage[stage]?.firstOrNull()
             Column(Modifier.width(96.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (hit != null) {
                     Image(
-                        hit.second, contentDescription = stageLabel(stage), contentScale = ContentScale.Crop,
+                        hit.second, contentDescription = stageLabel(stage, fungus), contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxWidth().height(84.dp).clip(RoundedCornerShape(12.dp)).clickable { onOpen(stage) },
                     )
                 } else {
                     NeedPhotoBox(Modifier.fillMaxWidth().height(84.dp), onClick = onAdd?.let { { it(stage) } })
                 }
-                Text(stageLabel(stage), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stageLabel(stage, fungus), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

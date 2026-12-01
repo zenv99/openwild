@@ -311,11 +311,17 @@
     <string name="review_star">%1$d stars</string>
 
     <string name="stage_seedling">Seedling</string>
-    <string name="stage_leaves">Leaves</string>
-    <string name="stage_flower">Flowering</string>
-    <string name="stage_fruit">Fruiting</string>
+    <string name="stage_leaves">Leaf</string>
+    <string name="stage_flower">Flower</string>
+    <string name="stage_fruit">Fruit</string>
     <string name="stage_closeup">Close-up</string>
-    <string name="stage_field">Field view</string>
+    <string name="stage_field">Whole plant</string>
+    <string name="stage_field_fungus">Whole mushroom</string>
+    <string name="stage_gills">Gills / pores</string>
+    <string name="stage_cap">Cap</string>
+    <string name="stage_stem">Stem</string>
+    <string name="stage_leaf_underside">Leaf underside</string>
+    <string name="stage_habitat">Habitat</string>
     <string name="stage_specimen">Herbarium sheet</string>
     <string name="stage_unspecified">Photo</string>
     <string name="photo_none">No open photo of this plant yet. Add yours and your name goes on it.</string>
