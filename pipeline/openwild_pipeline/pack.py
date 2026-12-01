@@ -12,6 +12,7 @@ import numpy as np
 
 from . import config
 from .content import finalize, load_group_rules, load_quick, resolve
+from .photo_parts import order_photos
 from .prototypes import build_species_prototypes, quantize
 
 SCHEMA_VERSION = 1
@@ -227,21 +228,24 @@ def build_pack(
         key_species = rec.scientific_name.lower() in safety_names
         limit = max(photos_per_species, photos_per_key_species) if key_species else photos_per_species
         seen_bytes: set[bytes] = set()
+        packed: list[dict] = []
         for ph in rec.photos:
-            if rank >= limit:
+            if len(packed) >= limit:
                 break
             lic = config.photo_license(ph.get("license"))
             if lic is None:
                 continue  # never pack ND, an unknown licence, or anything outside PHOTO_LICENSES
-            enc = encode_photo(ph["path"], cover=rank == 0)
+            enc = encode_photo(ph["path"], cover=len(packed) == 0)
             if enc is None or enc[1] in seen_bytes:
                 continue
             seen_bytes.add(enc[1])
+            packed.append({**ph, "license": lic, "_enc": enc, "stage": ph.get("stage") or "unspecified"})
+        for rank, ph in enumerate(order_photos(packed, rec.kingdom)):
+            enc = ph["_enc"]
             con.execute(
                 "INSERT INTO photo (species_id, rank, thumb, image, observer, license, url, stage) VALUES (?,?,?,?,?,?,?,?)",
-                (sid, rank, enc[0], enc[1], ph.get("observer"), lic, ph["url"], ph.get("stage") or "unspecified"),
+                (sid, rank, enc[0], enc[1], ph.get("observer"), ph["license"], ph["url"], ph.get("stage") or "unspecified"),
             )
-            rank += 1
         for a in rec.attributions:
             con.execute(
                 "INSERT INTO attribution (species_id, observer, license, url) VALUES (?,?,?,?)",
@@ -346,3 +350,14 @@ def update_index(index_path: Path, pack_path: Path, url: str) -> dict:
     index["packs"].sort(key=lambda p: p["region_id"])
     index_path.write_text(json.dumps(index, indent=2))
     return index
+
+def rerank_species_photos(con, sid: int) -> None:
+    """Rewrite photo.rank for one species: close-to-far, untagged last, keep lead unless a flower or close-up exists."""
+    row = con.execute("SELECT kingdom FROM species WHERE id = ?", (sid,)).fetchone()
+    kingdom = row[0] if row else None
+    rows = con.execute(
+        "SELECT id, stage, rank FROM photo WHERE species_id = ? ORDER BY rank, id", (sid,),
+    ).fetchall()
+    photos = [{"id": i, "stage": st} for i, st, _ in rows]
+    for rank, p in enumerate(order_photos(photos, kingdom)):
+        con.execute("UPDATE photo SET rank = ? WHERE id = ?", (rank, p["id"]))

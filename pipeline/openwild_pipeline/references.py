@@ -19,6 +19,8 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from .photo_parts import pack_stage, part_from_inat_annotations, stage_from_text
+
 import numpy as np
 
 from . import config
@@ -230,8 +232,6 @@ def banned(url: str | None) -> bool:
     return any(host in low for host in BANNED_HOSTS)
 
 
-def pack_stage(view: str) -> str:
-    return {"leaves": "leaves", "flower": "flower", "fruit": "fruit", "gills": "closeup", "stem": "closeup"}.get(view, "field")
 
 
 def photo_aim(category: str, existing_n: int, have_views: set[str]) -> int:
@@ -456,29 +456,18 @@ def cite_basis(key: int | None, name: str, category: str, cands: list[dict]) -> 
     )
 
 
-def _fungus_view(index: int, n_photos: int, text: str) -> str:
-    low = (text or "").lower()
-    if any(w in low for w in ("gill", "lamella", "pore", "underside", "hymenophore")):
-        return "gills"
-    if any(w in low for w in ("stipe", "stem", "volva", "annulus", "ring")):
-        return "stem"
-    if any(w in low for w in ("cap", "pileus")):
-        return "cap"
-    if n_photos <= 1:
-        return "habit"
-    return ("cap", "gills", "stem", "cap")[min(index, 3)]
+def _fungus_view(index: int, n_photos: int, text: str) -> str | None:
+    """Part from a title or caption only. Index is ignored: a photo is never tagged cap/gills/stem by position."""
+    del index, n_photos
+    return stage_from_text(text)
 
 
 def _plant_view(stage: str, garden: bool) -> str:
-    if stage == "leaves":
-        return "leaves"
-    if stage == "flower":
-        return "flower"
-    if stage == "fruit":
-        return "fruit"
+    if stage in {"leaves", "leaf_top", "leaf_underside", "flower", "fruit", "bark", "stem", "seedling", "habitat", "field", "closeup"}:
+        return stage
     if garden:
         return "pot"
-    return "habit"
+    return "unspecified"
 
 
 def parse_inat(data: dict, scientific: str, *, category: str, garden: bool, sea: bool, source: str) -> list[dict]:
@@ -500,19 +489,18 @@ def parse_inat(data: dict, scientific: str, *, category: str, garden: bool, sea:
         user = obs.get("user") or {}
         observer = (user.get("name") or user.get("login") or "").strip()
         photos = [p for p in (obs.get("photos") or []) if p.get("url")][:4]
-        ann = ""
-        for a in obs.get("annotations") or []:
-            if a.get("controlled_attribute_id") == 12:
-                ann = {13: "flower", 15: "flower", 14: "fruit", 21: "leaves"}.get(a.get("controlled_value_id"), "")
+        ann = part_from_inat_annotations(obs.get("annotations")) or ""
         for i, ph in enumerate(photos):
             lic = config.photo_license(ph.get("license_code"))
             url = (ph.get("url") or "").replace("/square.", "/medium.").replace("/small.", "/medium.")
             if lic is None or not url or not observer or banned(url):
                 continue
+            # Photo titles sometimes name the part; observation annotations do for plants.
+            title = " ".join(str(ph.get(k) or "") for k in ("attribution", "original_filename", "url"))
             if category == "fungus":
-                view = _fungus_view(i, len(photos), "")
+                view = _fungus_view(i, len(photos), title) or "unspecified"
             else:
-                view = _plant_view(ann or "field", garden)
+                view = _plant_view(ann or stage_from_text(title) or "", garden)
             out.append({
                 "url": url, "page": f"https://www.inaturalist.org/photos/{ph.get('id')}",
                 "license": lic, "observer": observer[:200], "view": view, "stage": pack_stage(view),
@@ -684,16 +672,23 @@ def load_pack_index(pack: Path) -> dict:
 def views_from_stages(stages: set[str], category: str) -> set[str]:
     out = set()
     for stage in stages:
-        if stage in ("field", "unspecified"):
+        if stage in ("field", "whole", "habit"):
             out.add("habit")
-        elif stage == "leaves":
+        elif stage in ("leaves", "leaf_top", "leaf_underside"):
             out.add("leaves")
         elif stage == "flower":
             out.add("flower")
         elif stage == "fruit":
             out.add("fruit")
-        elif stage == "closeup" and category == "fungus":
+        elif stage == "gills":
+            out.add("gills")
+        elif stage in ("stem", "bark"):
+            out.add("stem")
+        elif stage in ("cap", "closeup") and category == "fungus":
             out.add("cap")
+        elif stage == "habitat":
+            out.add("habitat")
+        # unspecified is not a known view
     return out
 
 
@@ -845,7 +840,7 @@ def augment_pack(base: Path, out: Path, additions: list[dict], version: int) -> 
     Existing species, photos and prototypes stay. A new fungus does not gain an edibility claim.
     """
     from .content import load_curated, load_group_rules, load_quick
-    from .pack import encode_photo, months_blob
+    from .pack import encode_photo, months_blob, rerank_species_photos
     from .prototypes import quantize
 
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -925,7 +920,7 @@ def augment_pack(base: Path, out: Path, additions: list[dict], version: int) -> 
                     con.execute(
                         "INSERT INTO photo (species_id, rank, thumb, image, observer, license, url, stage) "
                         "VALUES (?,?,?,?,?,?,?,?)",
-                        (sid, rank, enc[0], enc[1], row.get("observer"), lic, url, row.get("stage") or "field"),
+                        (sid, rank, enc[0], enc[1], row.get("observer"), lic, url, row.get("stage") or "unspecified"),
                     )
                     added_photos += 1
             con.execute(
@@ -933,6 +928,7 @@ def augment_pack(base: Path, out: Path, additions: list[dict], version: int) -> 
                 (sid, row.get("observer"), lic, url),
             )
             have.add(url)
+        rerank_species_photos(con, sid)
     sources = json.loads(meta.get("sources") or "[]")
     note = "Houseplant, garden and fungus reference photos (CC0, CC BY, CC BY-SA, CC BY-NC where the non-commercial policy allows)"
     if note not in sources:

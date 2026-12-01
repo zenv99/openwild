@@ -276,20 +276,17 @@ class RegionPack(file: File) : Closeable {
     fun thumbnail(i: Int): ByteArray? = synchronized(dbLock) { thumbnailLocked(i) }
 
     private fun thumbnailLocked(i: Int): ByteArray? {
-        if (!hasPhotos || i !in species.ids.indices) return null
-        return db.rawQuery(
-            "SELECT thumb FROM photo WHERE species_id = ?$NOT_SHEET ORDER BY rank LIMIT 1",
-            arrayOf(species.ids[i].toString()),
-        ).use { c -> if (c.moveToFirst()) c.getBlob(0) else null }
+        val id = leadPhotoIdLocked(i) ?: return null
+        return db.rawQuery("SELECT thumb FROM photo WHERE id = ?", arrayOf(id.toString())).use { c ->
+            if (c.moveToFirst()) c.getBlob(0) else null
+        }
     }
 
     /** Stage and credit of the cover photo, for the "Example:" caption on a genus or family warning. */
     fun coverHint(i: Int): CoverHint? = synchronized(dbLock) {
         if (!hasPhotos || i !in species.ids.indices || !hasStageColumn) return null
-        db.rawQuery(
-            "SELECT stage, observer FROM photo WHERE species_id = ?$NOT_SHEET ORDER BY rank LIMIT 1",
-            arrayOf(species.ids[i].toString()),
-        ).use { c ->
+        val id = leadPhotoIdLocked(i) ?: return@synchronized null
+        db.rawQuery("SELECT stage, observer FROM photo WHERE id = ?", arrayOf(id.toString())).use { c ->
             if (!c.moveToFirst()) null else CoverHint(c.getString(0) ?: "unspecified", if (c.isNull(1)) null else c.getString(1))
         }
     }
@@ -300,11 +297,30 @@ class RegionPack(file: File) : Closeable {
     fun coverImage(i: Int): ByteArray? = synchronized(dbLock) { coverLocked(i) }
 
     private fun coverLocked(i: Int): ByteArray? {
+        val id = leadPhotoIdLocked(i) ?: return null
+        return db.rawQuery("SELECT image FROM photo WHERE id = ?", arrayOf(id.toString())).use { c ->
+            if (c.moveToFirst()) c.getBlob(0) else null
+        }
+    }
+
+    /** Cover photo id: flower or close-up if one exists, otherwise the current rank-0 photo. */
+    private fun leadPhotoIdLocked(i: Int): Long? {
         if (!hasPhotos || i !in species.ids.indices) return null
-        return db.rawQuery(
-            "SELECT image FROM photo WHERE species_id = ?$NOT_SHEET ORDER BY rank LIMIT 1",
-            arrayOf(species.ids[i].toString()),
-        ).use { c -> if (c.moveToFirst()) c.getBlob(0) else null }
+        val sql = if (hasStageColumn) {
+            "SELECT id, stage, rank FROM photo WHERE species_id = ?$NOT_SHEET ORDER BY rank, id"
+        } else {
+            "SELECT id, 'unspecified', rank FROM photo WHERE species_id = ? ORDER BY rank, id"
+        }
+        data class Row(val id: Long, val stage: String)
+        val rows = db.rawQuery(sql, arrayOf(species.ids[i].toString())).use { c ->
+            buildList {
+                while (c.moveToNext()) {
+                    add(Row(c.getLong(0), if (c.isNull(1)) "unspecified" else c.getString(1)))
+                }
+            }
+        }
+        if (rows.isEmpty()) return null
+        return PhotoOrder.sort(rows, species.isFungus[i]) { it.stage }.first().id
     }
 
     /** Indices of species that have a photo (for photo-first browsing). */
@@ -360,7 +376,8 @@ class RegionPack(file: File) : Closeable {
     /** Growth stages that still need photos (fewer than 3), close-ups first. */
     fun photoGaps(i: Int): List<String> {
         val have = stageCounts[i].orEmpty()
-        return WANTED_STAGES.filter { (have[it] ?: 0) < WANTED_MIN }
+        val wanted = if (i in species.ids.indices && species.isFungus[i]) PhotoOrder.WANTED_FUNGUS else PhotoOrder.WANTED_PLANT
+        return wanted.filter { (have[it] ?: 0) < WANTED_MIN }
     }
 
     /** Species ranked for the "help wanted" list: most-seen plants with the fewest photos first. */
@@ -376,7 +393,7 @@ class RegionPack(file: File) : Closeable {
         } else {
             "SELECT image, observer, license, url FROM photo WHERE species_id = ? ORDER BY rank"
         }
-        db.rawQuery(sql, arrayOf(species.ids[i].toString())).use { c ->
+        val raw = db.rawQuery(sql, arrayOf(species.ids[i].toString())).use { c ->
             buildList {
                 while (c.moveToNext()) {
                     val stage = if (hasStageColumn && !c.isNull(4)) c.getString(4) else "unspecified"
@@ -384,6 +401,7 @@ class RegionPack(file: File) : Closeable {
                 }
             }
         }
+        PhotoOrder.sort(raw, species.isFungus[i]) { it.stage }
     }
 
     override fun close() = db.close()
@@ -393,7 +411,7 @@ class RegionPack(file: File) : Closeable {
 
     companion object {
         const val WANTED_MIN = 3
-        val WANTED_STAGES = listOf("closeup", "leaves", "flower", "fruit", "bark", "seedling")
+        val WANTED_STAGES = PhotoOrder.WANTED_PLANT
 
         private fun floats(blob: ByteArray): FloatArray {
             val buf = java.nio.ByteBuffer.wrap(blob).order(java.nio.ByteOrder.LITTLE_ENDIAN).asFloatBuffer()

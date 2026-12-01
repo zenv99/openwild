@@ -96,7 +96,7 @@ def decide(meta: dict, images: list[tuple[str, str, bytes]], library, embed, is_
         if is_sheet(jpg):
             dropped["sheet"] += 1
             continue
-        usable.append({"file": file, "stage": stage if stage in STAGES else "field", "bytes": jpg})
+        usable.append({"file": file, "stage": stage if stage in STAGES else "unspecified", "bytes": jpg})
     if not usable:
         return Decision("reject", "no usable photos (" + ", ".join(f"{v} {k}" for k, v in dropped.items() if v) + ")")
 
