@@ -500,5 +500,12 @@
     <string name="update_reminders">Update reminders</string>
     <string name="update_reminders_sub">Show a card on the home screen when a newer download is ready. Updates are never downloaded without you tapping.</string>
     <string name="cancel">Cancel</string>
+    <string name="your_photos">Your photos</string>
+    <string name="online_suggestions">Suggested matches</string>
+    <string name="none_of_these_match">None of these match</string>
+    <string name="compare_reference">Reference photos</string>
+    <string name="compare_close">Close comparison</string>
+    <string name="unconfirmed_guesses">On-device guesses (unconfirmed)</string>
+    <string name="check_online_first">The on-device match is not sure. Check online, then compare the unconfirmed guesses below.</string>
 </resources>
 

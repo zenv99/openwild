@@ -4,19 +4,13 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Base64
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material3.AlertDialog
@@ -40,11 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
@@ -57,8 +47,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import org.openwild.app.R
-import org.openwild.app.core.Tier
-import kotlin.math.roundToInt
 
 /**
  * Opt-in online check: a slower, more careful identification in the cloud. The photos go to OpenWild's
@@ -178,6 +166,7 @@ fun OnlineCheckCard(state: UiState, vm: AppViewModel) {
                     OutlinedButton(onClick = ::go) { Text(stringResource(R.string.retry)) }
                 }
                 is OnlineCheck.S.Done -> {
+                    var compare by remember { mutableStateOf<OnlineSuggestion?>(null) }
                     val j = st.json
                     val cands = j.optJSONArray("candidates")
                     val verdict = j.optString("verdict")
@@ -187,15 +176,33 @@ fun OnlineCheckCard(state: UiState, vm: AppViewModel) {
                         "likely" -> stringResource(R.string.online_likely) to false
                         else -> stringResource(if (j.optBoolean("genus_only")) R.string.online_genus else R.string.online_unsure) to true
                     }
+                    UserPhotoPager(state.photos)
                     Text(label, fontWeight = FontWeight.Bold,
                         color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
                     if (verdict != "unsure" && !topName.equals(st.offlineTop, ignoreCase = true)) {
                         WarningBox(stringResource(R.string.online_disagrees), danger = false)
                     }
-                    if (cands != null) for (k in 0 until minOf(5, cands.length())) {
-                        val c = cands.getJSONObject(k)
-                        OnlineRow(vm, c, highlight = k == 0, tier = if (k == 0 && verdict == "confident") Tier.MEDIUM else Tier.LOW)
+                    val suggestions = remember(st) {
+                        buildList {
+                            if (cands != null) for (k in 0 until minOf(5, cands.length())) {
+                                val c = cands.getJSONObject(k)
+                                val sci = c.optString("scientific_name")
+                                add(
+                                    OnlineSuggestion(
+                                        scientific = sci,
+                                        common = c.optString("common_name").takeIf { it.isNotBlank() },
+                                        score = c.optDouble("probability", c.optDouble("score", 0.0)),
+                                        packIndex = pack.indexOfScientificName(sci),
+                                        exampleBitmap = decodeThumb(c.optString("example_photo_jpeg_b64")),
+                                        exampleCredit = c.optString("example_credit").takeIf { it.isNotBlank() },
+                                        exampleIsGarden = c.optBoolean("example_is_garden"),
+                                    ),
+                                )
+                            }
+                        }
                     }
+                    OnlineSuggestionList(suggestions, vm, state.photos) { compare = it }
+                    compare?.let { OnlineCompareDialog(it, state.photos, vm) { compare = null } }
                     Text(stringResource(R.string.online_never_eat), style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     // The library needs this plant's photos: ask for them (that's how the offline app learns).
@@ -234,39 +241,5 @@ fun OnlineCheckCard(state: UiState, vm: AppViewModel) {
             confirmButton = { Button(onClick = { oc.optIn(share); asking = false; go() }) { Text(stringResource(R.string.online_button_short)) } },
             dismissButton = { TextButton(onClick = { asking = false }) { Text(stringResource(R.string.not_now)) } },
         )
-    }
-}
-
-@Composable
-private fun OnlineRow(vm: AppViewModel, c: JSONObject, highlight: Boolean, tier: Tier) {
-    val pack = vm.pack ?: return
-    val sci = c.optString("scientific_name")
-    val idx = pack.indexOfScientificName(sci)
-    val thumb = remember(c) { decodeThumb(c.optString("example_photo_jpeg_b64")) }
-    val common = idx?.let { pack.species.commonNames[it] } ?: c.optString("common_name").takeIf { it.isNotBlank() }
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-            .background(if (highlight) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer)
-            .clickable(enabled = idx != null) { idx?.let { vm.go(Screen.Species(it, tier)) } }
-            .padding(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
-            thumb?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.size(64.dp)) }
-        }
-        Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(common ?: sci, style = MaterialTheme.typography.titleSmall)
-            if (common != null) Text(sci, fontStyle = FontStyle.Italic, style = MaterialTheme.typography.bodySmall)
-            if (idx != null) DangerBadge(pack.safety[idx], fungus = pack.species.isFungus[idx])
-            else Text(stringResource(R.string.online_not_in_pack), style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-            c.optString("example_credit").takeIf { it.isNotBlank() }?.let {
-                Text(stringResource(if (c.optBoolean("example_is_garden")) R.string.online_example_garden else R.string.online_example, it),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        Spacer(Modifier.width(8.dp))
-        Text("${(c.optDouble("probability", 0.0) * 100).roundToInt()}%", fontWeight = FontWeight.Bold)
     }
 }
