@@ -61,7 +61,7 @@ import kotlin.math.roundToInt
  * the switch is on, a key is set, and the phone has a connection. Plants only. Offline results stay.
  */
 class PlantNet(private val app: Context, private val scope: CoroutineScope) {
-    data class Hit(val scientific: String, val common: String?, val score: Double)
+    data class Hit(val scientific: String, val common: String?, val score: Double, val imageUrls: List<String> = emptyList(), val imageCredit: String? = null)
 
     sealed interface S {
         data object Idle : S
@@ -150,24 +150,9 @@ class PlantNet(private val app: Context, private val scope: CoroutineScope) {
     }
 
     private fun parse(body: String): S {
-        val json = runCatching { JSONObject(body) }.getOrNull() ?: return S.Failed("failed")
-        val arr = json.optJSONArray("results") ?: return S.Failed("none")
-        val hits = buildList {
-            for (i in 0 until minOf(5, arr.length())) {
-                val row = arr.optJSONObject(i) ?: continue
-                val species = row.optJSONObject("species") ?: continue
-                val name = species.optString("scientificNameWithoutAuthor").ifBlank {
-                    species.optString("scientificName")
-                }.substringBefore(" (").trim()
-                if (name.isBlank()) continue
-                val commons = species.optJSONArray("commonNames")
-                val common = if (commons != null && commons.length() > 0) commons.optString(0).takeIf { it.isNotBlank() } else null
-                add(Hit(name, common, row.optDouble("score", 0.0)))
-            }
-        }
-        if (hits.isEmpty()) return S.Failed("none")
-        val remaining = if (json.has("remainingIdentificationRequests")) json.optInt("remainingIdentificationRequests") else null
-        return S.Done(hits, remaining)
+        val parsed = PlantNetRequest.parseIdentify(body) ?: return S.Failed(if (runCatching { JSONObject(body) }.getOrNull() == null) "failed" else "none")
+        val hits = parsed.hits.map { Hit(it.scientific, it.common, it.score, it.imageUrls, it.imageCredit) }
+        return S.Done(hits, parsed.remaining)
     }
 
     private fun writeField(out: java.io.OutputStream, boundary: String, name: String, value: String) {
@@ -293,30 +278,21 @@ fun PlantNetCard(state: UiState, vm: AppViewModel) {
                     }
                 }
                 is PlantNet.S.Done -> {
-                    st.hits.forEachIndexed { i, hit ->
-                        val pack = vm.pack
-                        val idx = pack?.indexOfScientificName(hit.scientific)
-                        Column(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-                            Text(
-                                hit.common ?: hit.scientific,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = if (i == 0) FontWeight.Bold else FontWeight.Normal,
-                            )
-                            if (hit.common != null) {
-                                Text(hit.scientific, fontStyle = FontStyle.Italic, style = MaterialTheme.typography.bodySmall)
-                            }
-                            Text(
-                                "${(hit.score * 100).roundToInt()}%",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            if (idx != null) {
-                                TextButton(onClick = { vm.go(Screen.Species(idx, org.openwild.app.core.Tier.LOW)) }) {
-                                    Text(stringResource(R.string.plantnet_in_pack))
-                                }
-                            }
-                        }
+                    var compare by remember { mutableStateOf<OnlineSuggestion?>(null) }
+                    val suggestions = st.hits.map { hit ->
+                        val idx = vm.pack?.indexOfScientificName(hit.scientific)
+                        OnlineSuggestion(
+                            scientific = hit.scientific,
+                            common = hit.common,
+                            score = hit.score,
+                            packIndex = idx,
+                            exampleUrls = hit.imageUrls,
+                            exampleCredit = hit.imageCredit,
+                        )
                     }
+                    UserPhotoPager(state.photos)
+                    OnlineSuggestionList(suggestions, vm, state.photos) { compare = it }
+                    compare?.let { OnlineCompareDialog(it, state.photos, vm) { compare = null } }
                     st.remaining?.let {
                         Text(
                             stringResource(R.string.plantnet_remaining, it),
