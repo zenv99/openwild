@@ -194,6 +194,23 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
                 )
             )
         }
+        // "None of these match" on online results starts the same inbox-only sighting flow.
+        val openSighting = androidx.compose.runtime.rememberUpdatedState<(List<org.openwild.app.ui.Photo>) -> Unit> { photos ->
+            sightings.send(
+                org.openwild.app.ui.SightingSender.Request(
+                    regionId = pack.regionId,
+                    fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
+                    photos = photos.ifEmpty { state.photos },
+                )
+            )
+        }
+        androidx.compose.runtime.DisposableEffect(Unit) {
+            val handler: (List<org.openwild.app.ui.Photo>) -> Unit = { openSighting.value(it) }
+            org.openwild.app.ui.ReportSightingHook.open = handler
+            onDispose {
+                if (org.openwild.app.ui.ReportSightingHook.open === handler) org.openwild.app.ui.ReportSightingHook.open = null
+            }
+        }
         if (tier == Tier.LOW || tier == Tier.UNKNOWN) {
             Button(onClick = { sendSighting() }, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Filled.Flag, null, Modifier.size(18.dp))
