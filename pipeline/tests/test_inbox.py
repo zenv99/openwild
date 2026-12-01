@@ -175,3 +175,77 @@ def test_reports_resolve_names_and_confusions(tmp_path, monkeypatch):
              "matched": "datura metel", "verdict": "accept", "photos": 2, "top_matches": "", "pack_version": "1"}] * 3
     ib.save_reports("ID-BA", rows)
     assert ib.confusions("ID-BA") == [("brugmansia suaveolens", "datura metel", 3)]
+
+
+def test_sighting_photos_are_ordered_flower_then_leaf_then_whole():
+    images = [
+        ("1_whole.jpg", "whole", b"a"),
+        ("2_flower.jpg", "flower_fruit", b"b"),
+        ("3_leaf.jpg", "leaf", b"c"),
+        ("4_flower2.jpg", "flower", b"d"),
+    ]
+    ordered = ib.order_sighting_photos(images)
+    assert [f for f, _, _ in ordered] == ["2_flower.jpg", "4_flower2.jpg", "3_leaf.jpg", "1_whole.jpg"]
+
+
+def test_guess_sighting_queues_review_and_never_accepts():
+    library, centers = lib(have_target=True)
+    images = [
+        ("1_whole.jpg", "whole", jpg()),
+        ("2_flower.jpg", "flower", jpg(color=(80, 160, 40))),
+    ]
+    g = ib.guess_sighting(images, library, embed_near(centers[3]), lambda b: False)
+    assert g["verdict"] == "review"
+    assert g["guesses"] and g["guesses"][0]["scientific_name"] == "gamma three"
+    assert all("bytes" in p for p in g["photos"])
+    # flower close-up is kept and listed first
+    assert g["photos"][0]["stage"] == "flower"
+
+
+def test_sighting_folders_and_queue_are_review_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(ib, "COMMUNITY", tmp_path / "community")
+    inbox = tmp_path / "inbox"
+    folder = inbox / "reports" / "ID-BA" / "unknown" / "abc123"
+    folder.mkdir(parents=True)
+    (folder / "1_flower.jpg").write_bytes(jpg())
+    (folder / "2_leaf.jpg").write_bytes(jpg(color=(20, 80, 20)))
+    raw = {
+        "kind": "sighting",
+        "region": "ID-BA",
+        "sighting_id": "s-1",
+        "timestamp": "2026-12-01T00:00:00Z",
+        "note": "by the path",
+        "top_matches": "Gamma three 12%",
+        "credit": "Ana",
+        "share_location": False,
+        "photos": [
+            {"file": "2_leaf.jpg", "part": "leaf"},
+            {"file": "1_flower.jpg", "part": "flower_fruit"},
+            {"file": "../x.jpg", "part": "whole"},
+        ],
+    }
+    (folder / "report.json").write_text(json.dumps(raw))
+    # a wrong-ID report next door is ignored
+    other = inbox / "reports" / "ID-BA" / "gamma_three" / "zzz"
+    other.mkdir(parents=True)
+    (other / "report.json").write_text(json.dumps({"kind": "wrong", "region": "ID-BA"}))
+    found = ib.sighting_folders(inbox)
+    assert found == [folder]
+    meta, images = ib.read_sighting(folder)
+    assert meta["sighting_id"] == "s-1"
+    assert [f for f, stage, _ in images] == ["1_flower.jpg", "2_leaf.jpg"]
+    assert [stage for _, stage, _ in images] == ["flower", "leaves"]
+    library, centers = lib(have_target=True)
+    g = ib.guess_sighting(images, library, embed_near(centers[3]), lambda b: False)
+    row = ib.sighting_queue_row(meta, "ID-BA", "reports/ID-BA/unknown/abc123", "2026-12-01", g["guesses"], g["reason"])
+    assert row["status"] == "review"
+    assert row["share_location"] == "no"
+    assert "lat" not in row
+    assert ib.save_sighting_queue("ID-BA", [row]) == 1
+    assert ib.save_sighting_queue("ID-BA", [row]) == 0
+    path = tmp_path / "community" / "ID-BA" / "sighting_review.csv"
+    assert path.is_file()
+    text = path.read_text(encoding="utf-8")
+    assert "s-1" in text and "review" in text
+    # must not have written a community photo pack
+    assert not (tmp_path / "community" / "ID-BA" / "community.csv").exists()

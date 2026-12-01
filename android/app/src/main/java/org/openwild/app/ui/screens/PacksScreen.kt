@@ -1,7 +1,6 @@
 package org.openwild.app.ui.screens
 
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -32,7 +31,6 @@ import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -59,7 +57,9 @@ import org.openwild.app.BuildConfig
 import org.openwild.app.R
 import org.openwild.app.core.RegionInfo
 import org.openwild.app.pack.PackManager
+import org.openwild.app.pack.TransferProgress
 import org.openwild.app.ui.AppViewModel
+import org.openwild.app.ui.TransferProgressBar
 import org.openwild.app.ui.UiState
 import org.openwild.app.ui.WarningBox
 import org.openwild.app.ui.theme.Leaf
@@ -70,8 +70,8 @@ private fun mb(bytes: Long) = if (bytes <= 0) "—" else "%.1f MB".format(bytes 
     data class Installed(val version: Int, val active: Boolean, val update: PackManager.RemotePack?) : Status
     data class Available(val pack: PackManager.RemotePack) : Status
     data class Ready(val version: Int, val speciesCount: Int) : Status
-    data object Installing : Status
-    data class Downloading(val progress: Float) : Status
+    data class Installing(val progress: TransferProgress? = null) : Status
+    data class Downloading(val progress: TransferProgress) : Status
     data object NotBuilt : Status
 }
 
@@ -91,8 +91,10 @@ fun PacksScreen(state: UiState, vm: AppViewModel) {
     val remote = state.remote.associateBy { it.regionId }
 
     fun status(id: String): Status {
-        if (state.installingRegion == id) return Status.Installing
-        state.downloading[id]?.let { return Status.Downloading(it) }
+        state.downloading[id]?.let { p ->
+            return if (p.installing || state.installingRegion == id) Status.Installing(p) else Status.Downloading(p)
+        }
+        if (state.installingRegion == id) return Status.Installing()
         installed[id]?.let { p ->
             val upd = remote[id]?.let { PackManager.updateFor(p, it) }
             return Status.Installed(p.version, id == activeId, upd)
@@ -289,17 +291,22 @@ private fun RegionRow(r: RegionInfo, s: Status, vm: AppViewModel, near: Boolean)
             Icon(Icons.Filled.LocationOn, null, tint = Leaf)
             Spacer(Modifier.width(8.dp))
         }
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(r.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            val sub = when (s) {
-                is Status.Installed -> stringResource(if (s.active) R.string.status_in_use else R.string.status_downloaded, s.version)
-                is Status.Available -> stringResource(R.string.pack_size, mb(s.pack.first.size), s.pack.speciesCount)
-                is Status.Downloading -> stringResource(R.string.status_downloading_named, r.name, (s.progress * 100).toInt())
-                is Status.Ready -> stringResource(R.string.status_ready, s.version, s.speciesCount)
-                Status.Installing -> stringResource(R.string.installing_pack)
-                Status.NotBuilt -> stringResource(R.string.status_not_ready)
+            when (s) {
+                is Status.Downloading -> TransferProgressBar(s.progress)
+                is Status.Installing -> TransferProgressBar(s.progress ?: TransferProgress(0, 0, installing = true))
+                else -> {
+                    val sub = when (s) {
+                        is Status.Installed -> stringResource(if (s.active) R.string.status_in_use else R.string.status_downloaded, s.version)
+                        is Status.Available -> stringResource(R.string.pack_size, mb(s.pack.first.size), s.pack.speciesCount)
+                        is Status.Ready -> stringResource(R.string.status_ready, s.version, s.speciesCount)
+                        Status.NotBuilt -> stringResource(R.string.status_not_ready)
+                        else -> ""
+                    }
+                    if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         when (s) {
             is Status.Installed -> {
@@ -311,14 +318,9 @@ private fun RegionRow(r: RegionInfo, s: Status, vm: AppViewModel, near: Boolean)
                 IconButton(onClick = { vm.deletePack(r.id) }) { Icon(Icons.Filled.Delete, stringResource(R.string.delete)) }
             }
             is Status.Ready -> Button(onClick = { vm.installRegion(r.id) }) { Text(stringResource(R.string.install_pack)) }
-            Status.Installing -> Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(Modifier.size(28.dp), strokeWidth = 3.dp)
-            }
+            is Status.Installing, is Status.Downloading -> { /* spinner and bar are in the label column */ }
             is Status.Available -> IconButton(onClick = { vm.download(s.pack.first) }) {
                 Icon(Icons.Filled.CloudDownload, stringResource(R.string.download), tint = MaterialTheme.colorScheme.primary)
-            }
-            is Status.Downloading -> Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(progress = { s.progress }, modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
             }
             Status.NotBuilt -> Box(Modifier.size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.outlineVariant))
         }

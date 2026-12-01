@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Refresh
@@ -37,7 +36,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -50,7 +48,8 @@ import org.openwild.app.ui.AppViewModel
 import org.openwild.app.ui.PlantNetCard
 import org.openwild.app.ui.Candidate
 import org.openwild.app.ui.ConfidenceRing
-import org.openwild.app.ui.Contribute
+import org.openwild.app.ui.rememberSightingSender
+import org.openwild.app.ui.sightingFields
 import org.openwild.app.ui.DangerBadge
 import org.openwild.app.ui.Footer
 import org.openwild.app.ui.Pill
@@ -69,7 +68,6 @@ import kotlin.math.roundToInt
 fun ResultsScreen(state: UiState, vm: AppViewModel) {
     val res = state.result ?: return
     val pack = vm.pack ?: return
-    val context = LocalContext.current
     val tier = res.result.tier
     val top = res.candidates.first()
     val sp = pack.species
@@ -79,59 +77,81 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
         res.deadly.forEach { WarningBox(stringResource(R.string.deadly_banner, displayName(vm, it))) }
         if (tier == Tier.UNKNOWN) WarningBox(stringResource(R.string.notice_not_in_library))
 
-        Card(
-            Modifier.fillMaxWidth().clickable { vm.go(Screen.Species(top.index, tier)) },
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        ) {
-            Column {
-                state.photos.firstOrNull()?.let { p ->
-                    Box {
-                        Image(
-                            bitmap = p.bitmap.asImageBitmap(),
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxWidth().height(200.dp),
-                        )
-                        Box(Modifier.align(Alignment.TopStart).padding(12.dp)) {
-                            Pill(tierLabel(tier), Color.White, tierColor(tier))
+        val leadOnline = org.openwild.app.ui.ResultsLayout.leadWithOnlineCheck(tier)
+        if (leadOnline) {
+            Text(
+                stringResource(R.string.check_online_first),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            // Opt-in: a slower, more careful check in the cloud against thousands of real photos.
+            org.openwild.app.ui.OnlineCheckCard(state, vm)
+            // Opt-in Pl@ntNet. Sends a photo only when the person taps the button.
+            PlantNetCard(state, vm)
+            Text(
+                stringResource(R.string.results_safety_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (tier == Tier.LOW) WarningBox(stringResource(R.string.notice_not_confident))
+            SectionTitle(stringResource(R.string.unconfirmed_guesses))
+            res.candidates.take(5).forEachIndexed { k, c ->
+                CandidateRow(vm, c) { vm.go(Screen.Matches(k)) }
+            }
+        } else {
+            Card(
+                Modifier.fillMaxWidth().clickable { vm.go(Screen.Species(top.index, tier)) },
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            ) {
+                Column {
+                    state.photos.firstOrNull()?.let { p ->
+                        Box {
+                            Image(
+                                bitmap = p.bitmap.asImageBitmap(),
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxWidth().height(200.dp),
+                            )
+                            Box(Modifier.align(Alignment.TopStart).padding(12.dp)) {
+                                Pill(tierLabel(tier), Color.White, tierColor(tier))
+                            }
+                        }
+                    }
+                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(sp.commonNames[top.index] ?: sp.scientificNames[top.index], style = MaterialTheme.typography.headlineSmall)
+                            if (sp.commonNames[top.index] != null) Text(sp.scientificNames[top.index], fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            DangerBadge(pack.safety[top.index], fungus = sp.isFungus[top.index])
+                            Text(
+                                stringResource(R.string.based_on_photos, res.photoCount),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            ConfidenceRing(res.result.score, tierColor(tier))
+                            Text(
+                                stringResource(R.string.match_confidence_label),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
                 }
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(sp.commonNames[top.index] ?: sp.scientificNames[top.index], style = MaterialTheme.typography.headlineSmall)
-                        if (sp.commonNames[top.index] != null) Text(sp.scientificNames[top.index], fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        DangerBadge(pack.safety[top.index], fungus = sp.isFungus[top.index])
-                        Text(
-                            stringResource(R.string.based_on_photos, res.photoCount),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        ConfidenceRing(res.result.score, tierColor(tier))
-                        Text(
-                            stringResource(R.string.match_confidence_label),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
             }
-        }
-        Text(
-            stringResource(R.string.results_safety_note),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (tier == Tier.LOW) WarningBox(stringResource(R.string.notice_not_confident))
+            Text(
+                stringResource(R.string.results_safety_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
-        // Opt-in: a slower, more careful check in the cloud against thousands of real photos.
-        org.openwild.app.ui.OnlineCheckCard(state, vm)
-        // Opt-in Pl@ntNet. Sends a photo only when the person taps the button.
-        PlantNetCard(state, vm)
+            // Opt-in: a slower, more careful check in the cloud against thousands of real photos.
+            org.openwild.app.ui.OnlineCheckCard(state, vm)
+            // Opt-in Pl@ntNet. Sends a photo only when the person taps the button.
+            PlantNetCard(state, vm)
+        }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (tier != Tier.HIGH && state.photos.size < AppViewModel.MAX_PHOTOS) {
@@ -155,7 +175,7 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
             Text(stringResource(R.string.matches_browse, res.candidates.size))
         }
 
-        if (res.candidates.size > 1) {
+        if (!leadOnline && res.candidates.size > 1) {
             SectionTitle(stringResource(R.string.other_candidates))
             res.candidates.drop(1).take(4).forEachIndexed { k, c ->
                 // Opens the match browser at this candidate; species pages from there stay LOW tier.
@@ -163,25 +183,53 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
             }
         }
 
-        // Privacy-first contribution: nothing leaves the phone unless the user shares it.
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = { Contribute.shareSighting(context, state, vm) }) {
-                Icon(Icons.AutoMirrored.Filled.Send, null, Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.share_sighting))
+        val reports = rememberReportSender(suggestions = vm::suggestNames)
+        val sightings = rememberSightingSender()
+        fun sendSighting() {
+            sightings.send(
+                org.openwild.app.ui.SightingSender.Request(
+                    regionId = pack.regionId,
+                    fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
+                    photos = state.photos,
+                )
+            )
+        }
+        // "None of these match" on online results starts the same inbox-only sighting flow.
+        val openSighting = androidx.compose.runtime.rememberUpdatedState<(List<org.openwild.app.ui.Photo>) -> Unit> { photos ->
+            sightings.send(
+                org.openwild.app.ui.SightingSender.Request(
+                    regionId = pack.regionId,
+                    fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
+                    photos = photos.ifEmpty { state.photos },
+                )
+            )
+        }
+        androidx.compose.runtime.DisposableEffect(Unit) {
+            val handler: (List<org.openwild.app.ui.Photo>) -> Unit = { openSighting.value(it) }
+            org.openwild.app.ui.ReportSightingHook.open = handler
+            onDispose {
+                if (org.openwild.app.ui.ReportSightingHook.open === handler) org.openwild.app.ui.ReportSightingHook.open = null
             }
-            val reports = rememberReportSender(suggestions = vm::suggestNames)
+        }
+        if (tier == Tier.LOW || tier == Tier.UNKNOWN) {
+            Button(onClick = { sendSighting() }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Filled.Flag, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.sighting_title))
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            TextButton(onClick = { sendSighting() }) {
+                Text(stringResource(R.string.sighting_none_match))
+            }
             TextButton(onClick = {
-                val pk = vm.pack
-                if (pk != null) {
-                    reports.send(ReportSender.Request(
-                        regionId = pk.regionId,
-                        predicted = pk.species.scientificNames[res.result.top],
-                        chosen = null,
-                        fields = org.openwild.app.ui.wrongIdFields(res, pk.species.scientificNames, pk.version, state.modelId, "wrong"),
-                        photos = state.photos,
-                    ))
-                }
+                reports.send(ReportSender.Request(
+                    regionId = pack.regionId,
+                    predicted = pack.species.scientificNames[res.result.top],
+                    chosen = null,
+                    fields = org.openwild.app.ui.wrongIdFields(res, pack.species.scientificNames, pack.version, state.modelId, "wrong"),
+                    photos = state.photos,
+                ))
             }) {
                 Icon(Icons.Filled.Flag, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))

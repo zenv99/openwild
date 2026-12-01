@@ -38,7 +38,9 @@ import androidx.compose.ui.unit.dp
 import org.openwild.app.R
 import org.openwild.app.core.RegionInfo
 import org.openwild.app.pack.PackManager
+import org.openwild.app.pack.TransferProgress
 import org.openwild.app.ui.AppViewModel
+import org.openwild.app.ui.TransferProgressBar
 import org.openwild.app.ui.UiState
 
 /** First launch: the user picks a region. Nothing is installed until they do. */
@@ -122,7 +124,7 @@ fun RegionChoiceScreen(state: UiState, vm: AppViewModel) {
 @Composable
 private fun ChoiceRow(
     region: RegionInfo, pack: PackManager.BundledPack?, online: PackManager.RemotePack?,
-    installing: Boolean, progress: Float?, vm: AppViewModel, checking: Boolean = false,
+    installing: Boolean, progress: TransferProgress?, vm: AppViewModel, checking: Boolean = false,
 ) {
     Row(
         Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
@@ -130,22 +132,25 @@ private fun ChoiceRow(
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(region.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Text(
-                when {
-                    progress != null -> stringResource(R.string.status_downloading_named, region.name, (progress * 100).toInt())
-                    pack != null -> stringResource(R.string.status_ready, pack.version, pack.speciesCount)
-                    online != null -> stringResource(R.string.status_online, online.speciesCount, (online.first.size / 1_000_000.0).let { if (it < 1) 1.0 else it }.toInt())
-                    checking -> stringResource(R.string.status_checking)
-                    else -> stringResource(R.string.status_not_ready)
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            when {
+                progress != null -> TransferProgressBar(if (installing && !progress.installing) progress.copy(installing = true) else progress)
+                installing -> TransferProgressBar(TransferProgress(0, 0, installing = true))
+                else -> Text(
+                    when {
+                        pack != null -> stringResource(R.string.status_ready, pack.version, pack.speciesCount)
+                        online != null -> stringResource(R.string.status_online, online.speciesCount, (online.first.size / 1_000_000.0).let { if (it < 1) 1.0 else it }.toInt())
+                        checking -> stringResource(R.string.status_checking)
+                        else -> stringResource(R.string.status_not_ready)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         when {
-            installing || progress != null -> CircularProgressIndicator(Modifier.size(28.dp), strokeWidth = 3.dp)
+            installing || progress != null -> { /* spinner and bar are in the label column */ }
             pack != null -> Button(onClick = { vm.installRegion(region.id) }) {
                 Icon(Icons.Filled.Download, null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
