@@ -461,3 +461,191 @@ def confusions(region: str) -> list[tuple[str, str, int]]:
         if a and b and a != b:
             c[(a, b)] = c.get((a, b), 0) + 1
     return [(a, b, n) for (a, b), n in c.items() if n >= CONFUSION_MIN]
+
+
+# ---------------------------------------------------------------- sightings (unmatched photos), review only
+
+# Close-up of the flower or bud first, then leaves, then the whole plant.
+SIGHTING_STAGE_ORDER = {
+    "flower": 0, "fruit": 0, "closeup": 0, "flower_fruit": 0, "bud": 0, "cap": 0,
+    "leaves": 1, "leaf": 1, "underside": 1,
+    "bark": 2, "stem_base": 2,
+    "field": 3, "whole": 3, "seedling": 3,
+}
+
+SIGHTING_STAGE_MAP = {
+    "flower_fruit": "flower", "leaf": "leaves", "whole": "field",
+    "cap": "closeup", "underside": "closeup", "stem_base": "field",
+}
+
+SIGHTING_FIELDS = [
+    "date", "region", "sighting_id", "timestamp", "note", "top_matches", "guesses",
+    "model", "pack_version", "app_version", "credit", "share_location", "photos",
+    "status", "source", "reason",
+]
+
+
+def order_sighting_photos(images: list[tuple[str, str, bytes]]) -> list[tuple[str, str, bytes]]:
+    """Stable sort: flower/bud close-ups, then leaves, then the whole plant."""
+    return [
+        img for _, img in sorted(
+            enumerate(images),
+            key=lambda iv: (SIGHTING_STAGE_ORDER.get((iv[1][1] or "").lower(), 3), iv[0]),
+        )
+    ]
+
+
+def sighting_folders(inbox: Path) -> list[Path]:
+    """Complete sighting reports (report.json with kind=sighting)."""
+    out = []
+    for folder in reports(inbox):
+        meta = folder / "report.json"
+        try:
+            d = json.loads(meta.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if str(d.get("kind") or "") == "sighting":
+            out.append(folder)
+    return out
+
+
+def read_sighting(folder: Path) -> tuple[dict, list[tuple[str, str, bytes]]]:
+    """(report.json, photos as file/stage/bytes). Odd paths are ignored."""
+    meta = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+    images = []
+    for ph in (meta.get("photos") or []):
+        fn = str(ph.get("file") or "")
+        if not _SAFE.match(fn):
+            continue
+        path = folder / fn
+        if not path.is_file() or path.stat().st_size > 15_000_000:
+            continue
+        raw_stage = str(ph.get("part") or ph.get("tag") or ph.get("stage") or "field").lower()
+        stage = SIGHTING_STAGE_MAP.get(raw_stage, raw_stage if raw_stage in STAGES else "field")
+        images.append((fn, stage, path.read_bytes()))
+    return meta, order_sighting_photos(images)
+
+
+def guess_sighting(images: list[tuple[str, str, bytes]], library, embed, is_sheet, topk: int = 10) -> dict:
+    """Identify sighting photos against the region library. Always returns a review verdict; never publishes."""
+    vecs, ids, names, _have, _genus = library
+    images = order_sighting_photos(images)
+    usable = []
+    dropped = {"unreadable": 0, "too_small": 0, "sheet": 0}
+    for file, stage, raw in images:
+        jpg = reencode(raw)
+        if jpg is None:
+            dropped["unreadable"] += 1
+            continue
+        from PIL import Image
+        import io
+        w, h = Image.open(io.BytesIO(jpg)).size
+        if min(w, h) < MIN_SIDE:
+            dropped["too_small"] += 1
+            continue
+        if is_sheet(jpg):
+            dropped["sheet"] += 1
+            continue
+        usable.append({"file": file, "stage": stage if stage in STAGES else "field", "bytes": jpg})
+    if not usable:
+        return {
+            "verdict": "review",
+            "reason": "no usable photos (" + ", ".join(f"{v} {k}" for k, v in dropped.items() if v) + ")",
+            "photos": [],
+            "guesses": [],
+            "detail": {"dropped": dropped},
+        }
+    q = embed([u["bytes"] for u in usable])
+    sims = q @ vecs.T if len(vecs) else np.zeros((len(q), 0))
+    if sims.size == 0:
+        return {
+            "verdict": "review",
+            "reason": "no library fingerprints to compare",
+            "photos": usable,
+            "guesses": [],
+            "detail": {"dropped": dropped},
+        }
+    scores: dict[int, list[float]] = {}
+    for row in sims:
+        best: dict[int, float] = {}
+        for j, sid in enumerate(ids):
+            sid = int(sid)
+            v = float(row[j])
+            if sid not in best or v > best[sid]:
+                best[sid] = v
+        for sid, v in best.items():
+            scores.setdefault(sid, []).append(v)
+    ranked = sorted(((sid, float(np.mean(vs))) for sid, vs in scores.items()), key=lambda x: -x[1])
+    id_to_name = {i: n for n, i in names.items()}
+    guesses = [
+        {"scientific_name": id_to_name.get(sid, str(sid)), "score": round(score, 4)}
+        for sid, score in ranked[:topk]
+    ]
+    return {
+        "verdict": "review",
+        "reason": "sighting queued for review",
+        "photos": usable,
+        "guesses": guesses,
+        "detail": {
+            "dropped": dropped,
+            "photos": len(usable),
+            "best_similarity": [round(float(row.max()), 3) for row in sims],
+        },
+    }
+
+
+def sighting_queue_row(rep: dict, region: str, source: str, today: str, guesses: list[dict], reason: str) -> dict:
+    """A review-queue row. Status is always review; this never marks a sighting as published."""
+    guess_text = "; ".join(
+        f"{g.get('scientific_name', '')} {g.get('score', '')}" for g in guesses[:10]
+    )[:800]
+    return {
+        "date": today,
+        "region": region[:32],
+        "sighting_id": str(rep.get("sighting_id") or "")[:80],
+        "timestamp": str(rep.get("timestamp") or "")[:80],
+        "note": re.sub(r"\s+", " ", str(rep.get("note") or "")).strip()[:500],
+        "top_matches": str(rep.get("top_matches") or "")[:800],
+        "guesses": guess_text or str(rep.get("top_guesses") or "")[:800],
+        "model": str(rep.get("model") or "")[:80],
+        "pack_version": str(rep.get("pack_version") or "")[:40],
+        "app_version": str(rep.get("app_version") or "")[:40],
+        "credit": clean_credit(rep.get("credit", ""))[:80],
+        "share_location": "yes" if rep.get("share_location") is True else "no",
+        "photos": str(len(rep.get("photos") or [])),
+        "status": "review",
+        "source": source[:300],
+        "reason": reason[:300],
+    }
+
+
+def _sighting_key(row: dict) -> tuple:
+    return (row.get("source", ""), row.get("sighting_id", ""), row.get("timestamp", ""), row.get("note", "")[:80])
+
+
+def save_sighting_queue(region: str, rows: list[dict]) -> int:
+    """Append sighting review rows. A re-run does not duplicate them. Never writes region packs."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", region or ""):
+        return 0
+    path = COMMUNITY / region / "sighting_review.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    seen: set[tuple] = set()
+    if path.exists():
+        for prev in csv.DictReader(open(path, encoding="utf-8")):
+            seen.add(_sighting_key(prev))
+    fresh = []
+    for row in rows:
+        item = {k: row.get(k, "") for k in SIGHTING_FIELDS}
+        item["status"] = "review"
+        key = _sighting_key(item)
+        if key in seen:
+            continue
+        seen.add(key)
+        fresh.append(item)
+    new = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=SIGHTING_FIELDS)
+        if new:
+            w.writeheader()
+        w.writerows(fresh)
+    return len(fresh)

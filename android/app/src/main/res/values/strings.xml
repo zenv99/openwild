@@ -31,6 +31,8 @@
     <string name="take_photo">Take photo</string>
     <string name="from_gallery">From gallery</string>
     <string name="photo_part">This photo shows:</string>
+    <string name="photo_order_plants">For a better match, start with a close-up of the flower or bud, then the leaves, then the whole plant.</string>
+    <string name="photo_order_fungi">For a better match, start with the cap, then the underside, then the stem base.</string>
     <string name="part_whole">Whole</string>
     <string name="part_leaf">Leaf</string>
     <string name="part_flower_fruit">Flower / fruit</string>
@@ -407,6 +409,14 @@
     <string name="report_ask_not_sent">Never sent unless you tap Send: account, contacts, or phone ID. Location stays off unless you tick it.</string>
     <string name="report_sent">Report sent. Thank you, this makes the app better for everyone.</string>
     <string name="report_queued">Saved on this phone. It will send when OpenWild can reach the inbox.</string>
+    <string name="sighting_title">Report a sighting</string>
+    <string name="sighting_none_match">None of these match</string>
+    <string name="sighting_body">We’ll send your %1$d photos and the app’s top guesses only to OpenWild.</string>
+    <string name="sighting_consent">These photos are shared under CC BY 4.0 and may be added to the open database with credit.</string>
+    <string name="sighting_not_sent">Nothing is sent unless you tap Send my photos. Location stays off unless you tick it. No share menu: photos go only to OpenWild.</string>
+    <string name="sighting_remember">Remember this</string>
+    <string name="sighting_send">Send my photos</string>
+    <string name="sighting_sent">Sighting sent. Thank you, this helps grow the open library.</string>
     <string name="pp_all">All parts</string>
     <string name="pp_seeds">Seeds / nuts</string>
     <string name="pp_fruit">Fruit</string>
