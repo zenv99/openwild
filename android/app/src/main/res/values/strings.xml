@@ -217,6 +217,10 @@
     <string name="status_downloaded">Downloaded · v%1$d · tap to use</string>
     <string name="status_downloading">Downloading %1$d%%</string>
     <string name="status_downloading_named">Downloading %1$s… %2$d%%</string>
+    <string name="status_downloading_bytes">Downloading %1$d%% · %2$s</string>
+    <string name="status_downloading_bytes_unknown">Downloading %1$s</string>
+    <string name="status_installing_bytes">Installing %1$d%% · %2$s</string>
+    <string name="status_installing_bytes_unknown">Installing %1$s</string>
     <string name="status_coming_soon">Coming soon</string>
 
     <!-- explore -->
