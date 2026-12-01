@@ -687,13 +687,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun addBitmap(bmp: android.graphics.Bitmap) {
         _state.update { s ->
-            val defaultPart = defaultPartFor(s.filter, s.photos.size)
+            val defaultPart = PhotoIdentifyOrder.defaultPart(s.filter, s.photos.size)
             s.copy(photos = (s.photos + Photo(bmp, defaultPart)).take(MAX_PHOTOS))
         }
     }
 
     fun setPart(i: Int, part: PhotoPart) =
-        _state.update { s -> s.copy(photos = s.photos.mapIndexed { j, p -> if (j == i) p.copy(part = part) else p }) }
+        _state.update { s ->
+            val updated = s.photos.mapIndexed { j, p -> if (j == i) p.copy(part = part) else p }
+            s.copy(photos = PhotoIdentifyOrder.photos(updated))
+        }
 
     fun removePhoto(i: Int) = _state.update { s -> s.copy(photos = s.photos.filterIndexed { j, _ -> j != i }) }
 
@@ -726,13 +729,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             _state.update { it.copy(message = app.getString(R.string.identify_no_fingerprints)) }
             return@launch
         }
-        _state.update { it.copy(busy = true) }
+        val photos = PhotoIdentifyOrder.photos(s.photos)
+        _state.update { it.copy(busy = true, photos = photos) }
         val careful = s.scanCareful
         val requested = s.brainModel
         val ran = org.openwild.app.core.BrainList.ran(requested, s.upgrade.active)
         val scan = org.openwild.app.core.BrainList.scanDetail(careful)
         val res = withContext(Dispatchers.Default) {
-            val embeddings = s.photos.map { emb.embed(it.bitmap, careful) }
+            val embeddings = photos.map { emb.embed(it.bitmap, careful) }
             val month = Calendar.getInstance().get(Calendar.MONTH) + 1
             if (libs.isNotEmpty()) {
                 val fused = RegionFusion.identify(libs, embeddings, s.filter, month, p?.regionId)
@@ -741,13 +745,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val r = fused.result
                 val deadly = SafetyPolicy.deadlyCandidates(r) { display.content(it)?.isDeadly == true }
                 val cands = r.order.take(MAX_MATCHES).map { Candidate(it, r.probs[it], display.content(it)?.isDeadly == true) }
-                display to IdResult(r, cands, deadly, s.photos.size, s.photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
+                display to IdResult(r, cands, deadly, photos.size, photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
             } else {
                 val shown = p ?: return@withContext null
                 val r = id!!.identify(embeddings, s.filter, month)
                 val deadly = SafetyPolicy.deadlyCandidates(r) { shown.content(it)?.isDeadly == true }
                 val cands = r.order.take(MAX_MATCHES).map { Candidate(it, r.probs[it], shown.content(it)?.isDeadly == true) }
-                shown to IdResult(r, cands, deadly, s.photos.size, s.photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
+                shown to IdResult(r, cands, deadly, photos.size, photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
             }
         }
         if (res == null) {
@@ -802,10 +806,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         const val MAX_MATCHES = 30
         const val MAX_PHOTOS = 5
 
-        fun defaultPartFor(filter: KingdomFilter, n: Int): PhotoPart = when (filter) {
-            KingdomFilter.FUNGI -> listOf(PhotoPart.CAP, PhotoPart.UNDERSIDE, PhotoPart.STEM_BASE).getOrElse(n) { PhotoPart.CAP }
-            else -> listOf(PhotoPart.WHOLE, PhotoPart.LEAF, PhotoPart.FLOWER_FRUIT).getOrElse(n) { PhotoPart.WHOLE }
-        }
+        fun defaultPartFor(filter: KingdomFilter, n: Int): PhotoPart = PhotoIdentifyOrder.defaultPart(filter, n)
     }
 
     override fun onCleared() {

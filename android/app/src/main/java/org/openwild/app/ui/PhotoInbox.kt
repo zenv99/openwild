@@ -29,6 +29,7 @@ object PhotoInbox {
     private const val RELAY = "https://openwild-relay.q-21f.workers.dev"
     private const val RELAY_HOST = "openwild-relay.q-21f.workers.dev"
     private const val MAX_SIDE = 1600
+    private const val MAX_JPEG_BYTES = 4 * 1024 * 1024
 
     /**
      * Upload [photos]; calls [progress] with (done, total). Returns the number of photos sent.
@@ -45,10 +46,7 @@ object PhotoInbox {
         val sent = JSONArray()
         photos.forEachIndexed { k, p ->
             val bmp = Contribute.decodeUpright(context, p.uri, MAX_SIDE) ?: return@forEachIndexed
-            val bytes = ByteArrayOutputStream().use { out ->
-                bmp.compress(Bitmap.CompressFormat.JPEG, 85, out)   // fresh JPEG: carries no EXIF at all
-                out.toByteArray()
-            }
+            val bytes = jpegBytes(bmp, 85)   // fresh JPEG: carries no EXIF at all
             bmp.recycle()
             putPhoto(ticket, k + 1, p.stage, bytes)
             sent.put(JSONObject().put("n", k + 1).put("tag", p.stage))
@@ -78,9 +76,7 @@ object PhotoInbox {
         val (_, ticket) = begin("report", regionId, plant)
         val sent = JSONArray()
         photos.forEachIndexed { k, (bmp, part) ->
-            val scaled = scaleDown(bmp)
-            val bytes = ByteArrayOutputStream().use { out -> scaled.compress(Bitmap.CompressFormat.JPEG, 85, out); out.toByteArray() }
-            if (scaled !== bmp) scaled.recycle()
+            val bytes = jpegBytes(bmp, 85)
             putPhoto(ticket, k + 1, part, bytes)
             sent.put(JSONObject().put("n", k + 1).put("tag", part))
             progress(k + 1, photos.size)
@@ -98,9 +94,7 @@ object PhotoInbox {
         val (id, ticket) = begin("scan", regionId, "")
         val sent = JSONArray()
         photos.take(6).forEachIndexed { k, (bmp, part) ->
-            val scaled = scaleDown(bmp)
-            val bytes = ByteArrayOutputStream().use { out -> scaled.compress(Bitmap.CompressFormat.JPEG, 88, out); out.toByteArray() }
-            if (scaled !== bmp) scaled.recycle()
+            val bytes = jpegBytes(bmp, 88)
             putPhoto(ticket, k + 1, part, bytes)
             sent.put(JSONObject().put("n", k + 1).put("tag", part))
             progress(k + 1, minOf(photos.size, 6))
@@ -120,11 +114,40 @@ object PhotoInbox {
         }
     }
 
-    private fun scaleDown(b: Bitmap): Bitmap {
+    private fun scaleDown(b: Bitmap, maxSide: Int = MAX_SIDE): Bitmap {
         val m = maxOf(b.width, b.height)
-        if (m <= MAX_SIDE) return b
-        val f = MAX_SIDE.toFloat() / m
-        return Bitmap.createScaledBitmap(b, (b.width * f).toInt(), (b.height * f).toInt(), true)
+        if (m <= maxSide) return b
+        val f = maxSide.toFloat() / m
+        return Bitmap.createScaledBitmap(b, maxOf(1, (b.width * f).toInt()), maxOf(1, (b.height * f).toInt()), true)
+    }
+
+    /** Re-encoded JPEG with no EXIF, at most [MAX_JPEG_BYTES]. */
+    internal fun jpegBytes(bmp: Bitmap, quality: Int): ByteArray {
+        var src = scaleDown(bmp)
+        var maxSide = MAX_SIDE
+        var q = quality
+        var bytes: ByteArray
+        try {
+            while (true) {
+                bytes = ByteArrayOutputStream().use { out ->
+                    src.compress(Bitmap.CompressFormat.JPEG, q, out)
+                    out.toByteArray()
+                }
+                if (bytes.size <= MAX_JPEG_BYTES) return bytes
+                if (q > 50) {
+                    q -= 10
+                    continue
+                }
+                if (maxSide <= 640) return bytes
+                maxSide = (maxSide * 3) / 4
+                val next = scaleDown(bmp, maxSide)
+                if (src !== bmp && src !== next) src.recycle()
+                src = next
+                q = quality
+            }
+        } finally {
+            if (src !== bmp) src.recycle()
+        }
     }
 
     /** Starts an upload; the relay picks the folder. Returns (id, ticket). */
