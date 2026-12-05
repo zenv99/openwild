@@ -1,22 +1,22 @@
 <b>SAFETY WARNING. READ FIRST.</b>
-OpenWild has NOT been reviewed by an expert and it can be wrong. Never eat, drink, touch, smoke or use any plant or mushroom based on OpenWild alone. Many deadly species look like safe ones. OpenWild is not medical advice and not survival advice. If someone may have eaten or touched something poisonous, get help now, even if they feel fine: US Poison Help 1-800-222-1222 or 911; elsewhere your local poison centre or emergency number (for example 112).
+OpenWild has NOT been reviewed by an expert and it can be wrong. Never eat, drink, touch, smoke or use any plant or mushroom based on OpenWild alone. Many deadly species look like safe ones. OpenWild is not medical advice and not survival advice. A plant listed as food can still cause a serious allergy. Keep plants and mushrooms away from pets. If someone may have eaten or touched something poisonous, get help now, even if they feel fine: US Poison Help 1-800-222-1222 or 911; elsewhere your local poison centre or emergency number (for example 112).
 
-<b>US$2.99, once. Android only, not for iPhone.</b> Sold by Archon Aerospace Inc. You must be 18 or older. By installing or using OpenWild you agree to the Terms of Use, including the limit of liability and the hold-harmless clause.
+<b>Free. Android only, not for iPhone.</b> Provided by Archon Aerospace Inc. You must be 18 or older. By installing or using OpenWild you agree to the Terms of Use, including the limit of liability and the hold-harmless clause.
 
-OpenWild identifies wild plants and mushrooms from a photo, fully offline, and tells you what can hurt you.
+OpenWild identifies wild plants and mushrooms from a photo, using packs you download to your phone, and shows safety notes when they are in the pack. Safety notes are not expert reviewed and can be incomplete.
 
 <b>Built for safety</b>
 <ul>
 <li>Part by part: seeds, fruit, flowers, leaves, stem, bark, roots and sap, each marked deadly, poisonous, harmful, food (cooked only / ripe only) or no information.</li>
-<li>Deadly lookalikes are always shown. A photo match never unlocks eating information unless the match is confident.</li>
+<li>Deadly lookalikes are shown when that data is in the pack. A photo match never unlocks eating information unless the match is confident.</li>
 <li>Browse every likely match, most likely first, when the first answer is wrong.</li>
 </ul>
 
-<b>Private by design</b>
+<b>On your phone, with optional network features</b>
 <ul>
-<li>Runs entirely on your phone. No account, no ads, no tracking, no analytics.</li>
-<li>The only network use is downloading region packs you choose, from GitHub, over HTTPS with checksums.</li>
-<li>Location is never requested unless you tap "Find my region".</li>
+<li>After you download a region pack, identification can run on your phone. No account, no ads, no tracking, no analytics.</li>
+<li>Pack downloads come from GitHub, over HTTPS with checksums. Optional features you turn on, such as an online check or a photo report, may use the network and may send photos you choose.</li>
+<li>Location is never requested unless you tap "Find my region", and a rounded location is sent on a report only if you opt in.</li>
 </ul>
 
 <b>Open photos, open data</b>

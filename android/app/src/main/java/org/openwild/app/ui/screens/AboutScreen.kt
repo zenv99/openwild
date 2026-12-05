@@ -14,14 +14,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.filled.VerifiedUser
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -60,20 +63,23 @@ import org.openwild.app.ui.theme.HeroGradient
 import org.openwild.app.ui.theme.Leaf
 import org.openwild.app.ui.theme.Lime
 
-/** Settings, privacy, contributing, donations and credits. */
+/** Settings, safety, licences, updates, contact and credits. */
 @Composable
 fun AboutScreen(state: UiState, vm: AppViewModel) {
     val context = LocalContext.current
+    val contact = stringResource(R.string.contact_email)
     ScrollColumn {
-        // Creator card
         Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(HeroGradient).padding(20.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium, color = Color.White)
+                Text("v${BuildConfig.VERSION_NAME}", color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelLarge)
                 Text(stringResource(R.string.created_by), color = Lime, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.creator_bio), color = Color.White, style = MaterialTheme.typography.bodyLarge)
-                Text(stringResource(R.string.gift_line), color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium)
-                Text("v${BuildConfig.VERSION_NAME}", color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(R.string.about_description), color = Color.White, style = MaterialTheme.typography.bodyLarge)
             }
+        }
+
+        SectionCard(stringResource(R.string.about_safety_title), Icons.Filled.Warning, MaterialTheme.colorScheme.error) {
+            Text(stringResource(R.string.about_safety_body), fontWeight = FontWeight.SemiBold)
         }
 
         if (BuildConfig.SHOW_DONATIONS && BuildConfig.LIGHTNING_ADDRESS.isNotBlank()) {
@@ -115,6 +121,12 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
         SectionCard(stringResource(R.string.updates_title), Icons.Filled.Update, MaterialTheme.colorScheme.primary) {
             Text(stringResource(R.string.updates_body))
             Text(BuildConfig.REPO_URL, fontWeight = FontWeight.Bold)
+            Button(
+                onClick = { Contribute.open(context, "${BuildConfig.REPO_URL}/releases") },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.check_for_updates))
+            }
         }
 
         var showTerms by rememberSaveable { mutableStateOf(false) }
@@ -122,6 +134,20 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
         SectionCard(stringResource(R.string.terms_title), Icons.Filled.VerifiedUser, MaterialTheme.colorScheme.error) {
             Text(stringResource(R.string.footer), fontWeight = FontWeight.Bold)
             TextButton(onClick = { showTerms = true }) { Text(stringResource(R.string.terms_open)) }
+        }
+
+        SectionCard(stringResource(R.string.about_attribution_title), Icons.Filled.MenuBook, Leaf) {
+            Text(stringResource(R.string.about_attribution_body))
+        }
+
+        SectionCard(stringResource(R.string.about_contact_title), Icons.Filled.Email, MaterialTheme.colorScheme.primary) {
+            Text(stringResource(R.string.about_contact_body, contact))
+            Button(
+                onClick = { Contribute.open(context, "mailto:$contact") },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.email_us))
+            }
         }
 
         SectionCard(stringResource(R.string.privacy_title), Icons.Filled.Lock, Leaf) {

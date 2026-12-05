@@ -22,8 +22,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -116,14 +119,22 @@ fun MushroomOpening(onContinue: () -> Unit) {
         delay(if (motion) SPLASH_MS.toLong() else 700)
         onContinue()
     }
-    Box(Modifier.fillMaxSize().background(Night).clickable(onClick = onContinue)) {
+    // A full-screen skip target, with the "Tap to continue" control itself a real button
+    // sat above the navigation / gesture bar. The old label sat in the system gesture
+    // inset (28 dp from the bottom, no insets), so taps on the words often did nothing.
+    Box(Modifier.fillMaxSize().background(Night)) {
         MushroomSplash(motion)
-        Text(
-            stringResource(R.string.enter_openwild),
-            color = Color.White.copy(alpha = 0.85f),
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp),
-        )
+        Box(Modifier.fillMaxSize().clickable(onClick = onContinue))
+        Button(
+            onClick = onContinue,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = 24.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.18f), contentColor = Color.White),
+        ) {
+            Text(stringResource(R.string.enter_openwild), style = MaterialTheme.typography.labelLarge)
+        }
     }
 }
 

@@ -80,10 +80,6 @@ private fun RootBody(state: UiState, vm: AppViewModel) {
 
     // Location is never requested automatically: only when the user taps "Use my location".
 
-    if (!state.disclaimerAccepted) {
-        DisclaimerDialog(onAccept = vm::acceptDisclaimer)
-    }
-
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(state.message) {
         state.message?.let { snackbar.showSnackbar(it); vm.clearMessage() }
@@ -93,8 +89,15 @@ private fun RootBody(state: UiState, vm: AppViewModel) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
+    // Opening first, then the safety gate. Showing both at once (as 1.0.6 and the
+    // previous 18+ dialog did) let the full-screen splash sit under or over the
+    // gate and eat taps meant for "Agree and continue".
     if (!opened) {
         MushroomOpening(onContinue = { opened = true })
+        return
+    }
+    if (!state.disclaimerAccepted) {
+        DisclaimerDialog(onAccept = vm::acceptDisclaimer)
         return
     }
     if (state.activeRegionName == null) {

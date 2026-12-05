@@ -1,15 +1,15 @@
 OPENWILD TERMS OF USE AND SAFETY DISCLAIMER
-Version 2026-12-06-2. Effective: [RELEASE DATE].
+Version 2026-12-06-3. Effective: 6 December 2026.
 
 SAFETY NOTICE (shown on first launch, on the store listing, on the website, and under every result)
 
-OpenWild has NOT been reviewed by an expert. It can be wrong. Never eat, drink, touch, smoke or use any plant or mushroom based on OpenWild's identification alone. Many deadly species look like safe ones, and photos can't show everything an expert checks. OpenWild is not medical advice and not survival advice.
+OpenWild has NOT been reviewed by an expert. It can be wrong. Never eat, drink, touch, smoke or use any plant or mushroom based on OpenWild's identification alone. Many deadly species look like safe ones, and photos can't show everything an expert checks. OpenWild is not medical advice and not survival advice. A plant listed as food can still cause a serious allergy. Keep plants and mushrooms away from pets; some that people eat are poisonous to animals.
 
 If someone may have eaten or touched something poisonous, get help now, even if they feel fine. In the US call Poison Help at 1-800-222-1222, or 911 in an emergency. Elsewhere call your local poison centre or emergency number (for example 112).
 
 TERMS
 
-These Terms are an agreement between you and Archon Aerospace Inc, a Wyoming corporation ("we", "us"). By tapping "Agree and continue", buying or using OpenWild you agree to these Terms. If you don't agree, don't use OpenWild.
+These Terms are an agreement between you and Archon Aerospace Inc, a Wyoming corporation ("we", "us"). By tapping "Agree and continue" or using OpenWild you agree to these Terms. If you don't agree, don't use OpenWild.
 
 1. What OpenWild is. OpenWild is an Android app that suggests what a plant or mushroom might be from your photos, using packs stored on your phone. It is a reference and learning tool. It is not an expert, not a field guide reviewed for your area, and not a medical or survival tool.
 
@@ -25,13 +25,13 @@ These Terms are an agreement between you and Archon Aerospace Inc, a Wyoming cor
 
 7. Age; others. You must be at least 18 to accept these Terms and use OpenWild. Don't let children use OpenWild to decide what to eat or touch. If you let anyone else use OpenWild, you are responsible for making sure they have read the Safety Notice.
 
-8. Purchase and refunds. OpenWild costs US$2.99, once, plus any taxes. If OpenWild doesn't work as described, email us within 30 days and we will fix it or refund you. If you are entitled to a refund, a replacement or any other remedy under the law where you live, you keep that right. Purchases through an app store follow that store's refund policy. If you are in the EU or UK, you agree at checkout that delivery starts immediately and acknowledge that you lose the 14-day right to withdraw once it starts, but you keep your legal rights if OpenWild is faulty or not as described.
+8. No purchase price. OpenWild is free to download and use. There is no purchase price, paid tier or in-app purchase. If you are entitled to a replacement or any other remedy under the law where you live, you keep that right.
 
 9. Open-source licence. The OpenWild app software is licensed under the Apache License 2.0. Data packs and models carry their own licences, listed in the app's Credits and in the NOTICE file. NOTHING IN THESE TERMS LIMITS YOUR RIGHTS UNDER THOSE LICENCES. If these Terms conflict with a licence as to the software or data, the licence wins. These Terms cover your use of the app's content, our website, downloads and support. The licences give no rights to the OpenWild name or logo.
 
 10. Provided as is. OpenWild is provided "as is" and "as available", with no warranty of any kind, express or implied, including accuracy, merchantability, fitness for a particular purpose and non-infringement, to the fullest extent the law allows.
 
-11. Limit of liability. To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential or punitive damages, or for any illness, injury or loss arising from eating, touching or using any plant or mushroom, or from your use of OpenWild. Our total liability to you for all claims is limited to the greater of (a) the price you paid for OpenWild and (b) US$50. Nothing in these Terms limits or excludes liability for gross negligence, willful misconduct or fraud, for death or personal injury caused by our negligence where the law does not allow it to be limited, or for anything else that cannot be limited by law.
+11. Limit of liability. To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential or punitive damages, or for any illness, injury or loss arising from eating, touching or using any plant or mushroom, or from your use of OpenWild. Our total liability to you for all claims is limited to US$50. Nothing in these Terms limits or excludes liability for gross negligence, willful misconduct or fraud, for death or personal injury caused by our negligence where the law does not allow it to be limited, or for anything else that cannot be limited by law.
 
 12. Hold harmless. To the extent the law allows, you agree to hold harmless and indemnify Archon Aerospace Inc and its officers and employees against claims, losses and reasonable costs (including legal fees) brought by third parties that arise from your misuse of OpenWild (including giving plants or mushrooms to others based on it), your breach of these Terms, or your breach of any law or anyone else's rights. This does not apply to the extent a claim is caused by our own fault, or where the consumer law that protects you does not allow it.
 

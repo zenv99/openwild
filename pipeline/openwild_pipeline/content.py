@@ -253,8 +253,9 @@ def quick_content(row: dict) -> dict:
         out["survival"]["priority"] = "high_value" if "food" in uses or not uses else "neutral"
     elif v == "edible_cooked":
         out.update(edibility="edible_with_preparation", toxicity="mild")
-        ie["benefits"] = {"nutrition": benefit, "preparation_required": "Cook thoroughly before eating."}
-        ie["harms"] = {"symptoms": harm or "Can upset the stomach or irritate the mouth if eaten raw.", "cooking_makes_safe": True}
+        ie["benefits"] = {"nutrition": benefit, "preparation_required": "Cook thoroughly before eating. This is a report, not proof it is safe."}
+        # Auto-generated entries must not claim that cooking makes the plant safe.
+        ie["harms"] = {"symptoms": harm or "Can upset the stomach or irritate the mouth if eaten raw."}
         out["survival"]["priority"] = "use_with_caution"
     elif v in ("inedible", "medicinal"):
         out.update(edibility="inedible", toxicity="none" if not harm else "mild")

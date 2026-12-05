@@ -36,6 +36,7 @@ import org.openwild.app.core.Tier
 import org.openwild.app.pack.RegionPack
 import org.openwild.app.ui.AppViewModel
 import org.openwild.app.ui.DangerBadge
+import org.openwild.app.ui.Footer
 import org.openwild.app.ui.Screen
 import org.openwild.app.ui.WarningBox
 import org.openwild.app.ui.theme.Danger
@@ -59,6 +60,7 @@ fun SurvivalScreen(vm: AppViewModel) {
             item { Header(stringResource(R.string.survival_valuable), danger = false) }
             items(valuable) { SpeciesRow(vm, pack, it) }
         }
+        item { Footer() }
     }
 }
 

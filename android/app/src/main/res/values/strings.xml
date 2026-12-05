@@ -5,7 +5,7 @@
 
     <!-- Disclaimer (first run) -->
     <string name="disclaimer_title">Safety first. Read this.</string>
-    <string name="disclaimer_body">OpenWild has NOT been reviewed by an expert. It can be wrong.\n\nNever eat, drink, touch, smoke or use any plant or mushroom based on OpenWild alone. Many deadly species look like safe ones, and photos can\'t show everything an expert checks.\n\nOpenWild is not medical advice and not survival advice.\n\nIf someone may have eaten or touched something poisonous, get help now, even if they feel fine. US: Poison Help 1-800-222-1222, or 911 in an emergency. Elsewhere: your local poison centre or emergency number (for example 112).\n\nOpenWild is sold by Archon Aerospace Inc. By continuing you agree to the Terms of Use, including the liability limit and the hold-harmless clause. You must be 18 or older.</string>
+    <string name="disclaimer_body">OpenWild has NOT been reviewed by an expert. It can be wrong.\n\nNever eat, drink, touch, smoke or use any plant or mushroom based on OpenWild alone. Many deadly species look like safe ones, and photos can\'t show everything an expert checks.\n\nOpenWild is not medical advice and not survival advice.\n\nA plant listed as food can still cause a serious allergy. Keep plants and mushrooms away from pets; some that people eat are poisonous to animals.\n\nIf someone may have eaten or touched something poisonous, get help now, even if they feel fine. US: Poison Help 1-800-222-1222, or 911 in an emergency. Elsewhere: your local poison centre or emergency number (for example 112).\n\nOpenWild is free. It is provided by Archon Aerospace Inc. By continuing you agree to the Terms of Use, including the liability limit and the hold-harmless clause. You must be 18 or older.</string>
     <string name="disclaimer_check">I am 18 or older. I understand OpenWild is not expert reviewed and can be wrong, and I will never eat, touch or use a plant or mushroom based on it alone.</string>
     <string name="disclaimer_read_terms">Read the full Terms</string>
     <string name="disclaimer_hide_terms">Hide the full Terms</string>
@@ -72,7 +72,7 @@
     <string name="notice_mushroom_survival">Mushrooms are a poor survival food: very few calories and high risk. Prioritise plants.</string>
     <string name="notice_not_reviewed">Not yet expert reviewed.</string>
     <string name="legal_warning">Psychoactive. Contains substances controlled in many countries. Possession or use may be illegal where you are. Toxic and deadly lookalikes exist.</string>
-    <string name="footer">Never eat anything based only on this app. Not expert reviewed. Poison emergency: US 1-800-222-1222 or 911, elsewhere your local emergency number.</string>
+    <string name="footer">Never eat anything based only on this app. Not expert reviewed. Allergies can be severe even when a plant is listed as food. Keep plants and mushrooms away from pets. Poison emergency: US 1-800-222-1222 or 911, elsewhere your local emergency number.</string>
     <string name="on_this_phone">On this phone</string>
     <string name="brain_title">Brain</string>
     <string name="photo_id_switch">Photo identification</string>
@@ -142,16 +142,21 @@
     <string name="benefits">Benefits</string>
     <string name="feeling">Feeling</string>
     <string name="toxicity">Toxicity: %1$s</string>
-    <string name="edibility">Edibility: %1$s</string>
+    <string name="toxicity_not_assessed">Not assessed</string>
+    <string name="toxicity_none_recorded">None recorded</string>
+    <string name="toxicity_unreviewed">Toxicity: %1$s (not expert reviewed)</string>
+    <string name="edibility">Reported food use: %1$s</string>
     <string name="toxic_parts">Toxic parts</string>
     <string name="cooking_makes_safe">Cooking makes it safe</string>
+    <string name="cooking_reported_not_proven">Reported: cook first. Not proven safe.</string>
     <string name="cooking_not_safe">Cooking does NOT make it safe</string>
+    <string name="food_block_warning">Never eat any wild plant or mushroom based on this app alone. This entry is not expert reviewed unless it says otherwise.</string>
     <string name="symptoms">Symptoms</string>
     <string name="onset">When symptoms start</string>
     <string name="severity">How serious</string>
     <string name="what_to_do">What to do</string>
     <string name="nutrition">Nutrition</string>
-    <string name="edible_parts">Edible parts</string>
+    <string name="edible_parts">Reported edible parts</string>
     <string name="preparation">Preparation required</string>
     <string name="traditional_uses">Reported / traditional uses</string>
     <string name="taste_texture">Taste &amp; texture</string>
@@ -213,7 +218,7 @@
     <!-- regions (packs) -->
     <string name="on_device">On this device</string>
     <string name="on_device_summary">%1$d regions · %2$s</string>
-    <string name="private_note">Region downloads come from GitHub only. Nothing about you is ever sent.</string>
+    <string name="private_note">Region pack downloads come from GitHub. Optional features you turn on, such as an online check or a photo report, may use the network.</string>
     <string name="import_region">Import file</string>
     <string name="status_import">Not installed · import its region file</string>
     <string name="update_all">Update all (%1$d)</string>
@@ -239,8 +244,18 @@
 
     <!-- about -->
     <string name="created_by">A project of Archon Aerospace Inc</string>
-    <string name="creator_bio">I\'m a US Marine, and we may be foraging for survival one day. This is the go-to app. Hope you enjoy.</string>
-    <string name="gift_line">Open source and private. Built for anyone who finds themselves in the wild.</string>
+    <string name="about_description">OpenWild identifies plants and mushrooms from photos on your phone, using regional packs you download. It is a reference tool, not an expert.</string>
+    <string name="about_safety_title">Safety</string>
+    <string name="about_safety_body">Never eat, drink, touch, smoke or use any wild plant or mushroom based on OpenWild\'s identification alone. OpenWild has not been expert reviewed and it can be wrong. A plant listed as food can still cause a serious allergy. Keep plants and mushrooms away from pets. If someone may have been poisoned, get help now, even if they feel fine. US: Poison Help 1-800-222-1222, or 911 in an emergency. Elsewhere: your local poison centre or emergency number.</string>
+    <string name="about_attribution_title">Plant data and licences</string>
+    <string name="about_attribution_body">OpenWild is free and non-commercial, which is a condition of the data it uses. Photos come from iNaturalist, GBIF and Wikimedia Commons under open Creative Commons licences (including CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA). Photographer, licence and source are stored with each photo and shown under Credits. Species lists and names also come from GBIF, Wikipedia, Wikidata and Kew\'s World Checklist of Useful Plant Species (CC BY 4.0). Some food and hazard facts from Plants For A Future are used with permission (facts only, not PFAF images or pages). Curated safety notes are CC BY-SA 4.0 from volunteers and are not expert reviewed unless an entry says otherwise. BioCLIP 2 (MIT) is used as a teacher model. Community photos are CC BY 4.0 with credit.</string>
+    <string name="about_contact_title">Contact</string>
+    <string name="about_contact_body">Questions and feedback: %1$s. Seller and publisher: Archon Aerospace Inc.</string>
+    <string name="contact_email">zenv9@proton.me</string>
+    <string name="email_us">Email us</string>
+    <string name="check_for_updates">Check for updates</string>
+    <string name="creator_bio">A project of Archon Aerospace Inc</string>
+    <string name="gift_line">Open source. Built for anyone who finds themselves in the wild.</string>
     <string name="donate">Support OpenWild</string>
     <string name="donate_body">OpenWild has no ads. If it helped you, you can send a tip over Bitcoin Lightning:</string>
     <string name="donate_lightning">Tip with Lightning</string>
@@ -252,10 +267,10 @@
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>
     <string name="theme_system">System</string>
-    <string name="privacy_title">100% private</string>
-    <string name="privacy_body">OpenWild goes online for one thing only: downloading a region when you tap Download. It talks only to GitHub, where the regions are published, and sends nothing about you. Identification runs entirely on your phone, with or without signal. No account, no ads, no analytics, no tracking, no cloud backup. Photos and location never leave the device. Share and feedback buttons only hand text to another app when you tap them.</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_body">After you download a region pack, identification can run on your phone, with or without a signal. There is no account, and OpenWild does not show ads or include analytics. Pack downloads come from GitHub. Optional features you choose can use the network: an online check may send photos you select to OpenWild\'s server or to Pl@ntNet, and a photo report or sighting may send photos you attach. A sighting can include a rounded location only if you opt in. Share and feedback buttons only hand text or a link to another app when you tap them.</string>
     <string name="contribute_title">Help make it better</string>
-    <string name="contribute_body">Botanists, mycologists and translators: every safety entry is reviewed by people. Share confirmed sightings on iNaturalist to help train future versions.</string>
+    <string name="contribute_body">Safety entries are not expert reviewed unless an entry says so. Botanists, mycologists and translators are welcome to help. Share confirmed sightings on iNaturalist to help future versions.</string>
     <string name="contribute_review">Review safety content</string>
     <string name="contribute_translate">Translate the app</string>
     <string name="contribute_inat">Post sightings on iNaturalist</string>
@@ -273,7 +288,7 @@
     <string name="home_deadly_row">Deadly here — learn these</string>
     <string name="see_all">See all</string>
     <string name="updates_title">Updates</string>
-    <string name="updates_body">Regions update from the Packs tab. The app itself doesn\'t update on its own. For automatic updates, install the free, open-source app Obtainium and add the address below. It installs each new version (new species, photos, fixes) for you. Or download the newest OpenWild.apk from the same page whenever you like.</string>
+    <string name="updates_body">Region packs update from the Packs tab. Use Check for updates to open the release page for this app at the address below. That page is the project\'s GitHub repository; if the repository is private, the page will not be reachable until it is published. You can also add that address to Obtainium for automatic updates.</string>
     <string name="hero_mushroom_cd">Fly agaric mushroom on autumn leaves</string>
     <string name="hero_fruit_cd">Tropical fruit: papaya, mango, guava, pineapple</string>
     <string name="hero_photo_credit">Photos: D. J. Bergsma (CC BY-SA 4.0) · P. Greb, USDA (public domain) · Wikimedia Commons</string>
@@ -400,7 +415,7 @@
     <string name="upgrade_title">Better recognition (BioCLIP 2)</string>
     <string name="upgrade_badge_recommended">Recommended</string>
     <string name="upgrade_badge_on">On</string>
-    <string name="upgrade_body">A plant-and-fungus specialist model. In our tests it named the right plant first about 8 times in 10 from one photo (vs 5 in 10 now), and 9 in 10 from three photos. Still works fully offline.</string>
+    <string name="upgrade_body">A plant-and-fungus specialist model that can improve on-device recognition. We do not publish a verified accuracy rate. After you download it, it still runs on your phone.</string>
     <string name="upgrade_space">Needs about %1$d MB of space. Wi‑Fi recommended. Downloaded from GitHub only.</string>
     <string name="upgrade_install">Download and turn on (model + %1$s)</string>
     <string name="upgrade_install_plain">Download and turn on</string>
@@ -471,8 +486,8 @@
     <string name="matches_pick_search">🔍 Not here? Search</string>
     <string name="online_turn_off">Turn off online check (ask again next time)</string>
     <string name="online_title">Online check</string>
-    <string name="online_pitch">More accurate. Compares your photos with thousands of real, confirmed photos (wild and potted) of every plant and mushroom in the country. Takes a few minutes.</string>
-    <string name="online_button">Check online (more accurate)</string>
+    <string name="online_pitch">Compares your photos with a large library of confirmed photos (wild and potted) of plants and mushrooms in the country. Takes a few minutes. It can disagree with the on-device result; neither is a guarantee.</string>
+    <string name="online_button">Check online</string>
     <string name="online_button_short">Check online</string>
     <string name="online_sending">Sending photos %1$d of %2$d…</string>
     <string name="online_waiting">Checking against real photos… usually 3 to 8 minutes. You can keep using the app; come back to this screen.</string>
@@ -483,7 +498,7 @@
     <string name="online_likely">Online check: likely, not certain</string>
     <string name="online_unsure">Online check: not sure. Take closer photos of a leaf, the flower or fruit, and the whole plant, then try again.</string>
     <string name="online_genus">Online check: sure of the group, not the exact species. Compare the photos below carefully.</string>
-    <string name="online_disagrees">The online check disagrees with the offline answer. The online check is the more careful of the two.</string>
+    <string name="online_disagrees">The online check disagrees with the offline answer. Compare both carefully. Neither is a guarantee, and neither is a reason to eat or touch a plant or mushroom.</string>
     <string name="online_never_eat">Never eat or touch a plant or mushroom based on an app alone.</string>
     <string name="online_need_photos">We need photos of this plant: share yours</string>
     <string name="online_again">Clear online answer</string>

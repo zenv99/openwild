@@ -82,8 +82,23 @@ private fun headerBrush(c: SpeciesContent?): Brush = when {
     c == null || !c.hasSafetyData -> NeutralGradient
     c.isDeadly || c.toxicity == "serious" -> DangerGradient
     c.toxicity == "mild" || c.psychoactive || c.edibility == "edible_with_preparation" -> CautionGradient
-    c.edibility == "edible" -> SafeGradient
+    // Green "safe" styling only for expert-reviewed edible entries. Unreviewed
+    // food data must not look like a clearance to eat.
+    c.edibility == "edible" && c.expertReviewed -> SafeGradient
+    c.edibility.startsWith("edible") -> CautionGradient
     else -> NeutralGradient
+}
+
+@Composable
+private fun toxicityLabel(content: SpeciesContent): String {
+    val raw = content.toxicity.trim().lowercase()
+    return when {
+        raw.isEmpty() || raw == "unknown" || raw == "none" ->
+            if (content.expertReviewed) stringResource(R.string.toxicity, stringResource(R.string.toxicity_none_recorded))
+            else stringResource(R.string.toxicity, stringResource(R.string.toxicity_not_assessed))
+        content.expertReviewed -> stringResource(R.string.toxicity, raw.replace('_', ' '))
+        else -> stringResource(R.string.toxicity_unreviewed, raw.replace('_', ' '))
+    }
 }
 
 /**
@@ -128,7 +143,7 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
                     val glass = Color.White.copy(alpha = 0.18f)
                     Pill(stringResource(if (sp.isFungus[index]) R.string.kind_fungus else R.string.kind_plant), Color.White, glass)
                     if (content != null && content.hasSafetyData) {
-                        Pill(stringResource(R.string.toxicity, content.toxicity), Color.White, glass)
+                        Pill(toxicityLabel(content), Color.White, glass)
                         // Reported food use is not a recommendation to eat, and never a mushroom verdict.
                         if (!sp.isFungus[index] && content.edibility.startsWith("edible")) {
                             Pill(
@@ -182,8 +197,13 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
                     Text(stringResource(R.string.no_harm_info))
                 } else {
                     if (h.toxicParts.isNotEmpty()) Field(stringResource(R.string.toxic_parts), h.toxicParts.joinToString(", "))
-                    h.cookingMakesSafe?.let {
-                        Text(stringResource(if (it) R.string.cooking_makes_safe else R.string.cooking_not_safe), fontWeight = FontWeight.SemiBold)
+                    h.cookingMakesSafe?.let { makesSafe ->
+                        val cookingText = when {
+                            !makesSafe -> stringResource(R.string.cooking_not_safe)
+                            content?.expertReviewed == true && content?.level != "quick" -> stringResource(R.string.cooking_makes_safe)
+                            else -> stringResource(R.string.cooking_reported_not_proven)
+                        }
+                        Text(cookingText, fontWeight = FontWeight.SemiBold)
                     }
                     Field(stringResource(R.string.symptoms), h.symptoms)
                     Field(stringResource(R.string.onset), h.onset)
@@ -194,6 +214,7 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
         }
         if (vis.showBenefits) content?.benefits?.let { b ->
             SectionCard(stringResource(R.string.benefits), Icons.Filled.Restaurant, Leaf) {
+                Text(stringResource(R.string.food_block_warning), color = Danger, fontWeight = FontWeight.SemiBold)
                 Field(stringResource(R.string.preparation), b.preparationRequired)
                 Field(stringResource(R.string.nutrition), b.nutrition)
                 if (b.edibleParts.isNotEmpty()) Field(stringResource(R.string.edible_parts), b.edibleParts.joinToString(", "))
@@ -301,6 +322,7 @@ private fun SurvivalCard(c: SpeciesContent) {
         else -> Caution
     }
     SectionCard(stringResource(R.string.survival), Icons.Filled.HealthAndSafety, tint) {
+        Text(stringResource(R.string.food_block_warning), color = Danger, fontWeight = FontWeight.SemiBold)
         Text(c.survivalPriority.replace('_', ' ').replaceFirstChar { it.uppercase() }, fontWeight = FontWeight.Bold)
         if (c.survivalUses.isNotEmpty()) Text(stringResource(R.string.survival_uses, c.survivalUses.joinToString(", ")))
     }
@@ -328,6 +350,9 @@ private fun partLabel(part: String): String = stringResource(
 private fun PartsCard(content: org.openwild.app.core.SpeciesContent, showFood: Boolean) {
     val rows = content.parts.sortedBy { PartOrder.indexOf(it.part) }
     SectionCard(stringResource(R.string.parts_title), Icons.Filled.Eco, if (content.isDeadly) Danger else Leaf) {
+        if (showFood && rows.any { it.isFood }) {
+            Text(stringResource(R.string.food_block_warning), color = Danger, fontWeight = FontWeight.SemiBold)
+        }
         rows.forEach { r ->
             val hidden = r.isFood && !showFood
             val (label, color) = when {
@@ -338,7 +363,7 @@ private fun PartsCard(content: org.openwild.app.core.SpeciesContent, showFood: B
                 r.status == "experts_only" -> stringResource(R.string.part_status_experts) to Caution
                 r.status == "edible_cooked" -> stringResource(R.string.part_status_cooked) to Caution
                 r.status == "caution" -> stringResource(R.string.part_status_caution) to Caution
-                else -> stringResource(R.string.part_status_edible) to org.openwild.app.ui.theme.Safe
+                else -> stringResource(R.string.part_status_edible) to MaterialTheme.colorScheme.onSurface
             }
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
                 Text(partLabel(r.part), style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(110.dp))

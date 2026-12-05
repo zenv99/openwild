@@ -804,7 +804,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         /** Bumped when the Terms change, so everyone is asked to agree again. */
-        const val TERMS_KEY = "terms_2026_12_06"
+        const val TERMS_KEY = "terms_2026_12_06_3"
         const val MAX_MATCHES = 30
         const val MAX_PHOTOS = 5
 

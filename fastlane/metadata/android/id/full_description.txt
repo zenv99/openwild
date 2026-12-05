@@ -1,22 +1,22 @@
 <b>PERINGATAN KESELAMATAN. BACA DULU.</b>
-OpenWild BELUM ditinjau oleh pakar dan bisa saja salah. Jangan pernah makan, minum, menyentuh, merokok atau memakai tumbuhan atau jamur apa pun hanya berdasarkan OpenWild. Banyak spesies mematikan yang mirip dengan yang aman. OpenWild bukan saran medis dan bukan saran bertahan hidup. Jika seseorang mungkin memakan atau menyentuh sesuatu yang beracun, segera cari bantuan, meskipun merasa baik-baik saja: hubungi pusat racun atau nomor darurat setempat (misalnya 112; di AS Poison Help 1-800-222-1222 atau 911).
+OpenWild BELUM ditinjau oleh pakar dan bisa saja salah. Jangan pernah makan, minum, menyentuh, merokok atau memakai tumbuhan atau jamur apa pun hanya berdasarkan OpenWild. Banyak spesies mematikan yang mirip dengan yang aman. OpenWild bukan saran medis dan bukan saran bertahan hidup. Tumbuhan yang tercatat sebagai makanan tetap bisa menimbulkan alergi yang parah. Jauhkan tumbuhan dan jamur dari hewan peliharaan. Jika seseorang mungkin memakan atau menyentuh sesuatu yang beracun, segera cari bantuan, meskipun merasa baik-baik saja: hubungi pusat racun atau nomor darurat setempat (misalnya 112; di AS Poison Help 1-800-222-1222 atau 911).
 
-<b>US$2,99, sekali bayar. Hanya Android, bukan untuk iPhone.</b> Dijual oleh Archon Aerospace Inc. Anda harus berusia 18 tahun ke atas. Dengan memasang atau memakai OpenWild, Anda menyetujui Ketentuan Penggunaan, termasuk batas tanggung jawab dan klausul pembebasan tanggung jawab.
+<b>Gratis. Hanya Android, bukan untuk iPhone.</b> Disediakan oleh Archon Aerospace Inc. Anda harus berusia 18 tahun ke atas. Dengan memasang atau memakai OpenWild, Anda menyetujui Ketentuan Penggunaan, termasuk batas tanggung jawab dan klausul pembebasan tanggung jawab.
 
-OpenWild mengenali tumbuhan dan jamur liar dari foto, sepenuhnya tanpa internet, dan memberi tahu apa yang bisa membahayakan Anda.
+OpenWild mengenali tumbuhan dan jamur liar dari foto, dengan paket yang Anda unduh ke ponsel, dan menampilkan catatan keselamatan jika data itu ada di paket. Catatan itu belum ditinjau pakar dan bisa tidak lengkap.
 
 <b>Dibuat untuk keselamatan</b>
 <ul>
 <li>Per bagian: biji, buah, bunga, daun, batang, kulit kayu, akar dan getah, masing-masing ditandai mematikan, beracun, berbahaya, bisa dimakan (hanya dimasak / hanya yang matang) atau belum ada informasi.</li>
-<li>Tumbuhan mirip yang mematikan selalu ditampilkan. Informasi makanan hanya muncul bila hasil pengenalan cukup yakin.</li>
+<li>Tumbuhan mirip yang mematikan ditampilkan jika data itu ada di paket. Informasi makanan hanya muncul bila hasil pengenalan cukup yakin.</li>
 <li>Telusuri semua kemungkinan, dari yang paling mirip, bila jawaban pertama salah.</li>
 </ul>
 
-<b>Privasi terjaga</b>
+<b>Di ponsel Anda, dengan fitur jaringan yang opsional</b>
 <ul>
-<li>Berjalan sepenuhnya di ponsel Anda. Tanpa akun, tanpa iklan, tanpa pelacakan.</li>
-<li>Internet hanya dipakai untuk mengunduh paket wilayah yang Anda pilih.</li>
-<li>Lokasi tidak pernah diminta kecuali Anda menekan "Cari wilayah saya".</li>
+<li>Setelah paket wilayah diunduh, pengenalan bisa berjalan di ponsel Anda. Tanpa akun, tanpa iklan, tanpa pelacakan.</li>
+<li>Paket diunduh dari GitHub. Fitur opsional yang Anda aktifkan, misalnya pemeriksaan daring atau laporan foto, dapat memakai jaringan dan dapat mengirim foto yang Anda pilih.</li>
+<li>Lokasi tidak pernah diminta kecuali Anda menekan "Cari wilayah saya", dan lokasi yang dibulatkan hanya dikirim pada laporan jika Anda menyetujuinya.</li>
 </ul>
 
 <b>Foto terbuka, data terbuka</b>

@@ -52,6 +52,7 @@ import org.openwild.app.core.Tier
 import org.openwild.app.pack.RegionPack.ExploreFilter
 import org.openwild.app.ui.AppViewModel
 import org.openwild.app.ui.DangerBadge
+import org.openwild.app.ui.Footer
 import org.openwild.app.ui.Screen
 import org.openwild.app.ui.UiState
 import org.openwild.app.ui.theme.Danger
@@ -185,6 +186,6 @@ fun ExploreScreen(state: UiState, vm: AppViewModel) {
                 }
             }
         }
-        item(span = { GridItemSpan(maxLineSpan) }) { Spacer(Modifier.size(24.dp)) }
+        item(span = { GridItemSpan(maxLineSpan) }) { Footer() }
     }
 }

@@ -61,7 +61,6 @@ import org.openwild.app.ui.theme.OnCautionBg
 import org.openwild.app.ui.theme.Psychedelic
 import org.openwild.app.ui.theme.PsychedelicBg
 import org.openwild.app.ui.theme.Safe
-import org.openwild.app.ui.theme.SafeBg
 
 @Composable
 fun ScrollColumn(content: @Composable ColumnScope.() -> Unit) {
@@ -135,8 +134,8 @@ fun DangerBadge(flags: RegionPack.SafetyFlags?, fungus: Boolean = false) {
         flags.toxicity == "mild" -> Pill(stringResource(R.string.badge_caution), Caution, CautionBg)
         !fungus && flags.edibility.startsWith("edible") -> Pill(
             stringResource(R.string.badge_food_reported),
-            Safe,
-            SafeBg,
+            MaterialTheme.colorScheme.onSurface,
+            MaterialTheme.colorScheme.surfaceVariant,
             contentDescription = stringResource(R.string.badge_food_reported_cd),
             singleLine = true,
         )
