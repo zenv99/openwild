@@ -33,6 +33,10 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -46,6 +50,7 @@ import org.openwild.app.ui.AppViewModel
 import org.openwild.app.ui.Contribute
 import org.openwild.app.ui.Footer
 import org.openwild.app.ui.Screen
+import org.openwild.app.ui.TermsDialog
 import org.openwild.app.ui.ScrollColumn
 import org.openwild.app.ui.SectionCard
 import org.openwild.app.ui.ThemeMode
@@ -110,6 +115,13 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
         SectionCard(stringResource(R.string.updates_title), Icons.Filled.Update, MaterialTheme.colorScheme.primary) {
             Text(stringResource(R.string.updates_body))
             Text(BuildConfig.REPO_URL, fontWeight = FontWeight.Bold)
+        }
+
+        var showTerms by rememberSaveable { mutableStateOf(false) }
+        if (showTerms) TermsDialog(onClose = { showTerms = false })
+        SectionCard(stringResource(R.string.terms_title), Icons.Filled.VerifiedUser, MaterialTheme.colorScheme.error) {
+            Text(stringResource(R.string.footer), fontWeight = FontWeight.Bold)
+            TextButton(onClick = { showTerms = true }) { Text(stringResource(R.string.terms_open)) }
         }
 
         SectionCard(stringResource(R.string.privacy_title), Icons.Filled.Lock, Leaf) {

@@ -164,7 +164,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("openwild", 0)
     private val _state = MutableStateFlow(
         UiState(
-            disclaimerAccepted = prefs.getBoolean("disclaimer", false),
+            disclaimerAccepted = prefs.getBoolean(TERMS_KEY, false),
             survivalMode = prefs.getBoolean("survival", false),
             themeMode = runCatching { ThemeMode.valueOf(prefs.getString("theme", "DARK")!!) }.getOrDefault(ThemeMode.DARK),
         ),
@@ -294,7 +294,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun replaceTop(s: Screen) = _state.update { it.copy(stack = it.stack.dropLast(1) + s) }
 
     fun acceptDisclaimer() {
-        prefs.edit().putBoolean("disclaimer", true).apply()
+        prefs.edit().putBoolean(TERMS_KEY, true).apply()
         _state.update { it.copy(disclaimerAccepted = true) }
     }
 
@@ -803,6 +803,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun markCorrectionSent(id: Long) = viewModelScope.launch(Dispatchers.IO) { ow.reviews.markSent(id) }
 
     companion object {
+        /** Bumped when the Terms change, so everyone is asked to agree again. */
+        const val TERMS_KEY = "terms_2026_12_06"
         const val MAX_MATCHES = 30
         const val MAX_PHOTOS = 5
 

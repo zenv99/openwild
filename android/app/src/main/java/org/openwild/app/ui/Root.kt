@@ -81,12 +81,7 @@ private fun RootBody(state: UiState, vm: AppViewModel) {
     // Location is never requested automatically: only when the user taps "Use my location".
 
     if (!state.disclaimerAccepted) {
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text(stringResource(R.string.disclaimer_title)) },
-            text = { Text(stringResource(R.string.disclaimer_body)) },
-            confirmButton = { Button(onClick = vm::acceptDisclaimer) { Text(stringResource(R.string.disclaimer_accept)) } },
-        )
+        DisclaimerDialog(onAccept = vm::acceptDisclaimer)
     }
 
     val snackbar = remember { SnackbarHostState() }
