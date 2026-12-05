@@ -10,8 +10,8 @@ Then it moves to the next region. Already-filled regions get topped up once the 
 Downloads in the app are whole countries. ID-BA, US-CA, US-HI, and US-AK stay in this queue as data to fold into Indonesia and the United States. They are not separate downloads.
 
 - [x] ID-BA — Bali, Indonesia (done 2026-11-14: top 1,000 most-observed species all have safety info; 713 hand-written Bali one-liners + auto rows; 1,768 of 4,386 species still without any — top up later)
-- [x] ID — Indonesia (rest) (done 2026-11-22: 36,394 species; top 2,000 most-observed all have safety info; 644 hand-written Indonesia one-liners in `content/quick/id_1.csv`; 27,767 species, almost all WCVP checklist species with no GBIF record, still without any — top up later)
-- [ ] PH — Philippines
+- [x] ID — Indonesia (rest) (done 2026-11-22: 36,394 species; top 2,000 most-observed all have safety info; 644 hand-written Indonesia one-liners in `content/quick/id_1.csv`; 27,767 species, almost all WCVP checklist species with no GBIF record, still without any — top up later; 2026-12-06 top-up: +460 one-liners in `content/quick/id_2.csv`, top 2,950 most-observed now all species-level, 27,371 still without any)
+- [ ] PH — Philippines (next: blocked 2026-12-06 — the Region data action could not start because of a GitHub billing / spending-limit error)
 - [ ] TH — Thailand
 - [ ] MY — Malaysia
 - [ ] VN — Vietnam

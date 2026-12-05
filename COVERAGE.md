@@ -1,6 +1,6 @@
 # Coverage
 
-_Updated 2026-11-22 — maintained by the weekly data bot._
+_Updated 2026-12-06 — maintained by the weekly data bot._
 
 ## Species safety entries
 **149 species** (all *not yet expert reviewed*)
@@ -19,7 +19,7 @@ _Updated 2026-11-22 — maintained by the weekly data bot._
 | Fungi | 38 |
 
 ## One-liners and group rules
-- **44,288 one-liner entries** in `content/quick/` (1,357 unique hand-written species, the rest auto-generated from open datasets)
+- **44,748 one-liner entries** in `content/quick/` (1,817 unique hand-written species, the rest auto-generated from open datasets)
 - **146 genus/family rules** (`content/group_rules.yaml` + `content/auto_group_rules.yaml`)
 
 ## Region data
@@ -27,8 +27,8 @@ _Updated 2026-11-22 — maintained by the weekly data bot._
 
 | Region | Species | Full entry | One-liner | Genus/family rule only | No info | Status |
 |---|---|---|---|---|---|---|
-| ID-BA Bali | 4,386 | 47 | 2,597 | 127 | 1,615 | Ticked — top 1,000 all covered |
-| ID Indonesia | 36,394 | 64 | 6,195 | 2,368 | 27,767 | Ticked — top 2,000 most-observed all have safety info (top 500 all species-level) |
+| ID-BA Bali | 4,386 | 47 | 2,674 | 119 | 1,546 | Ticked — top 1,000 all covered |
+| ID Indonesia | 36,394 | 64 | 6,656 | 2,303 | 27,371 | Ticked — top 2,950 most-observed all have species-level safety info (topped up 2026-12-06) |
 
 Indonesia: 9,805 species from GBIF records (7,918 plants, 1,887 fungi) plus 26,589 plant species from Kew's WCVP checklist that have no GBIF record in the country. Wikipedia descriptions for Indonesia are still to come (the step ran past the job time limit).
 
