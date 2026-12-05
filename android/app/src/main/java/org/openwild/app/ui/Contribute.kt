@@ -34,7 +34,7 @@ object Contribute {
             appendLine()
             appendLine("_Attach a photo here only if you want to. Don't include your exact location if you'd rather keep it private._")
         }
-        open(context, "${BuildConfig.REPO_URL}/issues/new?title=${Uri.encode(title)}&body=${Uri.encode(body)}&labels=wrong-id")
+        sendToMaintainers(context, title, body)
     }
 
     /**
@@ -56,7 +56,7 @@ object Contribute {
             appendLine()
             appendLine("_No photo or location is included. Attach a photo only if you want to._")
         }
-        open(context, "${BuildConfig.REPO_URL}/issues/new?template=correction.yml&title=${Uri.encode(title)}&details=${Uri.encode(body)}")
+        sendToMaintainers(context, title, body)
     }
 
     /** One photo picked for a contribution, tagged with the growth stage it shows. */
@@ -107,11 +107,16 @@ object Contribute {
     /** Opens the "Plant photos" issue form, pre-filled. The user attaches the saved photos and submits. */
     fun openPhotoContribution(context: Context, regionId: String, scientificName: String, credit: String, photos: List<StagedPhoto>) {
         val stages = photos.groupingBy { it.stage }.eachCount().entries.joinToString(", ") { "${it.key} x${it.value}" }
-        val url = "${BuildConfig.REPO_URL}/issues/new?template=photo-contribution.yml" +
-            "&title=${Uri.encode("Photos: $scientificName")}" +
-            "&species=${Uri.encode(scientificName)}&region=${Uri.encode(regionId)}" +
-            "&credit=${Uri.encode(credit)}&stages=${Uri.encode(stages)}"
-        open(context, url)
+        val title = "Photos: $scientificName"
+        val body = buildString {
+            appendLine("Species: $scientificName")
+            appendLine("Region: $regionId")
+            appendLine("Credit: $credit")
+            appendLine("Stages: $stages")
+            appendLine()
+            appendLine("Please attach the photos saved to Pictures/OpenWild.")
+        }
+        sendToMaintainers(context, title, body)
     }
 
     /** Decode a picked/taken photo upright (applies EXIF rotation) and no larger than [maxSide]. */
@@ -161,11 +166,20 @@ object Contribute {
 
     /** Feedback by email if an app address is configured, otherwise a GitHub issue. Nothing is sent automatically. */
     fun sendFeedback(context: Context) {
-        val subject = "OpenWild feedback (v${BuildConfig.VERSION_NAME})"
+        sendToMaintainers(context, "OpenWild feedback (v${BuildConfig.VERSION_NAME})", "")
+    }
+
+    /**
+     * Emails the maintainers when a feedback address is set (the default, because the source
+     * repo is private). Falls back to a GitHub issue only if no address is configured.
+     * Nothing is sent automatically.
+     */
+    private fun sendToMaintainers(context: Context, subject: String, body: String) {
         if (BuildConfig.FEEDBACK_EMAIL.isNotBlank()) {
             val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
                 putExtra(Intent.EXTRA_EMAIL, arrayOf(BuildConfig.FEEDBACK_EMAIL))
                 putExtra(Intent.EXTRA_SUBJECT, subject)
+                if (body.isNotBlank()) putExtra(Intent.EXTRA_TEXT, body)
             }
             try {
                 context.startActivity(intent)
@@ -173,7 +187,7 @@ object Contribute {
             } catch (_: ActivityNotFoundException) {
             }
         }
-        open(context, "${BuildConfig.REPO_URL}/issues/new?title=${Uri.encode(subject)}&labels=feedback")
+        open(context, "${BuildConfig.REPO_URL}/issues/new?title=${Uri.encode(subject)}&body=${Uri.encode(body)}&labels=feedback")
     }
 
     fun open(context: Context, url: String) {

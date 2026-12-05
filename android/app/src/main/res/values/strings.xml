@@ -275,6 +275,7 @@
     <string name="contribute_translate">Translate the app</string>
     <string name="contribute_inat">Post sightings on iNaturalist</string>
     <string name="source_code">Source code</string>
+    <string name="source_available_on_request">Source available on request</string>
     <string name="notice_group_level">This safety warning covers its whole genus or family, not this exact species. Treat as unsafe.</string>
     <string name="photo_credit">Photo: %1$s · %2$s</string>
     <string name="photo_credit_unknown">unknown photographer</string>
@@ -288,7 +289,7 @@
     <string name="home_deadly_row">Deadly here — learn these</string>
     <string name="see_all">See all</string>
     <string name="updates_title">Updates</string>
-    <string name="updates_body">Region packs update from the Packs tab. Use Check for updates to open the release page for this app at the address below. That page is the project\'s GitHub repository; if the repository is private, the page will not be reachable until it is published. You can also add that address to Obtainium for automatic updates.</string>
+    <string name="updates_body">Region packs update from the Packs tab, from the public OpenWild packs release at the address below. App source and new app builds are available on request at the contact email. Check for updates opens the public packs page.</string>
     <string name="hero_mushroom_cd">Fly agaric mushroom on autumn leaves</string>
     <string name="hero_fruit_cd">Tropical fruit: papaya, mango, guava, pineapple</string>
     <string name="hero_photo_credit">Photos: D. J. Bergsma (CC BY-SA 4.0) · P. Greb, USDA (public domain) · Wikimedia Commons</string>

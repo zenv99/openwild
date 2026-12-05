@@ -120,9 +120,9 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
 
         SectionCard(stringResource(R.string.updates_title), Icons.Filled.Update, MaterialTheme.colorScheme.primary) {
             Text(stringResource(R.string.updates_body))
-            Text(BuildConfig.REPO_URL, fontWeight = FontWeight.Bold)
+            Text(BuildConfig.PACKS_REPO_URL, fontWeight = FontWeight.Bold)
             Button(
-                onClick = { Contribute.open(context, "${BuildConfig.REPO_URL}/releases") },
+                onClick = { Contribute.open(context, "${BuildConfig.PACKS_REPO_URL}/releases") },
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.check_for_updates))
@@ -156,11 +156,11 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
 
         SectionCard(stringResource(R.string.contribute_title), Icons.Filled.VerifiedUser, MaterialTheme.colorScheme.primary) {
             Text(stringResource(R.string.contribute_body))
-            TextButton(onClick = { Contribute.open(context, "${BuildConfig.REPO_URL}/blob/main/CONTRIBUTING.md") }) {
+            TextButton(onClick = { Contribute.open(context, "mailto:$contact?subject=${android.net.Uri.encode("OpenWild: review safety content")}") }) {
                 Icon(Icons.Filled.VerifiedUser, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.contribute_review))
             }
-            TextButton(onClick = { Contribute.open(context, "${BuildConfig.REPO_URL}/blob/main/CONTRIBUTING.md#ways-to-help") }) {
+            TextButton(onClick = { Contribute.open(context, "mailto:$contact?subject=${android.net.Uri.encode("OpenWild: translation help")}") }) {
                 Icon(Icons.Filled.Translate, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.contribute_translate))
             }
@@ -168,9 +168,9 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
                 Icon(Icons.Filled.Info, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.contribute_inat))
             }
-            TextButton(onClick = { Contribute.open(context, BuildConfig.REPO_URL) }) {
+            TextButton(onClick = { Contribute.open(context, "mailto:$contact?subject=${android.net.Uri.encode("OpenWild: source request")}") }) {
                 Icon(Icons.Filled.Code, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.source_code))
+                Text(stringResource(R.string.source_available_on_request))
             }
         }
 
