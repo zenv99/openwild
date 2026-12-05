@@ -6,11 +6,13 @@ plugins {
 
 // Project links and settings. Override any with -P<name>=... when building.
 val repoUrl: String = (findProperty("repoUrl") as String?) ?: "https://github.com/zenv99/openwild"
-val packIndexUrl: String = (findProperty("packIndexUrl") as String?) ?: "$repoUrl/releases/download/packs/index.json"
+// Public pack host (source repo stays private).
+val packsRepoUrl: String = (findProperty("packsRepoUrl") as String?) ?: "https://github.com/zenv99/openwild-packs"
+val packIndexUrl: String = (findProperty("packIndexUrl") as String?) ?: "$packsRepoUrl/releases/download/packs/index.json"
 // Bitcoin Lightning address for tips.
 val lightningAddress: String = (findProperty("lightningAddress") as String?) ?: "zenv9@cake.cash"
-// App feedback inbox. Empty = feedback goes to GitHub issues.
-val feedbackEmail: String = (findProperty("feedbackEmail") as String?) ?: ""
+// App feedback inbox. Used instead of GitHub issues, because the source repo is private.
+val feedbackEmail: String = (findProperty("feedbackEmail") as String?) ?: "zenv9@proton.me"
 // Google Play restricts in-app donation links; build Play releases with -PshowDonations=false.
 val showDonations: Boolean = ((findProperty("showDonations") as String?) ?: "true").toBoolean()
 
@@ -44,6 +46,7 @@ android {
         val releaseName = System.getenv("OW_VERSION_NAME")
         versionName = if (!releaseName.isNullOrBlank()) releaseName else "1.0.0-dev"
         buildConfigField("String", "PACK_INDEX_URL", "\"$packIndexUrl\"")
+        buildConfigField("String", "PACKS_REPO_URL", "\"$packsRepoUrl\"")
         buildConfigField("String", "REPO_URL", "\"$repoUrl\"")
         buildConfigField("String", "LIGHTNING_ADDRESS", "\"$lightningAddress\"")
         buildConfigField("String", "FEEDBACK_EMAIL", "\"$feedbackEmail\"")

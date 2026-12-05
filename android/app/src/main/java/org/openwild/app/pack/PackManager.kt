@@ -299,16 +299,19 @@ class PackManager(private val context: Context) {
     /** Model and per-region boost files available on GitHub (release "models" and "packs"). */
     fun fetchUpgrade(): Upgrade {
         if (!BuildConfig.ALLOW_NETWORK) throw IOException("Network disabled in this build")
-        val base = BuildConfig.REPO_URL + "/releases/download"
-        val m = JSONObject(httpGet("$base/models/bioclip2.json"))
-        val arr = org.json.JSONArray(runCatching { httpGet("$base/packs/boosts.json") }.getOrDefault("[]"))
+        // Packs and boosts are on the public openwild-packs release. The optional BioCLIP 2
+        // model still lives on the private source repo's "models" release (not published here).
+        val packsBase = BuildConfig.PACK_INDEX_URL.substringBeforeLast("/")
+        val modelsBase = BuildConfig.REPO_URL + "/releases/download"
+        val m = JSONObject(httpGet("$modelsBase/models/bioclip2.json"))
+        val arr = org.json.JSONArray(runCatching { httpGet("$packsBase/boosts.json") }.getOrDefault("[]"))
         val boosts = (0 until arr.length()).map { arr.getJSONObject(it) }.associate { b ->
             b.getString("region_id") to RemoteBoost(
                 b.getString("region_id"), b.getString("url"), b.getString("sha256"), b.optLong("size"),
                 b.optString("pack_version").toIntOrNull() ?: 0,
             )
         }
-        return Upgrade("$base/models/bioclip2.tflite", m.getString("sha256"), m.optLong("bytes"), boosts)
+        return Upgrade("$modelsBase/models/bioclip2.tflite", m.getString("sha256"), m.optLong("bytes"), boosts)
     }
 
     /** Download a file from GitHub, verify its SHA-256, then move it into place. */
