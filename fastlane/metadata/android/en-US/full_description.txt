@@ -12,11 +12,11 @@ OpenWild identifies wild plants and mushrooms from a photo, using packs you down
 <li>Browse every likely match, most likely first, when the first answer is wrong.</li>
 </ul>
 
-<b>On your phone, with optional network features</b>
+<b>On your phone</b>
 <ul>
 <li>After you download a region pack, identification can run on your phone. No account, no ads, no tracking, no analytics.</li>
-<li>Pack downloads come from GitHub, over HTTPS with checksums. Optional features you turn on, such as an online check or a photo report, may use the network and may send photos you choose.</li>
-<li>Location is never requested unless you tap "Find my region", and a rounded location is sent on a report only if you opt in.</li>
+<li>Pack downloads come from GitHub, over HTTPS with checksums.</li>
+<li>Location is never requested unless you tap "Find my region".</li>
 </ul>
 
 <b>Open photos, open data</b>

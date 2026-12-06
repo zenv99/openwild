@@ -14,7 +14,7 @@ val lightningAddress: String = (findProperty("lightningAddress") as String?) ?: 
 // App feedback inbox. Used instead of GitHub issues, because the source repo is private.
 val feedbackEmail: String = (findProperty("feedbackEmail") as String?) ?: "zenv9@proton.me"
 // Google Play restricts in-app donation links; build Play releases with -PshowDonations=false.
-val showDonations: Boolean = ((findProperty("showDonations") as String?) ?: "true").toBoolean()
+val showDonations: Boolean = ((findProperty("showDonations") as String?) ?: "false").toBoolean()
 
 // Private release key, supplied by CI from GitHub secrets (never committed).
 // Debug builds use the default Android debug key. A release task that needs
@@ -53,10 +53,16 @@ android {
         buildConfigField("boolean", "SHOW_DONATIONS", "$showDonations")
         // The app has no INTERNET permission; keep network code paths switched off too.
         buildConfigField("boolean", "ALLOW_NETWORK", "true")
-        // Photo inbox: users can send their plant photos (after a permission screen) to a private repo,
-        // where a bot checks them. Uploads go through the OpenWild relay (relay/), which holds the only
-        // credential; the APK carries no key. Release builds send; debug builds only with -PinboxDebug=true.
-        buildConfigField("boolean", "INBOX_ENABLED", "true")
+        // Photo inbox and online check are off in the free build. Keep the code; turn on only
+        // with -PinboxEnabled=true or -PonlineCheck=true (debug also accepts -PinboxDebug=true).
+        val inboxEnabled = (
+            (findProperty("inboxEnabled") as String?)
+                ?: (findProperty("inboxDebug") as String?)
+                ?: "false"
+        ).toBoolean()
+        val onlineCheckEnabled = ((findProperty("onlineCheck") as String?) ?: "false").toBoolean()
+        buildConfigField("boolean", "INBOX_ENABLED", "$inboxEnabled")
+        buildConfigField("boolean", "ONLINE_CHECK_ENABLED", "$onlineCheckEnabled")
         // Optional Pl@ntNet key for a private build. Empty in source and in CI.
         // A key typed in the app replaces this. Never commit a real key.
         val plantnetKey = (System.getenv("OW_PLANTNET_API_KEY") ?: (findProperty("plantnetApiKey") as String?) ?: "")
@@ -75,8 +81,7 @@ android {
 
     buildTypes {
         debug {
-            val inboxDebug = (findProperty("inboxDebug") as String?) == "true"
-            buildConfigField("boolean", "INBOX_ENABLED", "$inboxDebug")
+            // INBOX_ENABLED and ONLINE_CHECK_ENABLED come from defaultConfig (off unless -P flags).
         }
         release {
             // Not debuggable, shrunk and obfuscated. Signed only with the private release key.

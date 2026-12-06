@@ -27,7 +27,7 @@ These Terms are an agreement between you and Archon Aerospace Inc, a Wyoming cor
 
 8. No purchase price. OpenWild is free to download and use. There is no purchase price, paid tier or in-app purchase. If you are entitled to a replacement or any other remedy under the law where you live, you keep that right.
 
-9. Open-source licence. The OpenWild app software is licensed under the Apache License 2.0. Data packs and models carry their own licences, listed in the app's Credits and in the NOTICE file. NOTHING IN THESE TERMS LIMITS YOUR RIGHTS UNDER THOSE LICENCES. If these Terms conflict with a licence as to the software or data, the licence wins. These Terms cover your use of the app's content, our website, downloads and support. The licences give no rights to the OpenWild name or logo.
+9. Software and data licences. The OpenWild app software, when source is provided, is licensed under the Apache License 2.0. The source is not published; it is available on request at zenv9@proton.me. Data packs and models carry their own licences, listed in the app's Credits and in the NOTICE file. NOTHING IN THESE TERMS LIMITS YOUR RIGHTS UNDER THOSE LICENCES. If these Terms conflict with a licence as to the software or data, the licence wins. These Terms cover your use of the app's content, our website, downloads and support. The licences give no rights to the OpenWild name or logo.
 
 10. Provided as is. OpenWild is provided "as is" and "as available", with no warranty of any kind, express or implied, including accuracy, merchantability, fitness for a particular purpose and non-infringement, to the fullest extent the law allows.
 

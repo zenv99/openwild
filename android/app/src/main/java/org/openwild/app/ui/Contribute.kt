@@ -170,24 +170,23 @@ object Contribute {
     }
 
     /**
-     * Emails the maintainers when a feedback address is set (the default, because the source
-     * repo is private). Falls back to a GitHub issue only if no address is configured.
-     * Nothing is sent automatically.
+     * Emails the maintainers at the Proton contact. Nothing is sent automatically.
+     * The source repo is private, so there is no public GitHub issue form.
      */
     private fun sendToMaintainers(context: Context, subject: String, body: String) {
-        if (BuildConfig.FEEDBACK_EMAIL.isNotBlank()) {
-            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
-                putExtra(Intent.EXTRA_EMAIL, arrayOf(BuildConfig.FEEDBACK_EMAIL))
-                putExtra(Intent.EXTRA_SUBJECT, subject)
-                if (body.isNotBlank()) putExtra(Intent.EXTRA_TEXT, body)
-            }
-            try {
-                context.startActivity(intent)
-                return
-            } catch (_: ActivityNotFoundException) {
-            }
+        val address = BuildConfig.FEEDBACK_EMAIL.ifBlank { "zenv9@proton.me" }
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
+            putExtra(Intent.EXTRA_EMAIL, arrayOf(address))
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            if (body.isNotBlank()) putExtra(Intent.EXTRA_TEXT, body)
         }
-        open(context, "${BuildConfig.REPO_URL}/issues/new?title=${Uri.encode(subject)}&body=${Uri.encode(body)}&labels=feedback")
+        try {
+            context.startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.setPrimaryClip(ClipData.newPlainText("OpenWild contact", address))
+            Toast.makeText(context, address, Toast.LENGTH_LONG).show()
+        }
     }
 
     fun open(context: Context, url: String) {

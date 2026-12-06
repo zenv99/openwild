@@ -1,3 +1,5 @@
+(Teks bahasa Indonesia ini diterjemahkan mesin dan mungkin tidak akurat. / This Indonesian text is machine-translated and may be inaccurate.)
+
 <b>PERINGATAN KESELAMATAN. BACA DULU.</b>
 OpenWild BELUM ditinjau oleh pakar dan bisa saja salah. Jangan pernah makan, minum, menyentuh, merokok atau memakai tumbuhan atau jamur apa pun hanya berdasarkan OpenWild. Banyak spesies mematikan yang mirip dengan yang aman. OpenWild bukan saran medis dan bukan saran bertahan hidup. Tumbuhan yang tercatat sebagai makanan tetap bisa menimbulkan alergi yang parah. Jauhkan tumbuhan dan jamur dari hewan peliharaan. Jika seseorang mungkin memakan atau menyentuh sesuatu yang beracun, segera cari bantuan, meskipun merasa baik-baik saja: hubungi pusat racun atau nomor darurat setempat (misalnya 112; di AS Poison Help 1-800-222-1222 atau 911).
 
@@ -12,11 +14,11 @@ OpenWild mengenali tumbuhan dan jamur liar dari foto, dengan paket yang Anda und
 <li>Telusuri semua kemungkinan, dari yang paling mirip, bila jawaban pertama salah.</li>
 </ul>
 
-<b>Di ponsel Anda, dengan fitur jaringan yang opsional</b>
+<b>Di ponsel Anda</b>
 <ul>
 <li>Setelah paket wilayah diunduh, pengenalan bisa berjalan di ponsel Anda. Tanpa akun, tanpa iklan, tanpa pelacakan.</li>
-<li>Paket diunduh dari GitHub. Fitur opsional yang Anda aktifkan, misalnya pemeriksaan daring atau laporan foto, dapat memakai jaringan dan dapat mengirim foto yang Anda pilih.</li>
-<li>Lokasi tidak pernah diminta kecuali Anda menekan "Cari wilayah saya", dan lokasi yang dibulatkan hanya dikirim pada laporan jika Anda menyetujuinya.</li>
+<li>Paket diunduh dari GitHub, melalui HTTPS dengan checksum.</li>
+<li>Lokasi tidak pernah diminta kecuali Anda menekan "Cari wilayah saya".</li>
 </ul>
 
 <b>Foto terbuka, data terbuka</b>

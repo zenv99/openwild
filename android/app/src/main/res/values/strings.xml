@@ -93,7 +93,7 @@
     <string name="plantnet_title">Online check</string>
     <string name="plantnet_privacy">Off unless you turn this on. A photo is sent only when you tap Check with Pl@ntNet, and only if this phone has a connection. Plants, not mushrooms. Your key stays on this phone.</string>
     <string name="plantnet_key">Pl@ntNet API key</string>
-    <string name="plantnet_build_key">This build already has a key. A key you type here replaces it. The key is not part of the public source.</string>
+    <string name="plantnet_build_key">This build already has a key. A key you type here replaces it. The key is not shipped in the public app.</string>
     <string name="plantnet_credit">Powered by Pl@ntNet. The image-based plant identification uses the Pl@ntNet recognition API.</string>
     <string name="plantnet_plants_note">Shown next to the offline answer. Pl@ntNet does not replace it, and it is not a reason to eat anything.</string>
     <string name="plantnet_fungi_note">Pl@ntNet identifies plants, not mushrooms. A mushroom photo may come back as a plant, or as nothing.</string>
@@ -151,6 +151,7 @@
     <string name="cooking_reported_not_proven">Reported: cook first. Not proven safe.</string>
     <string name="cooking_not_safe">Cooking does NOT make it safe</string>
     <string name="food_block_warning">Never eat any wild plant or mushroom based on this app alone. This entry is not expert reviewed unless it says otherwise.</string>
+    <string name="food_block_lookalike">This species has a deadly lookalike: %1$s. Do not eat it based on a photo match.</string>
     <string name="symptoms">Symptoms</string>
     <string name="onset">When symptoms start</string>
     <string name="severity">How serious</string>
@@ -248,14 +249,14 @@
     <string name="about_safety_title">Safety</string>
     <string name="about_safety_body">Never eat, drink, touch, smoke or use any wild plant or mushroom based on OpenWild\'s identification alone. OpenWild has not been expert reviewed and it can be wrong. A plant listed as food can still cause a serious allergy. Keep plants and mushrooms away from pets. If someone may have been poisoned, get help now, even if they feel fine. US: Poison Help 1-800-222-1222, or 911 in an emergency. Elsewhere: your local poison centre or emergency number.</string>
     <string name="about_attribution_title">Plant data and licences</string>
-    <string name="about_attribution_body">OpenWild is free and non-commercial, which is a condition of the data it uses. Photos come from iNaturalist, GBIF and Wikimedia Commons under open Creative Commons licences (including CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA). Photographer, licence and source are stored with each photo and shown under Credits. Species lists and names also come from GBIF, Wikipedia, Wikidata and Kew\'s World Checklist of Useful Plant Species (CC BY 4.0). Some food and hazard facts from Plants For A Future are used with permission (facts only, not PFAF images or pages). Curated safety notes are CC BY-SA 4.0 from volunteers and are not expert reviewed unless an entry says otherwise. BioCLIP 2 (MIT) is used as a teacher model. Community photos are CC BY 4.0 with credit.</string>
+    <string name="about_attribution_body">OpenWild is free and non-commercial, which is a condition of the data it uses. Photos come from iNaturalist, GBIF and Wikimedia Commons under open Creative Commons licences (including CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA). Photographer, licence and source are stored with each photo and shown under Credits. Species lists and names also come from GBIF, Wikipedia, Wikidata and Kew\'s World Checklist of Useful Plant Species (CC BY 4.0). Some food and hazard facts from Plants For A Future are used with permission (facts only, not PFAF images or pages). Safety notes are not expert reviewed unless an entry says otherwise. BioCLIP 2 (MIT) is used as a teacher model. Community photos, when used, are CC BY 4.0 with credit.</string>
     <string name="about_contact_title">Contact</string>
     <string name="about_contact_body">Questions and feedback: %1$s. Seller and publisher: Archon Aerospace Inc.</string>
     <string name="contact_email">zenv9@proton.me</string>
     <string name="email_us">Email us</string>
     <string name="check_for_updates">Check for updates</string>
     <string name="creator_bio">A project of Archon Aerospace Inc</string>
-    <string name="gift_line">Open source. Built for anyone who finds themselves in the wild.</string>
+    <string name="gift_line">Free. Built for anyone who finds themselves in the wild.</string>
     <string name="donate">Support OpenWild</string>
     <string name="donate_body">OpenWild has no ads. If it helped you, you can send a tip over Bitcoin Lightning:</string>
     <string name="donate_lightning">Tip with Lightning</string>
@@ -308,7 +309,7 @@
     <string name="explore_empty">Nothing in %1$s matches that search.</string>
 
     <string name="choose_region_title">Choose your region</string>
-    <string name="choose_region_body">Each download is one country. It has photo identification, poison warnings and lookalikes, and it works offline once it is on this phone. Photos are added every week.</string>
+    <string name="choose_region_body">Each download is one country. It has photo identification, poison warnings and lookalikes, and it works offline once it is on this phone.</string>
     <string name="region_not_ready">%1$s doesn\'t have a finished pack yet.</string>
     <string name="install_pack">Install</string>
     <string name="installing_pack">Installing…</string>

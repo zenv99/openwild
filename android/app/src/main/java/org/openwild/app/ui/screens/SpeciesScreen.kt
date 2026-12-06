@@ -107,6 +107,10 @@ private fun toxicityLabel(content: SpeciesContent): String {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
+/** Pack text still says "Edible:"; never show that wording on an unreviewed entry. */
+private fun reportedFoodText(raw: String): String =
+    raw.replace(Regex("(?i)\bEdible:"), "Reported food use:")
+
 fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
     val pack = vm.pack ?: return
     val sp = pack.species
@@ -163,6 +167,7 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
 
         // 1. Deadly / toxic lookalikes first.
         val dangerous = lookalikes.filter { it.danger == "deadly" || it.danger == "toxic" }
+        val deadlyLookalikeNames = lookalikes.filter { it.danger == "deadly" }.map { it.name }
         if (vis.showLookalikes) {
             dangerous.forEach { lk ->
                 val target = lk.speciesId?.let { pack.indexOfSpeciesId(it) }
@@ -187,7 +192,7 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
         // 2. Notices
         vis.notices.forEach { n -> WarningBox(noticeText(n), danger = isDangerNotice(n)) }
 
-        if (state.survivalMode && content != null) SurvivalCard(content)
+        if (state.survivalMode && content != null) SurvivalCard(content, deadlyLookalikeNames)
 
         // 4. If eaten: harms → benefits → feeling
         if (vis.showHarms) {
@@ -215,8 +220,15 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
         if (vis.showBenefits) content?.benefits?.let { b ->
             SectionCard(stringResource(R.string.benefits), Icons.Filled.Restaurant, Leaf) {
                 Text(stringResource(R.string.food_block_warning), color = Danger, fontWeight = FontWeight.SemiBold)
+                if (deadlyLookalikeNames.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.food_block_lookalike, deadlyLookalikeNames.joinToString(", ")),
+                        color = Danger,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
                 Field(stringResource(R.string.preparation), b.preparationRequired)
-                Field(stringResource(R.string.nutrition), b.nutrition)
+                Field(stringResource(R.string.nutrition), reportedFoodText(b.nutrition))
                 if (b.edibleParts.isNotEmpty()) Field(stringResource(R.string.edible_parts), b.edibleParts.joinToString(", "))
                 if (b.traditionalUses.isNotEmpty()) {
                     Field(stringResource(R.string.traditional_uses), b.traditionalUses.joinToString("\n") { (t, src) -> "• $t ($src)" })
@@ -235,7 +247,7 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
             SectionCard(stringResource(R.string.risks), Icons.Filled.Psychology, Danger) { Text(content.feeling?.risks ?: "") }
         }
 
-        if (!state.survivalMode && content != null) SurvivalCard(content)
+        if (!state.survivalMode && content != null) SurvivalCard(content, deadlyLookalikeNames)
 
         val other = lookalikes - dangerous.toSet()
         if (vis.showLookalikes && other.isNotEmpty()) {
@@ -254,7 +266,7 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
         // Parts identified: which parts are food and which are poison (below About). Poison always shows;
         // food only when the identification is confident enough to show eating information.
         if (content != null && !sp.isFungus[index] && (content.parts.isNotEmpty() || content.hasSafetyData)) {
-            PartsCard(content, showFood = vis.showBenefits)
+            PartsCard(content, showFood = vis.showBenefits, deadlyLookalikes = deadlyLookalikeNames)
         }
         ReviewCard(pack.regionId, sp.scientificNames[index], vm)
         Footer()
@@ -314,7 +326,7 @@ private fun ReviewCard(regionId: String, scientificName: String, vm: AppViewMode
 }
 
 @Composable
-private fun SurvivalCard(c: SpeciesContent) {
+private fun SurvivalCard(c: SpeciesContent, deadlyLookalikes: List<String> = emptyList()) {
     if (c.survivalPriority == "neutral" && c.survivalUses.isEmpty()) return
     val tint = when (c.survivalPriority) {
         "high_value" -> Leaf
@@ -323,6 +335,13 @@ private fun SurvivalCard(c: SpeciesContent) {
     }
     SectionCard(stringResource(R.string.survival), Icons.Filled.HealthAndSafety, tint) {
         Text(stringResource(R.string.food_block_warning), color = Danger, fontWeight = FontWeight.SemiBold)
+        if (deadlyLookalikes.isNotEmpty()) {
+            Text(
+                stringResource(R.string.food_block_lookalike, deadlyLookalikes.joinToString(", ")),
+                color = Danger,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
         Text(c.survivalPriority.replace('_', ' ').replaceFirstChar { it.uppercase() }, fontWeight = FontWeight.Bold)
         if (c.survivalUses.isNotEmpty()) Text(stringResource(R.string.survival_uses, c.survivalUses.joinToString(", ")))
     }
@@ -347,11 +366,18 @@ private fun partLabel(part: String): String = stringResource(
 )
 
 @Composable
-private fun PartsCard(content: org.openwild.app.core.SpeciesContent, showFood: Boolean) {
+private fun PartsCard(content: org.openwild.app.core.SpeciesContent, showFood: Boolean, deadlyLookalikes: List<String> = emptyList()) {
     val rows = content.parts.sortedBy { PartOrder.indexOf(it.part) }
     SectionCard(stringResource(R.string.parts_title), Icons.Filled.Eco, if (content.isDeadly) Danger else Leaf) {
         if (showFood && rows.any { it.isFood }) {
             Text(stringResource(R.string.food_block_warning), color = Danger, fontWeight = FontWeight.SemiBold)
+            if (deadlyLookalikes.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.food_block_lookalike, deadlyLookalikes.joinToString(", ")),
+                    color = Danger,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
         }
         rows.forEach { r ->
             val hidden = r.isFood && !showFood
@@ -369,7 +395,7 @@ private fun PartsCard(content: org.openwild.app.core.SpeciesContent, showFood: B
                 Text(partLabel(r.part), style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(110.dp))
                 Column(Modifier.weight(1f)) {
                     Text(label, color = color, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-                    if (!hidden && r.note.isNotBlank()) Text(r.note, style = MaterialTheme.typography.bodyMedium)
+                    if (!hidden && r.note.isNotBlank()) Text(reportedFoodText(r.note), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }

@@ -192,6 +192,7 @@ class PlantNet(private val app: Context, private val scope: CoroutineScope) {
 
 @Composable
 fun PlantNetToggle(plantNet: PlantNet) {
+    if (!BuildConfig.ONLINE_CHECK_ENABLED) return
     val on by plantNet.enabled.collectAsState()
     var key by remember { mutableStateOf(plantNet.userKey()) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -241,6 +242,7 @@ fun PlantNetToggle(plantNet: PlantNet) {
 
 @Composable
 fun PlantNetCard(state: UiState, vm: AppViewModel) {
+    if (!BuildConfig.ONLINE_CHECK_ENABLED) return
     val plantNet = vm.plantNet
     val on by plantNet.enabled.collectAsState()
     if (!on) return
