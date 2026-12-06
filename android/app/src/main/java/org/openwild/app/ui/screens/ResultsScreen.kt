@@ -1,5 +1,8 @@
 package org.openwild.app.ui.screens
 
+import org.openwild.app.BuildConfig
+import org.openwild.app.ui.PhotoInbox
+
 import androidx.compose.material.icons.filled.ViewCarousel
 import androidx.compose.material3.Button
 import org.openwild.app.ui.theme.Leaf
@@ -79,11 +82,13 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
 
         val leadOnline = org.openwild.app.ui.ResultsLayout.leadWithOnlineCheck(tier)
         if (leadOnline) {
-            Text(
-                stringResource(R.string.check_online_first),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (BuildConfig.ONLINE_CHECK_ENABLED) {
+                Text(
+                    stringResource(R.string.check_online_first),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             // Opt-in: a slower, more careful check in the cloud against thousands of real photos.
             org.openwild.app.ui.OnlineCheckCard(state, vm)
             // Opt-in Pl@ntNet. Sends a photo only when the person taps the button.
@@ -183,57 +188,61 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
             }
         }
 
-        val reports = rememberReportSender(suggestions = vm::suggestNames)
-        val sightings = rememberSightingSender()
-        fun sendSighting() {
-            sightings.send(
-                org.openwild.app.ui.SightingSender.Request(
-                    regionId = pack.regionId,
-                    fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
-                    photos = state.photos,
+        // Inbox is off in this build: hide "Report a sighting", "None of these match" and
+        // "Wrong ID?" rather than show a send flow that cannot send.
+        if (PhotoInbox.enabled) {
+            val reports = rememberReportSender(suggestions = vm::suggestNames)
+            val sightings = rememberSightingSender()
+            fun sendSighting() {
+                sightings.send(
+                    org.openwild.app.ui.SightingSender.Request(
+                        regionId = pack.regionId,
+                        fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
+                        photos = state.photos,
+                    )
                 )
-            )
-        }
-        // "None of these match" on online results starts the same inbox-only sighting flow.
-        val openSighting = androidx.compose.runtime.rememberUpdatedState<(List<org.openwild.app.ui.Photo>) -> Unit> { photos ->
-            sightings.send(
-                org.openwild.app.ui.SightingSender.Request(
-                    regionId = pack.regionId,
-                    fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
-                    photos = photos.ifEmpty { state.photos },
+            }
+            // "None of these match" on online results starts the same inbox-only sighting flow.
+            val openSighting = androidx.compose.runtime.rememberUpdatedState<(List<org.openwild.app.ui.Photo>) -> Unit> { photos ->
+                sightings.send(
+                    org.openwild.app.ui.SightingSender.Request(
+                        regionId = pack.regionId,
+                        fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
+                        photos = photos.ifEmpty { state.photos },
+                    )
                 )
-            )
-        }
-        androidx.compose.runtime.DisposableEffect(Unit) {
-            val handler: (List<org.openwild.app.ui.Photo>) -> Unit = { openSighting.value(it) }
-            org.openwild.app.ui.ReportSightingHook.open = handler
-            onDispose {
-                if (org.openwild.app.ui.ReportSightingHook.open === handler) org.openwild.app.ui.ReportSightingHook.open = null
             }
-        }
-        if (tier == Tier.LOW || tier == Tier.UNKNOWN) {
-            Button(onClick = { sendSighting() }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Filled.Flag, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.sighting_title))
+            androidx.compose.runtime.DisposableEffect(Unit) {
+                val handler: (List<org.openwild.app.ui.Photo>) -> Unit = { openSighting.value(it) }
+                org.openwild.app.ui.ReportSightingHook.open = handler
+                onDispose {
+                    if (org.openwild.app.ui.ReportSightingHook.open === handler) org.openwild.app.ui.ReportSightingHook.open = null
+                }
             }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = { sendSighting() }) {
-                Text(stringResource(R.string.sighting_none_match))
+            if (tier == Tier.LOW || tier == Tier.UNKNOWN) {
+                Button(onClick = { sendSighting() }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.Flag, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.sighting_title))
+                }
             }
-            TextButton(onClick = {
-                reports.send(ReportSender.Request(
-                    regionId = pack.regionId,
-                    predicted = pack.species.scientificNames[res.result.top],
-                    chosen = null,
-                    fields = org.openwild.app.ui.wrongIdFields(res, pack.species.scientificNames, pack.version, state.modelId, "wrong"),
-                    photos = state.photos,
-                ))
-            }) {
-                Icon(Icons.Filled.Flag, null, Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.report_wrong))
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = { sendSighting() }) {
+                    Text(stringResource(R.string.sighting_none_match))
+                }
+                TextButton(onClick = {
+                    reports.send(ReportSender.Request(
+                        regionId = pack.regionId,
+                        predicted = pack.species.scientificNames[res.result.top],
+                        chosen = null,
+                        fields = org.openwild.app.ui.wrongIdFields(res, pack.species.scientificNames, pack.version, state.modelId, "wrong"),
+                        photos = state.photos,
+                    ))
+                }) {
+                    Icon(Icons.Filled.Flag, null, Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.report_wrong))
+                }
             }
         }
         Footer()

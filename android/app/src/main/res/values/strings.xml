@@ -219,7 +219,7 @@
     <!-- regions (packs) -->
     <string name="on_device">On this device</string>
     <string name="on_device_summary">%1$d regions · %2$s</string>
-    <string name="private_note">Region pack downloads come from GitHub. Optional features you turn on, such as an online check or a photo report, may use the network.</string>
+    <string name="private_note">Region pack downloads come from GitHub. If you choose to email photos to help OpenWild, they leave the app only when you send that email to zenv9@proton.me.</string>
     <string name="import_region">Import file</string>
     <string name="status_import">Not installed · import its region file</string>
     <string name="update_all">Update all (%1$d)</string>
@@ -269,7 +269,7 @@
     <string name="theme_light">Light</string>
     <string name="theme_system">System</string>
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_body">After you download a region pack, identification can run on your phone, with or without a signal. There is no account, and OpenWild does not show ads or include analytics. Pack downloads come from GitHub. Optional features you choose can use the network: an online check may send photos you select to OpenWild\'s server or to Pl@ntNet, and a photo report or sighting may send photos you attach. A sighting can include a rounded location only if you opt in. Share and feedback buttons only hand text or a link to another app when you tap them.</string>
+    <string name="privacy_body">After you download a region pack, identification can run on your phone, with or without a signal. There is no account, and OpenWild does not show ads or include analytics. Pack downloads come from GitHub. If you choose to send plant or mushroom photos to help OpenWild, your email app opens a message to zenv9@proton.me. Nothing is uploaded automatically, and nothing is sent unless you send that email. Share and feedback buttons only hand text or a link to another app when you tap them.</string>
     <string name="contribute_title">Help make it better</string>
     <string name="contribute_body">Safety entries are not expert reviewed unless an entry says so. Botanists, mycologists and translators are welcome to help. Share confirmed sightings on iNaturalist to help future versions.</string>
     <string name="contribute_review">Review safety content</string>
@@ -383,15 +383,15 @@
     <string name="contrib_remove">Remove</string>
     <string name="contrib_credit">Your name for the credit</string>
     <string name="contrib_credit_help">Shown on every photo we use. Any name or nickname.</string>
-    <string name="contrib_consent">I took these photos myself, and I give OpenWild (and everyone) the right to use them under CC BY 4.0, credited to my name or as anonymous.</string>
+    <string name="contrib_consent">I took these photos myself, and I give OpenWild (and everyone) the right to use them under CC BY 4.0, credited to my name or as anonymous. The photos are sent only by email to zenv9@proton.me, and only if I send the message.</string>
     <string name="contrib_anonymous">Send anonymously (no name shown)</string>
-    <string name="contrib_privacy">Location and camera details are removed. Nothing is sent until you agree on the next screen.</string>
-    <string name="contrib_submit">Save %1$d photos and open the upload form</string>
+    <string name="contrib_privacy">Location and camera details are removed. Nothing is sent until you send the email.</string>
+    <string name="contrib_submit">Save %1$d photos and open an email to OpenWild</string>
     <string name="contrib_save_photos">Save or send your photos</string>
     <string name="contrib_save_failed">Couldn’t save the photos. Please try again.</string>
     <string name="contrib_next_title">%1$d photos saved to Pictures/OpenWild</string>
-    <string name="contrib_next_steps">On the form: tap Photos, attach the photos from Pictures/OpenWild, then Submit. A GitHub account is needed (free). Thank you!</string>
-    <string name="contrib_open_form">Open the form again</string>
+    <string name="contrib_next_steps">Your email app will open a message to zenv9@proton.me. Attach the photos from Pictures/OpenWild if they are not already attached, then send. Nothing is uploaded until you send the email. Thank you!</string>
+    <string name="contrib_open_form">Open the email again</string>
     <string name="contrib_submit_form">Or use the GitHub form instead (needs a free account)</string>
     <string name="inbox_send">Send %1$d photos to OpenWild</string>
     <string name="inbox_sending">Sending %1$d of %2$d…</string>

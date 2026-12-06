@@ -299,8 +299,12 @@ class PackManager(private val context: Context) {
     /** Model and per-region boost files available on GitHub (release "models" and "packs"). */
     fun fetchUpgrade(): Upgrade {
         if (!BuildConfig.ALLOW_NETWORK) throw IOException("Network disabled in this build")
-        // Packs and boosts are on the public openwild-packs release. The optional BioCLIP 2
-        // model still lives on the private source repo's "models" release (not published here).
+        // The BioCLIP 2 model still lives on the private source repo. This build does not
+        // call that URL (it 404s for public users). Turn on BIOCLIP_UPGRADE_ENABLED only
+        // when a public model host exists.
+        if (!BuildConfig.BIOCLIP_UPGRADE_ENABLED) {
+            throw IOException("BioCLIP 2 model is not available in this build")
+        }
         val packsBase = BuildConfig.PACK_INDEX_URL.substringBeforeLast("/")
         val modelsBase = BuildConfig.REPO_URL + "/releases/download"
         val m = JSONObject(httpGet("$modelsBase/models/bioclip2.json"))

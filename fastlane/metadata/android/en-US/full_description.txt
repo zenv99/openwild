@@ -20,6 +20,6 @@ OpenWild identifies wild plants and mushrooms from a photo, using packs you down
 </ul>
 
 <b>Open photos, open data</b>
-Tens of thousands of open-licence photos from GBIF, iNaturalist and Wikimedia Commons, each credited. Plants still missing photos are marked "Photos wanted": add yours and your name goes on every photo we use.
+Tens of thousands of open-licence photos from GBIF, iNaturalist and Wikimedia Commons, each credited. Plants still missing photos are marked "Photos wanted": email yours to zenv9@proton.me and your name goes on every photo we use. Photos are sent only if you send that email.
 
 Never eat a wild plant or mushroom on a photo match alone.

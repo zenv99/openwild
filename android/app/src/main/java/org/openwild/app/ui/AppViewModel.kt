@@ -417,6 +417,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** What's available on GitHub for the upgrade (sizes, whether this region has a boost file). */
     fun refreshUpgrade() = viewModelScope.launch {
+        if (!org.openwild.app.BuildConfig.BIOCLIP_UPGRADE_ENABLED) return@launch
         if (!org.openwild.app.BuildConfig.ALLOW_NETWORK) return@launch
         val u = withContext(Dispatchers.IO) { runCatching { ow.packs.fetchUpgrade() }.getOrNull() } ?: return@launch
         upgradeInfo = u
@@ -431,6 +432,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Download the model (once) and the boost files for every installed region that has one, then switch on. */
     fun installUpgrade() = viewModelScope.launch {
+        if (!org.openwild.app.BuildConfig.BIOCLIP_UPGRADE_ENABLED) return@launch
         _state.update { it.copy(upgrade = it.upgrade.copy(progress = TransferProgress(0, 0), error = null)) }
         val r = withContext(Dispatchers.IO) {
             runCatching {

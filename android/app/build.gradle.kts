@@ -63,6 +63,10 @@ android {
         val onlineCheckEnabled = ((findProperty("onlineCheck") as String?) ?: "false").toBoolean()
         buildConfigField("boolean", "INBOX_ENABLED", "$inboxEnabled")
         buildConfigField("boolean", "ONLINE_CHECK_ENABLED", "$onlineCheckEnabled")
+        // BioCLIP 2 model files still sit on the private source repo, so this build
+        // does not fetch them. Turn on only with -PbioclipUpgrade=true when a public model host exists.
+        val bioclipUpgradeEnabled = ((findProperty("bioclipUpgrade") as String?) ?: "false").toBoolean()
+        buildConfigField("boolean", "BIOCLIP_UPGRADE_ENABLED", "$bioclipUpgradeEnabled")
         // Optional Pl@ntNet key for a private build. Empty in source and in CI.
         // A key typed in the app replaces this. Never commit a real key.
         val plantnetKey = (System.getenv("OW_PLANTNET_API_KEY") ?: (findProperty("plantnetApiKey") as String?) ?: "")

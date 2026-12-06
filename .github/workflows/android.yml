@@ -34,7 +34,9 @@ jobs:
       # setup-java's cache: gradle writes the same directory, so it is not enabled here.
       - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
       - name: Private release key (from GitHub secrets; only on main, never on pull requests)
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        # Sign on main, on this HOSS-fix branch, or on workflow_dispatch (artifact only).
+        # The publish job below stays main-only and is unchanged.
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/cursor/openwild-hoss-fixes-2026-12-06' || github.event_name == 'workflow_dispatch')
         env:
           KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
         run: |
@@ -55,14 +57,17 @@ jobs:
           echo "OW_VERSION_NAME=1.0.${N}" >> "$GITHUB_ENV"
           # v0.7.N shipped as versionCode 100+N. Stay strictly above the newest of those.
           last07=$(gh release list --limit 100 --json tagName --jq '[.[].tagName | select(test("^v0\\.7\\.[0-9]+$")) | sub("^v0\\.7\\."; "") | tonumber] | max // 89')
-          echo "OW_MIN_VERSION_CODE=$((100 + last07))" >> "$GITHUB_ENV"
-          echo "App version 1.0.${N} (versionCode must be greater than $((100 + last07)))"
+          min=$((100 + last07))
+          # 1.0.14 shipped as versionCode 273. Stay strictly above that as well.
+          if [ "$min" -lt 273 ]; then min=273; fi
+          echo "OW_MIN_VERSION_CODE=$min" >> "$GITHUB_ENV"
+          echo "App version 1.0.${N} (versionCode must be greater than $min)"
       - name: Unit tests and release APK
         env:
           OW_BUILD_NUMBER: ${{ github.run_number }}
-          OW_STORE_PASSWORD: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.RELEASE_STORE_PASSWORD || '' }}
-          OW_KEY_ALIAS: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.RELEASE_KEY_ALIAS || '' }}
-          OW_KEY_PASSWORD: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.RELEASE_KEY_PASSWORD || '' }}
+          OW_STORE_PASSWORD: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/cursor/openwild-hoss-fixes-2026-12-06' || github.event_name == 'workflow_dispatch') && secrets.RELEASE_STORE_PASSWORD || '' }}
+          OW_KEY_ALIAS: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/cursor/openwild-hoss-fixes-2026-12-06' || github.event_name == 'workflow_dispatch') && secrets.RELEASE_KEY_ALIAS || '' }}
+          OW_KEY_PASSWORD: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/cursor/openwild-hoss-fixes-2026-12-06' || github.event_name == 'workflow_dispatch') && secrets.RELEASE_KEY_PASSWORD || '' }}
         run: |
           # GitHub already runs this step with pipefail. A 429 from Maven Central fails the
           # download; wait and try again. A test or compile failure still stops immediately.
@@ -155,6 +160,8 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: openwild-apk
+          retention-days: 3
+          if-no-files-found: warn
           path: |
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/apk/release/app-release-unsigned.apk

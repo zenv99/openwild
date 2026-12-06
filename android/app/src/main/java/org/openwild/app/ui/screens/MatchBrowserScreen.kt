@@ -1,5 +1,7 @@
 package org.openwild.app.ui.screens
 
+import org.openwild.app.ui.PhotoInbox
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -224,7 +226,7 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
                 Text(stringResource(R.string.matches_next_short) + " ›")
             }
         }
-        if (pager.currentPage < cands.size) {
+        if (PhotoInbox.enabled && pager.currentPage < cands.size) {
             TextButton(
                 onClick = { sendSighting() },
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
@@ -248,8 +250,10 @@ private fun SearchAllSpecies(vm: AppViewModel, onPick: (Int) -> Unit, onNoneMatc
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.matches_not_listed), style = MaterialTheme.typography.titleMedium)
-        TextButton(onClick = onNoneMatch, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.sighting_none_match))
+        if (PhotoInbox.enabled) {
+            TextButton(onClick = onNoneMatch, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.sighting_none_match))
+            }
         }
         OutlinedTextField(
             value = q, onValueChange = { q = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),

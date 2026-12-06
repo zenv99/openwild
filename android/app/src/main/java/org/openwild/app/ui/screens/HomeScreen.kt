@@ -319,7 +319,9 @@ private fun LegacyPackOffer(state: UiState, vm: AppViewModel) {
 private fun OnThisPhone(state: UiState, vm: AppViewModel) {
     var deleteRegion by remember { mutableStateOf<String?>(null) }
     var removeDownload by remember { mutableStateOf(false) }
-    LaunchedEffect(state.activeRegionId) { vm.refreshUpgrade() }
+    LaunchedEffect(state.activeRegionId) {
+        if (org.openwild.app.BuildConfig.BIOCLIP_UPGRADE_ENABLED) vm.refreshUpgrade()
+    }
     val mb = { bytes: Long -> if (bytes <= 0L) "—" else "%.0f MB".format(bytes / 1_000_000.0) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(stringResource(R.string.on_this_phone), color = Color.White, style = MaterialTheme.typography.titleMedium)
@@ -414,7 +416,12 @@ private fun OnThisPhone(state: UiState, vm: AppViewModel) {
 private fun BrainCard(state: UiState, vm: AppViewModel, onRemoveDownload: () -> Unit) {
     val u = state.upgrade
     val downloading = u.progress != null
-    val models = org.openwild.app.core.BrainList.offered(u.regionAvailable, u.boostInstalled, downloading)
+    val bioclipOffered = org.openwild.app.BuildConfig.BIOCLIP_UPGRADE_ENABLED
+    val models = org.openwild.app.core.BrainList.offered(
+        bioclipOffered && u.regionAvailable,
+        bioclipOffered && u.boostInstalled,
+        bioclipOffered && downloading,
+    )
     val bioclipOn = downloading || (state.brainModel == org.openwild.app.pack.PackManager.BRAIN_BIOCLIP && (u.active || (u.modelInstalled && u.boostInstalled)))
     val standardMb = (state.brainBytes / 1_000_000L).toInt().coerceAtLeast(1)
     val bioclipMb = ((u.modelMb.takeIf { it > 0 } ?: 309) + u.regionMb).coerceAtLeast(1)

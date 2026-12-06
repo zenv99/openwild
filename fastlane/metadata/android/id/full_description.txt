@@ -22,6 +22,6 @@ OpenWild mengenali tumbuhan dan jamur liar dari foto, dengan paket yang Anda und
 </ul>
 
 <b>Foto terbuka, data terbuka</b>
-Puluhan ribu foto berlisensi terbuka dari GBIF, iNaturalist dan Wikimedia Commons, semuanya dengan nama fotografernya. Tumbuhan yang belum punya foto ditandai "Butuh foto": kirim foto Anda dan nama Anda tercantum di setiap foto yang kami pakai.
+Puluhan ribu foto berlisensi terbuka dari GBIF, iNaturalist dan Wikimedia Commons, semuanya dengan nama fotografernya. Tumbuhan yang belum punya foto ditandai "Butuh foto": kirim foto Anda lewat email ke zenv9@proton.me dan nama Anda tercantum di setiap foto yang kami pakai. Foto hanya terkirim jika Anda mengirim email itu.
 
 Jangan pernah memakan tumbuhan atau jamur liar hanya berdasarkan hasil foto.

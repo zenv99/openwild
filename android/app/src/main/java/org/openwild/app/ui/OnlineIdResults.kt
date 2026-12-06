@@ -139,8 +139,10 @@ fun OnlineSuggestionList(
     suggestions.forEachIndexed { i, s ->
         OnlineSuggestionRow(s, vm, highlight = i == 0, onClick = { onCompare(s) })
     }
-    TextButton(onClick = { ReportSightingHook.openIfPresent(photos) }, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.none_of_these_match))
+    if (PhotoInbox.enabled) {
+        TextButton(onClick = { ReportSightingHook.openIfPresent(photos) }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.none_of_these_match))
+        }
     }
 }
 
