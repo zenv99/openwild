@@ -8,7 +8,7 @@ plugins {
 val repoUrl: String = (findProperty("repoUrl") as String?) ?: "https://github.com/zenv99/openwild"
 // Public pack host (source repo stays private).
 val packsRepoUrl: String = (findProperty("packsRepoUrl") as String?) ?: "https://github.com/zenv99/openwild-packs"
-val packIndexUrl: String = (findProperty("packIndexUrl") as String?) ?: "$packsRepoUrl/releases/download/packs/index.json"
+val packIndexUrl: String = (findProperty("packIndexUrl") as String?) ?: "$packsRepoUrl/releases/download/packs-2026-12-06/index.json"
 // Bitcoin Lightning address for tips.
 val lightningAddress: String = (findProperty("lightningAddress") as String?) ?: "zenv9@cake.cash"
 // App feedback inbox. Used instead of GitHub issues, because the source repo is private.
