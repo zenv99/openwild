@@ -101,16 +101,18 @@ private fun toxicityLabel(content: SpeciesContent): String {
     }
 }
 
+/** Pack text still says "Edible:"; never show that wording on an unreviewed entry. */
+private fun reportedFoodText(raw: String?): String {
+    if (raw.isNullOrBlank()) return ""
+    return raw.replace(Regex("(?i)\\bEdible:"), "Reported food use:")
+}
+
 /**
  * Species page. Order is fixed by SAFETY.md: deadly lookalikes, notices, harms, benefits, feeling.
  * [tier] is the tier for THIS species (results top tier, or LOW for other candidates / browsing).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-/** Pack text still says "Edible:"; never show that wording on an unreviewed entry. */
-private fun reportedFoodText(raw: String): String =
-    raw.replace(Regex("(?i)\bEdible:"), "Reported food use:")
-
 fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
     val pack = vm.pack ?: return
     val sp = pack.species
