@@ -1,13 +1,10 @@
 package org.openwild.app.ui
 
 import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
-import android.widget.Toast
 import androidx.core.content.FileProvider
 import org.openwild.app.BuildConfig
 import org.openwild.app.R
@@ -143,20 +140,6 @@ object Contribute {
         val dir = File(context.cacheDir, "share/camera").apply { mkdirs() }
         val f = File(dir, "shot_${System.nanoTime()}.jpg")
         return FileProvider.getUriForFile(context, "${context.packageName}.share", f)
-    }
-
-    /** Opens the user's Lightning wallet; if none is installed, copies the address instead. */
-    fun donateLightning(context: Context) {
-        val address = BuildConfig.LIGHTNING_ADDRESS
-        // LNURL-pay: wallets open straight onto a filled-in payment to this address.
-        val target = Lightning.lnurl(address) ?: address
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("lightning:$target")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (_: ActivityNotFoundException) {
-            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            cm.setPrimaryClip(ClipData.newPlainText("Lightning address", address))
-            Toast.makeText(context, context.getString(R.string.copied_address), Toast.LENGTH_LONG).show()
-        }
     }
 
     /** Feedback by email if an app address is configured, otherwise a GitHub issue. Nothing is sent automatically. */
