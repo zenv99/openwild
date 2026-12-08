@@ -5,7 +5,7 @@ package org.openwild.app.ui
  * The address is a constant. Nothing is fetched, and the app never opens a wallet.
  */
 object BitcoinDonation {
-    const val ADDRESS: String = "bc1qgj3ce8qeq22s37py9s6m2ksjpz9v3zhls5re3a"
+    const val ADDRESS: String = DonationAddresses.BITCOIN
 
     /** Exact characters drawn in the About screen's donation text. */
     fun displayedAddress(): String = ADDRESS

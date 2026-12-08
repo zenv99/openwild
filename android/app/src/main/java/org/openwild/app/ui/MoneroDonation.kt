@@ -5,7 +5,7 @@ package org.openwild.app.ui
  * The address is a constant. Nothing is fetched, and the app never opens a wallet.
  */
 object MoneroDonation {
-    const val ADDRESS: String = "42yot1mtHB1hj4763eugvF4iTFHDhc6F4M7BAHWiuRgtWEaZaqoR48YGHsTQPoVckH7SkaM1KupXaPcUXu32NaHzDUEnAzq"
+    const val ADDRESS: String = DonationAddresses.MONERO
 
     /** Exact characters drawn in the About screen's donation text. */
     fun displayedAddress(): String = ADDRESS
