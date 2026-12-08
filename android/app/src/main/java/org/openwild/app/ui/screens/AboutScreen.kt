@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material.icons.filled.Groups
@@ -60,7 +59,6 @@ import org.openwild.app.ui.SectionCard
 import org.openwild.app.ui.ThemeMode
 import org.openwild.app.ui.UiState
 import org.openwild.app.ui.WarningBox
-import org.openwild.app.ui.theme.ForestDeep
 import org.openwild.app.ui.theme.HeroGradient
 import org.openwild.app.ui.theme.Leaf
 import org.openwild.app.ui.theme.Lime
@@ -84,14 +82,15 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
             }
         }
 
-        if (BuildConfig.SHOW_DONATIONS) {
-            BitcoinDonateSection()
-        }
-
         // 2. App updates
         SectionCard(stringResource(R.string.updates_title), Icons.Filled.Update, MaterialTheme.colorScheme.primary) {
             Text(stringResource(R.string.updates_body))
             Text(BuildConfig.REPO_URL, fontWeight = FontWeight.Bold)
+        }
+
+        // Donate: Bitcoin and Monero, each with a QR code and a copy button
+        if (BuildConfig.SHOW_DONATIONS) {
+            BitcoinDonateSection()
         }
 
         // 3. Safety
