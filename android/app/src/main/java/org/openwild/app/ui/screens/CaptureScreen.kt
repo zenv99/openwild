@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnAttach
+import androidx.compose.ui.semantics.Role
 import org.openwild.app.R
 import org.openwild.app.core.KingdomFilter
 import org.openwild.app.ui.AppViewModel
@@ -302,11 +303,17 @@ private fun Thumb(i: Int, photo: Photo, filter: KingdomFilter, vm: AppViewModel)
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(104.dp).clip(MaterialTheme.shapes.medium),
             )
+            // 48dp touch target (Material minimum) around a small 26dp chip, so the photo stays visible.
             Box(
-                Modifier.align(Alignment.TopEnd).padding(4.dp).size(26.dp).clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.55f)).clickable { vm.removePhoto(i) },
+                Modifier.align(Alignment.TopEnd).size(48.dp).clip(CircleShape)
+                    .clickable(role = Role.Button, onClickLabel = stringResource(R.string.remove_photo)) { vm.removePhoto(i) },
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Filled.Close, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp)) }
+            ) {
+                Box(
+                    Modifier.size(26.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.remove_photo), tint = Color.White, modifier = Modifier.size(16.dp)) }
+            }
         }
         Box {
             Text(

@@ -180,9 +180,9 @@ fun AddPhotosScreen(index: Int, vm: AppViewModel, initialStage: String? = null) 
                             stageLabel(p.stage, fungus), color = Color.White, style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.align(Alignment.BottomStart).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 4.dp),
                         )
-                        IconButton(onClick = { staged.removeAt(k) }, modifier = Modifier.align(Alignment.TopEnd).size(28.dp)) {
-                            Icon(Icons.Filled.Close, stringResource(R.string.contrib_remove), tint = Color.White,
-                                modifier = Modifier.background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(50)))
+                        IconButton(onClick = { staged.removeAt(k) }, modifier = Modifier.align(Alignment.TopEnd)) {
+                            Icon(Icons.Filled.Close, stringResource(R.string.remove_photo), tint = Color.White,
+                                modifier = Modifier.size(28.dp).background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(50)).padding(4.dp))
                         }
                     }
                 }

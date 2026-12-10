@@ -358,6 +358,7 @@
     <string name="contrib_take">Take photo</string>
     <string name="contrib_gallery">From gallery</string>
     <string name="contrib_remove">Remove</string>
+    <string name="remove_photo">Remove photo</string>
     <string name="contrib_credit">Your name for the credit</string>
     <string name="contrib_credit_help">Shown on every photo we use. Any name or nickname.</string>
     <string name="contrib_consent">I took these photos myself, and I give OpenWild (and everyone) the right to use them under CC BY 4.0, credited to my name or as anonymous.</string>

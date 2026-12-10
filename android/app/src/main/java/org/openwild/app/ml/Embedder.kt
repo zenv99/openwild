@@ -28,13 +28,18 @@ class Embedder private constructor(private val interpreter: Interpreter) : Close
         const val INPUT = 224
         private const val ASSET = "embedder.tflite"
 
-        /** Model id written by the pipeline next to the model (assets/embedder.json). */
-        fun modelId(context: Context): String = try {
-            org.json.JSONObject(context.assets.open("embedder.json").bufferedReader().readText())
-                .optString("model_id", DEFAULT_MODEL_ID)
-        } catch (e: IOException) {
-            DEFAULT_MODEL_ID
-        }
+        @Volatile
+        private var cachedModelId: String? = null
+
+        /** Model id written by the pipeline next to the model (assets/embedder.json). Read once, then cached. */
+        fun modelId(context: Context): String = cachedModelId ?: (
+            try {
+                org.json.JSONObject(context.assets.open("embedder.json").bufferedReader().use { it.readText() })
+                    .optString("model_id", DEFAULT_MODEL_ID)
+            } catch (e: IOException) {
+                DEFAULT_MODEL_ID
+            }
+            ).also { cachedModelId = it }
 
         /** The optional downloaded model (BioCLIP 2, "Better recognition"). Null if missing or unreadable. */
         fun loadFileOrNull(file: java.io.File): Embedder? = try {
@@ -74,7 +79,10 @@ class Embedder private constructor(private val interpreter: Interpreter) : Close
     }
 
     private val input: ByteBuffer = ByteBuffer.allocateDirect(4 * INPUT * INPUT * 3).order(ByteOrder.nativeOrder())
+    private val inputFloats = input.asFloatBuffer()
+    private val rgb = FloatArray(INPUT * INPUT * 3)
     private val pixels = IntArray(INPUT * INPUT)
+    private val output = Array(1) { FloatArray(dim) }
 
     /**
      * One fingerprint. [careful] looks at several crops (centre, flip, upper band, tighter centre)
@@ -94,16 +102,20 @@ class Embedder private constructor(private val interpreter: Interpreter) : Close
     private fun embedOne(bitmap: Bitmap): FloatArray {
         val square = ImageUtils.centerCropSquare(bitmap, INPUT)
         square.getPixels(pixels, 0, INPUT, 0, 0, INPUT, INPUT)
-        input.rewind()
+        // Fill a plain float array, then copy it into the model's input buffer in one bulk put
+        // (same values as before, without ~150k bounds-checked putFloat calls per crop).
+        var k = 0
         for (p in pixels) {
-            input.putFloat(((p shr 16) and 0xFF) / 255f)
-            input.putFloat(((p shr 8) and 0xFF) / 255f)
-            input.putFloat((p and 0xFF) / 255f)
+            rgb[k] = ((p shr 16) and 0xFF) / 255f
+            rgb[k + 1] = ((p shr 8) and 0xFF) / 255f
+            rgb[k + 2] = (p and 0xFF) / 255f
+            k += 3
         }
+        inputFloats.rewind()
+        inputFloats.put(rgb)
         input.rewind()
-        val out = Array(1) { FloatArray(dim) }
-        interpreter.run(input, out)
-        val v = out[0]
+        interpreter.run(input, output)
+        val v = output[0].copyOf()
         var n = 0f
         for (x in v) n += x * x
         n = sqrt(n).coerceAtLeast(1e-12f)

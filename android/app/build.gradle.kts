@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
+    // No org.jetbrains.kotlin.android here: AGP 9 has built-in Kotlin support.
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -48,7 +48,7 @@ android {
         buildConfigField("String", "LIGHTNING_ADDRESS", "\"$lightningAddress\"")
         buildConfigField("String", "FEEDBACK_EMAIL", "\"$feedbackEmail\"")
         buildConfigField("boolean", "SHOW_DONATIONS", "$showDonations")
-        // The app has no INTERNET permission; keep network code paths switched off too.
+        // Network code paths (pack downloads, photo inbox, opt-in Pl@ntNet) are on. See SECURITY.md.
         buildConfigField("boolean", "ALLOW_NETWORK", "true")
         // Photo inbox: users can send their plant photos (after a permission screen) to a private repo,
         // where a bot checks them. Uploads go through the OpenWild relay (relay/), which holds the only
@@ -90,7 +90,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     buildFeatures {
         compose = true
         buildConfig = true
