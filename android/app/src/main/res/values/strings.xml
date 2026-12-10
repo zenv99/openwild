@@ -267,6 +267,12 @@
     <string name="home_food_row">Food you can find here</string>
     <string name="home_deadly_row">Deadly here — learn these</string>
     <string name="see_all">See all</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_safety_title">Safety</string>
+    <string name="about_credits_licenses_title">Credits &amp; licenses</string>
+    <string name="about_photo_credits_body">Reference photos come from the iNaturalist community and other open sources. Each photo is credited to its photographer with its license.</string>
+    <string name="about_license_link">Apache License 2.0</string>
+    <string name="about_project_title">About this project</string>
     <string name="updates_title">Updates</string>
     <string name="updates_body">Regions update from the Packs tab. The app itself doesn\'t update on its own. For automatic updates, install the free, open-source app Obtainium and add the address below. It installs each new version (new species, photos, fixes) for you. Or download the newest OpenWild.apk from the same page whenever you like.</string>
     <string name="hero_mushroom_cd">Fly agaric mushroom on autumn leaves</string>
