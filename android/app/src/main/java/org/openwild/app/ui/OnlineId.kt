@@ -277,6 +277,27 @@ fun OnlineIdCard(state: UiState, vm: AppViewModel) {
                         Text(stringResource(R.string.plantnet_credit), style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                    // One tap: the photos, both answers and the person's verdict go to the OpenWild inbox.
+                    var submitting by remember { mutableStateOf(false) }
+                    if (PhotoInbox.enabled && outcome.ranked.isNotEmpty()) {
+                        OutlinedButton(onClick = { submitting = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.sub_button))
+                        }
+                    }
+                    if (submitting) {
+                        val online = buildList {
+                            s.plantNetAnswer?.hits?.forEach { add(Triple(OnlineId.PLANTNET, it.scientific, it.score)) }
+                            s.deepAnswer.forEach { add(Triple(OnlineId.DEEP, it.scientific, it.score)) }
+                        }
+                        IdSubmitDialog(
+                            regionId = pack.regionId,
+                            photos = state.photos,
+                            deviceTop = device.map { it.scientific to it.score },
+                            online = online,
+                            onlineTop = outcome.ranked.first().scientific,
+                            highConfidence = outcome.highConfidence,
+                        ) { submitting = false }
+                    }
                 } else if (!s.running) {
                     Text(stringResource(R.string.oid_none_answered), color = MaterialTheme.colorScheme.error)
                     Button(onClick = ::go, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.retry)) }
