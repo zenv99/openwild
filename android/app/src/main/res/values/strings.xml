@@ -538,5 +538,23 @@
     <string name="oid_confidence_not_safety">Confidence is about the name only. It never means a plant or mushroom is safe to eat or touch. Never eat anything you have not identified yourself with certainty.</string>
     <string name="oid_ask_title">Identify online?</string>
     <string name="oid_ask_body">Your photos of this plant are sent to OpenWild\'s private server, and passed on to Pl@ntNet (plants only), which does not keep them. Each compares them with real, confirmed photos and the answers come back to this phone. OpenWild deletes the photos after the check.</string>
+    <string name="sub_button">Send these photos to improve OpenWild</string>
+    <string name="sub_consent_title">Share your photos?</string>
+    <string name="sub_consent_body">Your photos, the answers from this phone and online, and what you say about them help OpenWild get better. If a photo is added to the free library, it is published under the CC BY 4.0 license with the credit name below (or Anonymous). You can choose not to share; nothing is sent without this.</string>
+    <string name="sub_consent_check">These are my photos and I agree to publish them under CC BY 4.0</string>
+    <string name="sub_consent_yes">I agree</string>
+    <string name="sub_title">Improve OpenWild</string>
+    <string name="sub_online_said">Online answer: %1$s</string>
+    <string name="sub_question">Is it right?</string>
+    <string name="sub_correct">Correct</string>
+    <string name="sub_wrong">Wrong</string>
+    <string name="sub_unsure">Not sure</string>
+    <string name="sub_actual">What it actually is (optional)</string>
+    <string name="sub_location">Include rough area (about 10 km, off by default)</string>
+    <string name="sub_privacy">Sent: these photos as fresh JPEGs (no location, time or camera data), the answers, your verdict and note. No account and no device ID. Checked by a person before anything is published.</string>
+    <string name="sub_never_eat">Sending this does not confirm the plant is safe. Never eat or touch a plant or mushroom based on an app alone.</string>
+    <string name="sub_send">Send</string>
+    <string name="sub_sent">Thank you. Your photos were sent.</string>
+    <string name="sub_queued">No connection. Your photos are saved and will be sent automatically later.</string>
 </resources>
 
