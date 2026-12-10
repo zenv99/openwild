@@ -7,8 +7,6 @@ plugins {
 // Project links and settings. Override any with -P<name>=... when building.
 val repoUrl: String = (findProperty("repoUrl") as String?) ?: "https://github.com/zenv99/openwild"
 val packIndexUrl: String = (findProperty("packIndexUrl") as String?) ?: "$repoUrl/releases/download/packs/index.json"
-// Bitcoin Lightning address for tips.
-val lightningAddress: String = (findProperty("lightningAddress") as String?) ?: "zenv9@cake.cash"
 // App feedback inbox. Empty = feedback goes to GitHub issues.
 val feedbackEmail: String = (findProperty("feedbackEmail") as String?) ?: ""
 // Google Play restricts in-app donation links; build Play releases with -PshowDonations=false.
@@ -45,7 +43,6 @@ android {
         versionName = if (!releaseName.isNullOrBlank()) releaseName else "1.0.0-dev"
         buildConfigField("String", "PACK_INDEX_URL", "\"$packIndexUrl\"")
         buildConfigField("String", "REPO_URL", "\"$repoUrl\"")
-        buildConfigField("String", "LIGHTNING_ADDRESS", "\"$lightningAddress\"")
         buildConfigField("String", "FEEDBACK_EMAIL", "\"$feedbackEmail\"")
         buildConfigField("boolean", "SHOW_DONATIONS", "$showDonations")
         // The app has no INTERNET permission; keep network code paths switched off too.
@@ -113,6 +110,7 @@ dependencies {
     implementation(libs.androidx.exifinterface)
     implementation(libs.litert)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.zxing)
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation(libs.junit)
 }

@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
@@ -23,7 +21,6 @@ import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +47,6 @@ import org.openwild.app.ui.ScrollColumn
 import org.openwild.app.ui.SectionCard
 import org.openwild.app.ui.ThemeMode
 import org.openwild.app.ui.UiState
-import org.openwild.app.ui.theme.ForestDeep
 import org.openwild.app.ui.theme.HeroGradient
 import org.openwild.app.ui.theme.Leaf
 import org.openwild.app.ui.theme.Lime
@@ -71,20 +67,8 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
             }
         }
 
-        if (BuildConfig.SHOW_DONATIONS && BuildConfig.LIGHTNING_ADDRESS.isNotBlank()) {
-            SectionCard(stringResource(R.string.donate), Icons.Filled.Favorite, Lime) {
-                Text(stringResource(R.string.donate_body))
-                Text(BuildConfig.LIGHTNING_ADDRESS, fontWeight = FontWeight.Bold)
-                Button(
-                    onClick = { Contribute.donateLightning(context) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = ForestDeep),
-                ) {
-                    Icon(Icons.Filled.Bolt, null, Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.donate_lightning), fontWeight = FontWeight.Bold)
-                }
-            }
+        if (BuildConfig.SHOW_DONATIONS) {
+            BitcoinDonateSection()
         }
 
         SectionCard(stringResource(R.string.feedback_title), Icons.Filled.Feedback, MaterialTheme.colorScheme.primary) {
