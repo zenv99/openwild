@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import worker from "../src/index.js";
 
 const BASE = "https://relay.test";
-const KEY = "pn_TEST_SECRET_never_leak_123456";
+const KEY = "test-key-1";
 const INSTALL = "a".repeat(32);
 let upstream; // (url, init) => Response
 let seen;
