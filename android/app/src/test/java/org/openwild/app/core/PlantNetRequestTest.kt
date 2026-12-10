@@ -5,13 +5,6 @@ import org.junit.Test
 
 class PlantNetRequestTest {
     @Test
-    fun typedKeyWinsOverABuildSecret() {
-        assertEquals("typed-key", PlantNetRequest.resolveKey(" typed-key ", "build-secret"))
-        assertEquals("build-secret", PlantNetRequest.resolveKey("  ", "build-secret"))
-        assertEquals("", PlantNetRequest.resolveKey("", ""))
-    }
-
-    @Test
     fun organsMatchThePhotoThePersonTagged() {
         assertEquals("leaf", PlantNetRequest.organ("LEAF"))
         assertEquals("flower", PlantNetRequest.organ("FLOWER_FRUIT"))

@@ -224,7 +224,7 @@ fun OnlineIdCard(state: UiState, vm: AppViewModel) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Button(
-                    onClick = { if (oid.deep.available && !oid.deep.optedIn) asking = true else go() },
+                    onClick = { if (!oid.deep.optedIn) asking = true else go() },
                     enabled = state.photos.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(stringResource(R.string.oid_button)) }

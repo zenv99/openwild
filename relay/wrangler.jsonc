@@ -1,7 +1,7 @@
 {
   // OpenWild upload relay. Deploy: npx wrangler deploy (from relay/).
   // Secrets (never in this file): TICKET_KEY, and GH_APP_ID + GH_APP_PRIVATE_KEY (GitHub App, preferred)
-  // or GH_TOKEN (fine-grained token, contents:write on the inbox repo only). Set with: npx wrangler secret put NAME
+  // or GH_TOKEN (fine-grained token, contents:write on the inbox repo only), and PLANTNET_API_KEY (Pl@ntNet, for /v1/plantnet). Set with: npx wrangler secret put NAME
   "name": "openwild-relay",
   "main": "src/index.js",
   "compatibility_date": "2025-12-01",
@@ -21,6 +21,8 @@
   "ratelimits": [
     { "name": "RL_WRITE", "namespace_id": "41001", "simple": { "limit": 60, "period": 60 } },
     { "name": "RL_PHOTO", "namespace_id": "41002", "simple": { "limit": 120, "period": 60 } },
-    { "name": "RL_READ", "namespace_id": "41003", "simple": { "limit": 120, "period": 60 } }
+    { "name": "RL_READ", "namespace_id": "41003", "simple": { "limit": 120, "period": 60 } },
+    // Pl@ntNet route, keyed per install: 6 identifications a minute.
+    { "name": "RL_PLANTNET", "namespace_id": "41004", "simple": { "limit": 6, "period": 60 } }
   ]
 }

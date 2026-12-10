@@ -5,8 +5,7 @@ import java.net.URI
 
 /**
  * Pl@ntNet identify request, without the network call.
- * The key the person types wins. A private build may supply a key that is not in source control;
- * it is used only when the field on the phone is empty.
+ * The request goes through the OpenWild relay, which holds the Pl@ntNet key; the app has none.
  */
 object PlantNetRequest {
     const val HOST = "my-api.plantnet.org"
@@ -23,12 +22,6 @@ object PlantNetRequest {
         val hits: List<IdentifyHit>,
         val remaining: Int?,
     )
-
-    fun resolveKey(userField: String, buildSecret: String): String {
-        val typed = userField.trim()
-        if (typed.isNotEmpty()) return typed
-        return buildSecret.trim()
-    }
 
     /** Pl@ntNet organ tag for one photo. Mushrooms have no organ tag; the service is for plants. */
     fun organ(part: String): String = when (part) {

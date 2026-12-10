@@ -21,7 +21,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -38,7 +37,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -61,12 +59,11 @@ import org.openwild.app.ui.theme.Leaf
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
-import java.net.URLEncoder
 import kotlin.math.roundToInt
 
 /**
- * Opt-in Pl@ntNet source for "Identify online". A photo leaves the phone only when the person taps
- * Identify online, the switch is on and a key is set. Plants only. Offline results stay on screen.
+ * Pl@ntNet source for "Identify online", reached through the OpenWild relay so the app holds no key. A photo
+ * leaves the phone only when the person taps Identify online and the switch is on. Plants only. Offline results stay on screen.
  * Every call has a hard time limit and can be cancelled; the connection is closed when it is.
  */
 class PlantNet(private val app: Context) {
@@ -74,7 +71,7 @@ class PlantNet(private val app: Context) {
     data class Answer(val hits: List<Hit>, val remaining: Int?)
 
     private val prefs = app.getSharedPreferences("plantnet", Context.MODE_PRIVATE)
-    private val _enabled = MutableStateFlow(prefs.getBoolean("on", false))
+    private val _enabled = MutableStateFlow(prefs.getBoolean("on", true))
     val enabled = _enabled.asStateFlow()
 
     fun setEnabled(on: Boolean) {
@@ -82,40 +79,33 @@ class PlantNet(private val app: Context) {
         _enabled.value = on
     }
 
-    fun userKey(): String = prefs.getString("key", "") ?: ""
-
-    fun setUserKey(value: String) {
-        prefs.edit().putString("key", value.trim().take(80)).apply()
+    /** A random id made once on this phone so the relay can rate-limit per install. Not a device ID. */
+    private fun installId(): String {
+        prefs.getString("install", null)?.takeIf { it.matches(Regex("[0-9a-f]{32}")) }?.let { return it }
+        val id = java.util.UUID.randomUUID().toString().replace("-", "")
+        prefs.edit().putString("install", id).apply()
+        return id
     }
-
-    /** True when this build baked in a key and the person has not typed one. The key itself is not shown. */
-    fun usingBuildKey(): Boolean = userKey().isBlank() && BuildConfig.PLANTNET_API_KEY.isNotBlank()
-
-    private fun key(): String = PlantNetRequest.resolveKey(userKey(), BuildConfig.PLANTNET_API_KEY)
 
     /** Whether this source takes part, or why not. */
     fun readiness(): OnlineFailure? = when {
         !_enabled.value -> OnlineFailure.NOT_SET_UP
-        key().isBlank() -> OnlineFailure.NO_KEY
         else -> null
     }
 
     /** One identification. Throws [OnlineException] (or a timeout) on any failure. */
     suspend fun identify(photos: List<Photo>): Answer {
-        val apiKey = key()
-        if (apiKey.isBlank()) throw OnlineException(OnlineFailure.NO_KEY)
         if (photos.isEmpty()) throw OnlineException(OnlineFailure.NOT_RECOGNIZED)
         // Encode before the clock starts for the network part; at most 5 photos, 1280 px, JPEG.
         val parts = withContext(Dispatchers.Default) {
             photos.take(5).map { jpeg(it.bitmap) to PlantNetRequest.organ(it.part.name) }
         }
-        return blockingOnline(OnlineBudget.PLANTNET_TOTAL_MS) { abort -> post(apiKey, parts, abort) }
+        return blockingOnline(OnlineBudget.PLANTNET_TOTAL_MS) { abort -> post(parts, abort) }
     }
 
-    private fun post(apiKey: String, parts: List<Pair<ByteArray, String>>, abort: Abort): Answer {
+    private fun post(parts: List<Pair<ByteArray, String>>, abort: Abort): Answer {
         val boundary = "ow" + System.nanoTime().toString(16)
-        val encoded = URLEncoder.encode(apiKey, "UTF-8")
-        val conn = (URL("$ORIGIN/v2/identify/all?api-key=$encoded&no-reject=true&lang=en").openConnection() as HttpURLConnection)
+        val conn = (URL(ENDPOINT).openConnection() as HttpURLConnection)
         abort.register { conn.disconnect() }
         try {
             val body = ByteArrayOutputStream().also { raw ->
@@ -131,6 +121,8 @@ class PlantNet(private val app: Context) {
             conn.connectTimeout = OnlineBudget.CONNECT_MS
             conn.readTimeout = OnlineBudget.READ_MS
             conn.setRequestProperty("Accept", "application/json")
+            conn.setRequestProperty("User-Agent", "OpenWild/" + BuildConfig.VERSION_NAME)
+            conn.setRequestProperty("X-Install-Id", installId())
             conn.setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
             conn.setFixedLengthStreamingMode(body.size)
             conn.outputStream.use { it.write(body) }
@@ -174,14 +166,14 @@ class PlantNet(private val app: Context) {
     }
 
     companion object {
-        private const val ORIGIN = "https://my-api.plantnet.org"
+        /** The OpenWild relay forwards to Pl@ntNet with its own key; nothing is stored there. */
+        private const val ENDPOINT = "https://openwild-relay.q-21f.workers.dev/v1/plantnet"
     }
 }
 
 @Composable
 fun PlantNetToggle(plantNet: PlantNet) {
     val on by plantNet.enabled.collectAsState()
-    var key by remember { mutableStateOf(plantNet.userKey()) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         HorizontalDivider()
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -200,24 +192,6 @@ fun PlantNetToggle(plantNet: PlantNet) {
             )
         }
         if (on) {
-            OutlinedTextField(
-                value = key,
-                onValueChange = {
-                    key = it.take(80)
-                    plantNet.setUserKey(it)
-                },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                label = { Text(stringResource(R.string.plantnet_key)) },
-            )
-            if (plantNet.usingBuildKey()) {
-                Text(
-                    stringResource(R.string.plantnet_build_key),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
             Text(
                 stringResource(R.string.plantnet_credit),
                 style = MaterialTheme.typography.bodySmall,

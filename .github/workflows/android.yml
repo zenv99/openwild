@@ -126,7 +126,7 @@ jobs:
           $AAPT dump badging $APK > badging.txt
           $AAPT dump xmltree $APK AndroidManifest.xml > manifest.txt
           echo "Permissions:"; grep "uses-permission" badging.txt || true
-          # Only these permissions are allowed. INTERNET is for GitHub (packs), the OpenWild upload relay (inbox) and an opt-in Pl@ntNet check.
+          # Only these permissions are allowed. INTERNET is for GitHub (packs), the OpenWild upload relay (inbox) and a Pl@ntNet check through the relay.
           ALLOWED="android.permission.CAMERA android.permission.ACCESS_COARSE_LOCATION android.permission.INTERNET org.openwild.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
           for p in $(grep "uses-permission" badging.txt | sed "s/.*name='\([^']*\)'.*/\1/"); do
             echo " $ALLOWED " | grep -q " $p " || { echo "FAIL: unexpected permission $p"; exit 1; }
@@ -139,12 +139,12 @@ jobs:
           # Network code may only live in PackManager (region downloads), PhotoInbox (photos the user
           # agreed to send), and PlantNet (opt-in identify). PhotoInbox may only talk to the OpenWild relay
           # and must not carry a GitHub token.
-          # PlantNet may only talk to my-api.plantnet.org.
+          # PlantNet may only talk to the OpenWild relay (which holds the Pl@ntNet key) and to plantnet.org image hosts.
           HITS=$(grep -rlE "HttpURLConnection|java\.net\.URL\b|okhttp|Socket\(" app/src/main/java | grep -v -e "pack/PackManager.kt" -e "ui/PhotoInbox.kt" -e "ui/PlantNet.kt" || true)
           if [ -n "$HITS" ]; then echo "FAIL: network code outside PackManager/PhotoInbox/PlantNet: $HITS"; exit 1; fi
           if grep -oE "https?://[a-zA-Z0-9.-]+" app/src/main/java/org/openwild/app/ui/PhotoInbox.kt | grep -v "^https://openwild-relay.q-21f.workers.dev$"; then echo "FAIL: PhotoInbox talks to another host"; exit 1; fi
           if grep -rqE "INBOX_TOKEN|Authorization" app/src/main/java/org/openwild/app/ui/PhotoInbox.kt app/build.gradle.kts; then echo "FAIL: the app must not carry an inbox credential"; exit 1; fi
-          if grep -oE "https?://[a-zA-Z0-9.-]+" app/src/main/java/org/openwild/app/ui/PlantNet.kt | grep -v "^https://my-api.plantnet.org$"; then echo "FAIL: PlantNet talks to another host"; exit 1; fi
+          if grep -oE "https?://[a-zA-Z0-9.-]+" app/src/main/java/org/openwild/app/ui/PlantNet.kt | grep -v -e "^https://openwild-relay.q-21f.workers.dev$" -e "^https://my-api.plantnet.org$"; then echo "FAIL: PlantNet talks to another host"; exit 1; fi
           echo "PASS: only allowed permissions, HTTPS-only, network code only in PackManager/PhotoInbox/PlantNet, no inbox key, not debuggable, backup off"
           # versionName is 1.0.N. versionCode stays on the workflow run number so it is above every v0.7 build.
           VC=$(grep -o "versionCode='[0-9]*'" badging.txt | head -1 | grep -o '[0-9]*')
