@@ -513,5 +513,33 @@
     <string name="compare_close">Close comparison</string>
     <string name="unconfirmed_guesses">On-device guesses (unconfirmed)</string>
     <string name="check_online_first">The on-device match is not sure. Check online, then compare the unconfirmed guesses below.</string>
+    <string name="oid_title">Identify online</string>
+    <string name="oid_pitch">Checks your photos with every online service this app has, at the same time, and compares their answers with the one from this phone. Most answers arrive in under a minute. The answer on this phone stays on screen.</string>
+    <string name="oid_button">Identify online</string>
+    <string name="oid_cancel">Cancel</string>
+    <string name="oid_src_plantnet">Pl@ntNet</string>
+    <string name="oid_src_deep">OpenWild deep check</string>
+    <string name="oid_src_device">This phone</string>
+    <string name="oid_waiting">%1$s: waiting</string>
+    <string name="oid_sending">%1$s: sending photo %2$d of %3$d…</string>
+    <string name="oid_checking">%1$s: checking…</string>
+    <string name="oid_answered">%1$s: answered</string>
+    <string name="oid_unavailable">%1$s unavailable: %2$s</string>
+    <string name="oid_stopped">%1$s: stopped</string>
+    <string name="oid_fail_offline">no connection</string>
+    <string name="oid_fail_timeout">timed out</string>
+    <string name="oid_fail_busy">service busy or daily limit reached, try later</string>
+    <string name="oid_fail_key">needs a Pl@ntNet key in settings</string>
+    <string name="oid_fail_none">no plant recognised in these photos</string>
+    <string name="oid_fail_off">not turned on in this app</string>
+    <string name="oid_fail_other">the service did not answer</string>
+    <string name="oid_none_answered">No online answer this time. The answer on this phone is unchanged.</string>
+    <string name="oid_high">High confidence: %1$s</string>
+    <string name="oid_agree">These agree on it independently: %1$s</string>
+    <string name="oid_disagree">The sources disagree. Compare these side by side:</string>
+    <string name="oid_one_source">Only one kind of source answered, so this is not a confident match.</string>
+    <string name="oid_confidence_not_safety">Confidence is about the name only. It never means a plant or mushroom is safe to eat or touch. Never eat anything you have not identified yourself with certainty.</string>
+    <string name="oid_ask_title">Identify online?</string>
+    <string name="oid_ask_body">Your photos of this plant are sent to OpenWild\'s private server, and to Pl@ntNet if you turned it on with a key. Each compares them with real, confirmed photos and the answers come back to this phone. OpenWild deletes the photos after the check.</string>
 </resources>
 
