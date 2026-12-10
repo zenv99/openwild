@@ -154,10 +154,13 @@ data class UpgradeState(
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Opt-in online check (cloud identification); reset for every new identification. */
-    val online = OnlineCheck(app, viewModelScope)
+    val online = OnlineCheck(app)
 
-    /** Opt-in Pl@ntNet check. A photo is sent only when the person taps the button on a result. */
-    val plantNet = PlantNet(app, viewModelScope)
+    /** Opt-in Pl@ntNet check. A photo is sent only when the person taps Identify online. */
+    val plantNet = PlantNet(app)
+
+    /** One "Identify online" button: every online source in parallel, merged with the on-device answer. */
+    val onlineId = OnlineId(viewModelScope, plantNet, online)
 
 
     private val ow = app as OpenWildApp
@@ -701,8 +704,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun removePhoto(i: Int) = _state.update { s -> s.copy(photos = s.photos.filterIndexed { j, _ -> j != i }) }
 
     fun identify() = viewModelScope.launch {
-        online.reset()
-        plantNet.reset()
+        onlineId.reset()
         val s = _state.value
         val emb = activeEmbedder ?: ow.embedder
         val id = identifier

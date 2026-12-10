@@ -11,6 +11,7 @@ used to write itself, so the inbox bots did not change.
 | `POST /v1/finish` `{ticket, photos:[{n,tag}], ...}` | Writes `submission.json` / `report.json` / `meta.json` last, built by the relay |
 | `POST /v1/feedback` `{region, species, kind, fields}` | Writes `feedback/<region>/<plant>/<kind>_<id>.json` |
 | `GET /v1/scan/<id>` | The online-check answer, or 404 while it is pending |
+| `POST /v1/plantnet` multipart `images` + `organs`, header `X-Install-Id` | Forwards up to 5 JPEGs to Pl@ntNet and returns its answer. Nothing is stored. 429 busy when an install or the daily total (450) is used up, 504 on timeout |
 | `GET /v1/health` | `{ok, ready}` |
 
 Safety: the relay chooses every path (region, kind and tag are pattern-checked, plant names only reach a
@@ -26,6 +27,8 @@ install on the inbox only); then a maintainer runs `node scripts/finish-setup.mj
 move the key into Worker secrets. `/setup` switches itself off once the relay has a credential.
 
 Fallback: a fine-grained token (Contents: write on `openwild-inbox` only) in the `GH_TOKEN` secret.
+
+The Pl@ntNet route needs the secret `PLANTNET_API_KEY` (free key from my.plantnet.org).
 
 Secrets, set with `npx wrangler secret put NAME`, never committed: `TICKET_KEY`, `GH_APP_ID`,
 `GH_APP_PRIVATE_KEY` (PKCS#8 PEM), or `GH_TOKEN`.

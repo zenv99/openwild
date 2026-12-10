@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import org.json.JSONArray
 import org.json.JSONObject
 import org.openwild.app.BuildConfig
+import org.openwild.app.core.Abort
+import org.openwild.app.core.OnlineBudget
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
@@ -90,27 +92,33 @@ object PhotoInbox {
      * The cloud check answers in scans/<id>/result.json (read with [scanResult]); the photos are deleted
      * there once checked unless [share] is true (the user agreed OpenWild may keep them for the library).
      */
-    fun sendScan(regionId: String, photos: List<Pair<Bitmap, String>>, offlineTop: String, share: Boolean, progress: (Int, Int) -> Unit): String {
-        val (id, ticket) = begin("scan", regionId, "")
+    fun sendScan(
+        regionId: String, photos: List<Pair<Bitmap, String>>, offlineTop: String, share: Boolean,
+        abort: Abort? = null, progress: (Int, Int) -> Unit,
+    ): String {
+        val (id, ticket) = begin("scan", regionId, "", abort)
         val sent = JSONArray()
         photos.take(6).forEachIndexed { k, (bmp, part) ->
-            val bytes = jpegBytes(bmp, 88)
-            putPhoto(ticket, k + 1, part, bytes)
+            if (abort?.fired == true) throw java.io.InterruptedIOException("cancelled")
+            val bytes = jpegBytes(bmp, 85, OnlineBudget.UPLOAD_MAX_SIDE)
+            putPhoto(ticket, k + 1, part, bytes, abort)
             sent.put(JSONObject().put("n", k + 1).put("tag", part))
             progress(k + 1, minOf(photos.size, 6))
         }
-        finish(JSONObject().put("ticket", ticket).put("photos", sent).put("offline_top", offlineTop.take(200)).put("share", share))
+        finish(JSONObject().put("ticket", ticket).put("photos", sent).put("offline_top", offlineTop.take(200)).put("share", share), abort)
         return id
     }
 
     /** The answer for scan [id], or null while it is still being checked. */
-    fun scanResult(id: String): JSONObject? {
+    fun scanResult(id: String, abort: Abort? = null): JSONObject? {
         require(Regex("[0-9a-f]{16}").matches(id))
-        val (code, text) = call("GET", "/v1/scan/$id", null, null)
+        val (code, text) = call("GET", "/v1/scan/$id", null, null, abort)
         return when (code) {
             200 -> JSONObject(text)
             404 -> null
-            else -> throw java.io.IOException("Check failed ($code)")
+            else -> throw org.openwild.app.core.OnlineException(
+                org.openwild.app.core.OnlineFailure.fromHttp(code) ?: org.openwild.app.core.OnlineFailure.FAILED, "Check failed ($code)",
+            )
         }
     }
 
@@ -122,9 +130,9 @@ object PhotoInbox {
     }
 
     /** Re-encoded JPEG with no EXIF, at most [MAX_JPEG_BYTES]. */
-    internal fun jpegBytes(bmp: Bitmap, quality: Int): ByteArray {
-        var src = scaleDown(bmp)
-        var maxSide = MAX_SIDE
+    internal fun jpegBytes(bmp: Bitmap, quality: Int, startSide: Int = MAX_SIDE): ByteArray {
+        var src = scaleDown(bmp, startSide)
+        var maxSide = startSide
         var q = quality
         var bytes: ByteArray
         try {
@@ -151,37 +159,40 @@ object PhotoInbox {
     }
 
     /** Starts an upload; the relay picks the folder. Returns (id, ticket). */
-    private fun begin(type: String, regionId: String, name: String): Pair<String, String> {
+    private fun begin(type: String, regionId: String, name: String, abort: Abort? = null): Pair<String, String> {
         val body = JSONObject().put("type", type).put("region", regionId).put("name", name)
-        val r = JSONObject(request("POST", "/v1/begin", "application/json", body.toString().toByteArray()))
+        val r = JSONObject(request("POST", "/v1/begin", "application/json", body.toString().toByteArray(), abort = abort))
         return r.getString("id") to r.getString("ticket")
     }
 
-    private fun putPhoto(ticket: String, n: Int, tag: String, jpeg: ByteArray) {
+    private fun putPhoto(ticket: String, n: Int, tag: String, jpeg: ByteArray, abort: Abort? = null) {
         val safeTag = tag.lowercase().replace(Regex("[^a-z0-9_]"), "_").take(24)
-        request("PUT", "/v1/photo?n=$n&tag=$safeTag", "image/jpeg", jpeg, ticket)
+        request("PUT", "/v1/photo?n=$n&tag=$safeTag", "image/jpeg", jpeg, ticket, abort)
     }
 
-    private fun finish(body: JSONObject) {
+    private fun finish(body: JSONObject, abort: Abort? = null) {
         body.put("app_version", BuildConfig.VERSION_NAME)
-        request("POST", "/v1/finish", "application/json", body.toString().toByteArray())
+        request("POST", "/v1/finish", "application/json", body.toString().toByteArray(), abort = abort)
     }
 
     /** One request that must succeed; returns the response body. */
-    private fun request(method: String, path: String, type: String, body: ByteArray, ticket: String? = null): String {
-        val (code, text) = call(method, path, type to body, ticket)
-        if (code !in 200..299) throw java.io.IOException("Upload failed ($code)")
+    private fun request(method: String, path: String, type: String, body: ByteArray, ticket: String? = null, abort: Abort? = null): String {
+        val (code, text) = call(method, path, type to body, ticket, abort)
+        if (code !in 200..299) throw org.openwild.app.core.OnlineException(
+            org.openwild.app.core.OnlineFailure.fromHttp(code) ?: org.openwild.app.core.OnlineFailure.FAILED, "Upload failed ($code)",
+        )
         return text
     }
 
-    private fun call(method: String, path: String, body: Pair<String, ByteArray>?, ticket: String?): Pair<Int, String> {
+    private fun call(method: String, path: String, body: Pair<String, ByteArray>?, ticket: String?, abort: Abort? = null): Pair<Int, String> {
         val url = URL(RELAY + path)
         require(url.host == RELAY_HOST && url.protocol == "https")
         val conn = url.openConnection() as HttpURLConnection
+        abort?.register { conn.disconnect() }
         try {
             conn.requestMethod = method
-            conn.connectTimeout = 20_000
-            conn.readTimeout = 60_000
+            conn.connectTimeout = OnlineBudget.CONNECT_MS
+            conn.readTimeout = OnlineBudget.READ_MS
             conn.useCaches = false
             conn.setRequestProperty("Accept", "application/json")
             conn.setRequestProperty("User-Agent", "OpenWild/${BuildConfig.VERSION_NAME}")

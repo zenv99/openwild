@@ -45,7 +45,6 @@ import org.openwild.app.ui.ReportSender
 import org.openwild.app.ui.rememberReportSender
 import org.openwild.app.core.Tier
 import org.openwild.app.ui.AppViewModel
-import org.openwild.app.ui.PlantNetCard
 import org.openwild.app.ui.Candidate
 import org.openwild.app.ui.ConfidenceRing
 import org.openwild.app.ui.rememberSightingSender
@@ -84,10 +83,8 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            // Opt-in: a slower, more careful check in the cloud against thousands of real photos.
-            org.openwild.app.ui.OnlineCheckCard(state, vm)
-            // Opt-in Pl@ntNet. Sends a photo only when the person taps the button.
-            PlantNetCard(state, vm)
+            // One "Identify online" button: every online source at once, merged with the on-device answer.
+            org.openwild.app.ui.OnlineIdCard(state, vm)
             Text(
                 stringResource(R.string.results_safety_note),
                 style = MaterialTheme.typography.bodySmall,
@@ -147,10 +144,8 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            // Opt-in: a slower, more careful check in the cloud against thousands of real photos.
-            org.openwild.app.ui.OnlineCheckCard(state, vm)
-            // Opt-in Pl@ntNet. Sends a photo only when the person taps the button.
-            PlantNetCard(state, vm)
+            // One "Identify online" button: every online source at once, merged with the on-device answer.
+            org.openwild.app.ui.OnlineIdCard(state, vm)
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

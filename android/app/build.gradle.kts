@@ -54,11 +54,7 @@ android {
         // where a bot checks them. Uploads go through the OpenWild relay (relay/), which holds the only
         // credential; the APK carries no key. Release builds send; debug builds only with -PinboxDebug=true.
         buildConfigField("boolean", "INBOX_ENABLED", "true")
-        // Optional Pl@ntNet key for a private build. Empty in source and in CI.
-        // A key typed in the app replaces this. Never commit a real key.
-        val plantnetKey = (System.getenv("OW_PLANTNET_API_KEY") ?: (findProperty("plantnetApiKey") as String?) ?: "")
-            .replace(Regex("[^A-Za-z0-9-]"), "")
-        buildConfigField("String", "PLANTNET_API_KEY", "\"$plantnetKey\"")
+        // No Pl@ntNet key lives in the app: the OpenWild relay (relay/) holds it as a Worker secret.
     }
 
     if (hasReleaseSigning) {

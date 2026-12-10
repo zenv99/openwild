@@ -5,6 +5,7 @@
 //   reports/<region>/<plant>/<id>/<n>_<part>.jpg + report.json       (wrong-ID reports)
 //   feedback/<region>/<plant>/<kind>_<id>.json                       (votes, reviews, corrections)
 //   scans/<id>/<n>_<part>.jpg + meta.json, answer in result.json     (online check)
+//   POST /v1/plantnet: photos in, Pl@ntNet answer out, nothing stored    (key is the PLANTNET_API_KEY secret)
 // The JSON file goes last, so the inbox bots only ever see complete uploads.
 
 import * as v from "./validate.js";
@@ -12,6 +13,7 @@ import { BadRequest, LIMITS, SCAN_ID } from "./validate.js";
 import { configured, createFile, readFile } from "./github.js";
 import { sign, verify } from "./ticket.js";
 import { handleSetup } from "./setup.js";
+import { plantnet } from "./plantnet.js";
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), {
@@ -200,6 +202,7 @@ export default {
         : m === "PUT" && pathname === "/v1/photo" ? ["RL_PHOTO", photo]
         : m === "POST" && pathname === "/v1/finish" ? ["RL_WRITE", finish]
         : m === "POST" && pathname === "/v1/feedback" ? ["RL_WRITE", feedback]
+        : m === "POST" && pathname === "/v1/plantnet" ? ["RL_READ", plantnet]
         : null;
       if (!route) return json({ error: "not found" }, 404);
       if (await limited(env, route[0], request, route[0])) return json({ error: "slow down" }, 429, { "Retry-After": "60" });
