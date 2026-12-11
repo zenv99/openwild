@@ -1,0 +1,416 @@
+{
+ "photos_tested": 28224,
+ "species_tested": 5650,
+ "species_total": 6226,
+ "top_k": {
+  "top1": 0.3741,
+  "top3": 0.4913,
+  "top5": 0.5385,
+  "top10": 0.6051
+ },
+ "median_rank": 4.0,
+ "most_confused": [
+  {
+   "true": "Glochidion eriocarpum",
+   "shown_first": "Phyllanthus eriocarpus",
+   "times": 9
+  },
+  {
+   "true": "Phyllanthus eriocarpus",
+   "shown_first": "Glochidion eriocarpum",
+   "times": 9
+  },
+  {
+   "true": "Byttneria grandifolia",
+   "shown_first": "Ayenia grandifolia",
+   "times": 9
+  },
+  {
+   "true": "Ayenia grandifolia",
+   "shown_first": "Byttneria grandifolia",
+   "times": 9
+  },
+  {
+   "true": "Schima wallichii",
+   "shown_first": "Schima crenata",
+   "times": 8
+  },
+  {
+   "true": "Schima crenata",
+   "shown_first": "Schima wallichii",
+   "times": 8
+  },
+  {
+   "true": "Rhododendron klossii",
+   "shown_first": "Rhododendron moulmainense",
+   "times": 6
+  },
+  {
+   "true": "Guihaia grossefibrosa",
+   "shown_first": "Guihaia grossifibrosa",
+   "times": 6
+  },
+  {
+   "true": "Rhododendron moulmainense",
+   "shown_first": "Rhododendron klossii",
+   "times": 6
+  },
+  {
+   "true": "Amblovenatum immersum",
+   "shown_first": "Thelypteris immersa",
+   "times": 6
+  },
+  {
+   "true": "Microsorum membranifolium",
+   "shown_first": "Phymatosorus membranifolius",
+   "times": 6
+  },
+  {
+   "true": "Hemionitis tenuifolia",
+   "shown_first": "Cheilanthes tenuifolia",
+   "times": 6
+  },
+  {
+   "true": "Cheilanthes tenuifolia",
+   "shown_first": "Hemionitis tenuifolia",
+   "times": 6
+  },
+  {
+   "true": "Guihaia grossifibrosa",
+   "shown_first": "Guihaia grossefibrosa",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris tenera",
+   "shown_first": "Trigonospora tenera",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris parasitica",
+   "shown_first": "Christella parasitica",
+   "times": 6
+  },
+  {
+   "true": "Phymatosorus membranifolius",
+   "shown_first": "Microsorum membranifolium",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris erubescens",
+   "shown_first": "Glaphyropteridopsis erubescens",
+   "times": 6
+  },
+  {
+   "true": "Phlegmariurus phlegmaria",
+   "shown_first": "Huperzia phlegmaria",
+   "times": 6
+  },
+  {
+   "true": "Christella parasitica",
+   "shown_first": "Thelypteris parasitica",
+   "times": 6
+  },
+  {
+   "true": "Trigonospora tenera",
+   "shown_first": "Thelypteris tenera",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris immersa",
+   "shown_first": "Amblovenatum immersum",
+   "times": 6
+  },
+  {
+   "true": "Glochidion littorale",
+   "shown_first": "Phyllanthus littoralis",
+   "times": 6
+  },
+  {
+   "true": "Glaphyropteridopsis erubescens",
+   "shown_first": "Thelypteris erubescens",
+   "times": 6
+  },
+  {
+   "true": "Breynia vitis-idaea",
+   "shown_first": "Phyllanthus vitis-idaea",
+   "times": 5
+  },
+  {
+   "true": "Delphinium anthriscifolium",
+   "shown_first": "Delphinium savatieri",
+   "times": 5
+  },
+  {
+   "true": "Taxus chinensis",
+   "shown_first": "Taxus calcicola",
+   "times": 5
+  },
+  {
+   "true": "Phyllanthus littoralis",
+   "shown_first": "Glochidion littorale",
+   "times": 5
+  },
+  {
+   "true": "Taxus calcicola",
+   "shown_first": "Taxus chinensis",
+   "times": 5
+  },
+  {
+   "true": "Huperzia phlegmaria",
+   "shown_first": "Phlegmariurus phlegmaria",
+   "times": 5
+  },
+  {
+   "true": "Morus indica",
+   "shown_first": "Morus acidosa",
+   "times": 5
+  },
+  {
+   "true": "Morus acidosa",
+   "shown_first": "Morus indica",
+   "times": 5
+  },
+  {
+   "true": "Phyllanthus vitis-idaea",
+   "shown_first": "Breynia vitis-idaea",
+   "times": 5
+  },
+  {
+   "true": "Marsdenia tinctoria",
+   "shown_first": "Pseudosarcolobus barbatus",
+   "times": 5
+  },
+  {
+   "true": "Pseudosarcolobus barbatus",
+   "shown_first": "Marsdenia tinctoria",
+   "times": 5
+  },
+  {
+   "true": "Stachytarpheta jamaicensis",
+   "shown_first": "Stachytarpheta urticifolia",
+   "times": 4
+  },
+  {
+   "true": "Malpighia emarginata",
+   "shown_first": "Malpighia glabra",
+   "times": 4
+  },
+  {
+   "true": "Murraya koenigii",
+   "shown_first": "Bergera koenigii",
+   "times": 4
+  },
+  {
+   "true": "Thysanolaena latifolia",
+   "shown_first": "Miscanthus floridulus",
+   "times": 3
+  },
+  {
+   "true": "Thunbergia laurifolia",
+   "shown_first": "Thunbergia erecta",
+   "times": 3
+  }
+ ],
+ "hardest_species": [
+  {
+   "species": "Pongamia pinnata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Thysanolaena latifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Helicteres angustifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Lepironia articulata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Glochidion eriocarpum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Polystachya concreta",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Berchemia floribunda",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Dillenia pentagyna",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Phyllanthus eriocarpus",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Albizia chinensis",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Gynochthodes umbellata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Heynea trijuga",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Malpighia emarginata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Nicotiana tabacum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Diplospora dubia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Dipterocarpus obtusifolius",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Morella esculenta",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Byttneria grandifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Phoenix loureiroi",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Ayenia grandifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Homonoia riparia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Acer oblongum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Citrus medica",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Mimusops elengi",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Cleisostoma simondii",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Setaria italica",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Schima crenata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Trichosanthes costata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Digitaria violascens",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Cryptocarya concinna",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus benjamina",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Mallotus peltatus",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Phalaris arundinacea",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Lycianthes lysimachioides",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Ternstroemia gymnanthera",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Bidens pilosa",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Piper nigrum",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Schima wallichii",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus callosa",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Hopea odorata",
+   "photos": 8,
+   "top1": 0.0
+  }
+ ]
+}
