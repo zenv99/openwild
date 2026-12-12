@@ -1,0 +1,15 @@
+{
+  "region": "PH",
+  "species": 14198,
+  "plants": 11604,
+  "fungi": 2594,
+  "with_common_name": 2167,
+  "with_description": 4208,
+  "safety_info": {
+    "species": 56,
+    "quick": 3167,
+    "genus": 173,
+    "family": 512,
+    "none": 10290
+  }
+}
