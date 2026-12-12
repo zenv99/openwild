@@ -24,6 +24,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.MaterialTheme
@@ -47,7 +49,9 @@ import androidx.compose.ui.unit.dp
 import org.openwild.app.R
 import org.openwild.app.core.Notice
 import org.openwild.app.core.Tier
+import org.openwild.app.pack.ByteSize
 import org.openwild.app.pack.RegionPack
+import org.openwild.app.pack.TransferProgress
 import org.openwild.app.ui.theme.Caution
 import org.openwild.app.ui.theme.CautionBg
 import org.openwild.app.ui.theme.Danger
@@ -240,6 +244,40 @@ fun SectionTitle(text: String) {
     Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
 }
 
+
+
+/** Label for a transfer: "Downloading 42% · 120 of 290 MB", or bytes only when the size is unknown. */
+@Composable
+fun transferProgressLabel(progress: TransferProgress): String {
+    val amount = if (progress.known) ByteSize.formatRange(progress.bytesDone, progress.bytesTotal) else ByteSize.format(progress.bytesDone)
+    return when {
+        progress.installing && progress.known -> stringResource(R.string.status_installing_bytes, progress.percent ?: 0, amount)
+        progress.installing -> stringResource(R.string.status_installing_bytes_unknown, amount)
+        progress.known -> stringResource(R.string.status_downloading_bytes, progress.percent ?: 0, amount)
+        else -> stringResource(R.string.status_downloading_bytes_unknown, amount)
+    }
+}
+
+/**
+ * Real transfer progress: a spinning indicator while work is in progress, a determinate
+ * bar and percentage when the size is known, and bytes so far (no fake percent) when it is not.
+ */
+@Composable
+fun TransferProgressBar(progress: TransferProgress, modifier: Modifier = Modifier) {
+    val label = transferProgressLabel(progress)
+    val fraction = progress.fraction
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (fraction != null) {
+            LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
+        } else {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
 
 /**
  * Optional: suggest the user's region from the phone's approximate location. Nothing is asked until the

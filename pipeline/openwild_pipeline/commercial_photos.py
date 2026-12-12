@@ -27,38 +27,24 @@ import numpy as np
 
 from . import config
 from .http import USER_AGENT, get_json
+from .photo_parts import (
+    normalize_part,
+    part_from_inat_annotations,
+    stage_from_text,
+)
 
 # GBIF dataset: iNaturalist research-grade observations. Not used for training or thumbs.
 INAT_DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
 
-STAGES = ("seedling", "leaves", "flower", "fruit", "closeup")
-STAGE_WORDS = (
-    ("seedling", ("seedling", "seedlings", "juvenile", "sapling", "germinat")),
-    ("closeup", ("bark", "close-up", "closeup", "close up")),
-    ("flower", ("flower", "flowers", "blossom", "inflorescence", "bloom")),
-    ("fruit", ("fruit", "fruits", "seed", "seeds", "berry", "berries", "pod", "cone")),
-    ("leaves", ("leaf", "leaves", "foliage")),
-)
+# Diverse selection still keeps a few photos of each named part; display order is close-to-far.
+STAGES = ("flower", "fruit", "leaves", "leaf_top", "leaf_underside", "stem", "bark", "closeup", "seedling", "gills", "cap")
+FILL_STAGES = ("field", "habitat", "unspecified")
 SKIP_TITLE = (
     "distribution", "range map", "locator", "icon", "logo", ".svg", "diagram", "chart",
     "stamp", "coin", "flag of", "coat of arms", "cuisine", "recipe", "map of",
     "question book", "edit-clear", " in art", ".ogg", ".pdf", "audio", "diseas", "disorder",
     "cultivar", "bonsai",
 )
-
-
-def stage_from_text(text: str | None) -> str | None:
-    """Map a title or GBIF life-stage string to a stage. Seedling is tested before 'seed'.
-    iNaturalist's 'no evidence of flowering' means a vegetative plant: leaves, not flower."""
-    if not text:
-        return None
-    low = text.lower()
-    if "no evidence" in low or "vegetative" in low or "sterile" in low:
-        return "leaves"
-    for stage, words in STAGE_WORDS:
-        if any(w in low for w in words):
-            return stage
-    return None
 
 
 # Substrings that always mean a specimen sheet or an illustration...
@@ -304,7 +290,7 @@ def image_records(titled: list[tuple[str, str]], scientific: str) -> list[dict]:
             url = info.get("thumburl") or info.get("url")
             if not url or is_inaturalist(url):
                 continue
-            stage = by_title.get(title) or stage_from_text(title) or "field"
+            stage = by_title.get(title) or stage_from_text(title) or "unspecified"
             out.append({
                 "stage": stage,
                 "license": lic,
@@ -327,7 +313,7 @@ def from_commons_category(cat: str, scientific: str) -> list[dict]:
     for title in category_members(cat, "file", limit=12):
         if skip_title(title):
             continue
-        titled.append((title, stage_from_text(title) or "field"))
+        titled.append((title, stage_from_text(title) or "unspecified"))
     # P18-style File: titles are handled by the caller.
     genus = scientific.split()[0].lower()
     epithet = scientific.split()[-1].lower() if " " in scientific else ""
@@ -352,7 +338,7 @@ def from_p18(urls: list[str], scientific: str) -> list[dict]:
             continue
         if genus not in name.lower() and scientific.split()[-1].lower() not in name.lower():
             continue  # P18 is sometimes an unrelated lead image
-        titled.append((f"File:{name}", stage_from_text(name) or "field"))
+        titled.append((f"File:{name}", stage_from_text(name) or "unspecified"))
     return image_records(titled, scientific)
 
 
@@ -378,7 +364,7 @@ def from_wikipedia(wiki_url: str, scientific: str) -> list[dict]:
                 continue
             if genus not in low and (not epithet or epithet not in low) and stage_from_text(name) is None:
                 continue
-            titled.append((name, stage_from_text(name) or "field"))
+            titled.append((name, stage_from_text(name) or "unspecified"))
     return image_records(titled, scientific)
 
 
@@ -389,7 +375,7 @@ def stage_from_gbif(occ: dict) -> str:
         return stage
     if occ.get("basisOfRecord") == "PRESERVED_SPECIMEN":
         return "specimen"
-    return "field"
+    return "unspecified"
 
 
 GBIF_COMMERCIAL = ("CC0_1_0", "CC_BY_4_0", "CC_BY_NC_4_0") if config.NONCOMMERCIAL_APP else ("CC0_1_0", "CC_BY_4_0")
@@ -480,8 +466,6 @@ def from_plantnet(taxon_key: int, want: int = 20) -> list[dict]:
 
 INAT_API = "https://api.inaturalist.org/v1/observations"
 INAT_LICENSES = "cc0,cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa"
-# iNaturalist "Plant Phenology" annotation (attribute 12) -> our growth stages.
-INAT_PHENOLOGY = {13: "flower", 15: "flower", 14: "fruit", 21: "leaves"}
 
 
 def from_inaturalist_garden(scientific: str, want: int = 30) -> list[dict]:
@@ -508,13 +492,14 @@ def from_inaturalist_garden(scientific: str, want: int = 30) -> list[dict]:
         if not obs.get("community_taxon_id") or obs.get("community_taxon_id") != taxon.get("id"):
             continue  # nobody else confirmed it: skip
         user = obs.get("user") or {}
+        stage = part_from_inat_annotations(obs.get("annotations")) or "unspecified"
         for ph in (obs.get("photos") or [])[:2]:
             lic = config.photo_license(ph.get("license_code"))
             url = (ph.get("url") or "").replace("/square.", "/medium.")
             if lic is None or not url:
                 continue
             out.append({
-                "stage": "field", "garden": True, "license": lic,
+                "stage": stage, "garden": True, "license": lic,
                 "observer": (user.get("name") or user.get("login") or "")[:200],
                 "page": f"https://www.inaturalist.org/photos/{ph.get('id')}", "url": url, "source": "inaturalist-garden",
             })
@@ -541,10 +526,7 @@ def from_inaturalist(scientific: str, want: int = 30) -> list[dict]:
         tname = ((obs.get("taxon") or {}).get("name") or "").lower().split()
         if tname[:2] != want_name[:2]:
             continue  # a different (e.g. parent) taxon
-        stage = "field"
-        for a in obs.get("annotations") or []:
-            if a.get("controlled_attribute_id") == 12 and a.get("controlled_value_id") in INAT_PHENOLOGY:
-                stage = INAT_PHENOLOGY[a["controlled_value_id"]]
+        stage = part_from_inat_annotations(obs.get("annotations")) or "unspecified"
         user = obs.get("user") or {}
         for ph in (obs.get("photos") or [])[:3]:
             lic = config.photo_license(ph.get("license_code"))
@@ -575,7 +557,7 @@ def from_wikipedias(scientific: str) -> list[dict]:
         for page in ((data.get("query") or {}).get("pages") or {}).values():
             f = page.get("pageimage")
             if f and not skip_title(f):
-                titled.append((f"File:{f}", stage_from_text(f) or "field"))
+                titled.append((f"File:{f}", stage_from_text(f) or "unspecified"))
     seen = set()
     titled = [t for t in titled if not (t[0] in seen or seen.add(t[0]))]
     return image_records(titled, scientific) if titled else []
@@ -633,7 +615,7 @@ def from_commons_search(scientific: str, limit: int = 20) -> list[dict]:
         title = hit.get("title") or ""
         if low not in title.lower().replace("_", " ") or skip_title(title):
             continue
-        titled.append((title, stage_from_text(title) or "field"))
+        titled.append((title, stage_from_text(title) or "unspecified"))
     return image_records(titled, scientific)
 
 
@@ -725,9 +707,9 @@ GARDEN_CAP = 6                           # of which garden / potted at most
 
 
 def _take(cands: list[dict], img_dir: Path, scientific: str, cap: int | None = None) -> list[dict]:
-    """Up to PER_STAGE photos for each growth stage, ordered round-robin across stages so the first
-    photos show different stages (a light pack that keeps only the first few still gets variety).
-    General field photos fill in when stages are missing. Herbarium sheets and drawings are never used."""
+    """Up to PER_STAGE photos for each named part, plus general/untagged photos when parts are missing.
+    The kept set is then ordered close-detail to whole plant (untagged last) so the gallery is not jumbled.
+    Herbarium sheets and drawings are never used."""
     by: dict[str, list[dict]] = defaultdict(list)
     seen_url = set()
     per_stage_cap = PER_STAGE * 2 if cap and cap > MAX_PER_SPECIES else PER_STAGE
@@ -738,7 +720,10 @@ def _take(cands: list[dict], img_dir: Path, scientific: str, cap: int | None = N
         if c.get("garden"):
             by["garden"].append(c)
             continue
-        stage = c["stage"] if c["stage"] in (*STAGES, "field", "specimen") else "field"
+        stage = normalize_part(c.get("stage"))
+        if stage == "specimen":
+            by["specimen"].append({**c, "stage": stage})
+            continue
         by[stage].append({**c, "stage": stage})
     hashes: set[str] = set()
 
@@ -769,26 +754,33 @@ def _take(cands: list[dict], img_dir: Path, scientific: str, cap: int | None = N
                 got.append(r)
         if got:
             per_stage[stage] = got
-    # Fill with general field photos: up to PER_STAGE, more if no stage photos were found at all.
+    # Fill with general / untagged photos: up to PER_STAGE, more if no part photos were found at all.
     field_cap = per_stage_cap if per_stage else per_stage_cap * 2
     if cap and cap > MAX_PER_SPECIES:
         field_cap = max(field_cap, cap - GARDEN_CAP - sum(len(v) for v in per_stage.values()))
     got = []
-    for c in by.get("field", []):
+    for c in [*by.get("field", []), *by.get("habitat", []), *by.get("unspecified", [])]:
         if len(got) >= field_cap:
             break
         r = fetch(c)
         if r:
             got.append(r)
-    if got:
-        per_stage["field"] = got
+    for r in got:
+        per_stage.setdefault(r["stage"], []).append(r)
+    # Keep a diverse set (round-robin so a short pack still has several parts), then
+    # sort the kept photos close-to-far for the gallery and cover photo.
     chosen: list[dict] = []
     for rnd in range(max((len(v) for v in per_stage.values()), default=0)):
-        for stage in (*STAGES, "field"):
+        for stage in (*STAGES, *FILL_STAGES):
             lst = per_stage.get(stage, [])
             if rnd < len(lst):
                 chosen.append(lst[rnd])
-    # Garden / potted photos go last, so a wild photo stays the cover.
+    # Also keep leftover named parts that were not in the original STAGES cycle.
+    for stage, lst in per_stage.items():
+        for r in lst:
+            if r not in chosen:
+                chosen.append(r)
+    # Garden / potted photos go last, so a wild photo stays the cover unless a flower or close-up leads.
     garden = []
     for c in by.get("garden", []):
         if len(garden) >= GARDEN_CAP:
@@ -797,6 +789,9 @@ def _take(cands: list[dict], img_dir: Path, scientific: str, cap: int | None = N
         if r:
             garden.append(r)
     # Herbarium sheets are never used: a plant with no living photo shows no photo.
+    # Leave the kept set in round-robin order so a short pack that only stores the
+    # first few photos still gets several parts. build_pack sorts them close-to-far
+    # after it applies its own per-species limit.
     limit = cap or MAX_PER_SPECIES
     return chosen[:max(0, limit - len(garden))] + garden
 

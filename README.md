@@ -4,7 +4,7 @@
 
 **Free, offline plant and mushroom identification for everyone — built for the moment you have no signal and need to know what you're looking at.**
 
-*Created by EDM producer **Zen V**. "I'm a US Marine, and we may be foraging for survival one day. This is the go-to app. Hope you enjoy."*
+*A project of Archon Aerospace Inc. "I'm a US Marine, and we may be foraging for survival one day. This is the go-to app. Hope you enjoy."*
 
 OpenWild is a free, open-source, non-commercial Android app. Point the camera at a plant or mushroom, take a few photos, and the app tells you what it most likely is, how confident it is, and what happens if it's eaten — harms first. Everything runs on the phone. No account, no ads, no tracking, no internet required after you download your region.
 
@@ -85,11 +85,29 @@ Full walkthrough: [pipeline/README.md](pipeline/README.md).
 
 ## Support
 
-OpenWild is free with no ads. Tips over Bitcoin Lightning: **zenv9@cake.cash**
+OpenWild is free with no ads. If it helped you, you can donate with Bitcoin or Monero (see [Support the project](#support-the-project)).
 
 Feedback: open an issue (in-app **About → Send feedback** does this for you).
 
-> Google Play restricts in-app donation links for individuals. Build Play releases with `-PshowDonations=false`; keep the tip button in GitHub/F-Droid builds.
+> Google Play restricts in-app donation links for individuals. Build Play releases with `-PshowDonations=false`; that build hides the Bitcoin and Monero addresses. GitHub and F-Droid builds keep them.
+
+## Support the project
+
+OpenWild stays free. If it helped you, you can send Bitcoin or Monero:
+
+Bitcoin (BTC)
+
+```
+bc1qgj3ce8qeq22s37py9s6m2ksjpz9v3zhls5re3a
+```
+
+Monero (XMR)
+
+```
+42yot1mtHB1hj4763eugvF4iTFHDhc6F4M7BAHWiuRgtWEaZaqoR48YGHsTQPoVckH7SkaM1KupXaPcUXu32NaHzDUEnAzq
+```
+
+The About screen shows the same addresses, each with its own QR code and a button that copies it. The app does not open a wallet or send anything.
 
 ## Automation
 

@@ -26,7 +26,7 @@ from . import config
 
 COMMUNITY = config.REPO_ROOT / "content" / "community"
 FIELDS = ["scientific_name", "stage", "observer", "license", "page", "url", "path", "source", "issue"]
-STAGES = {"seedling", "leaves", "flower", "fruit", "closeup", "bark", "field"}
+STAGES = {"seedling", "leaves", "leaf_top", "leaf_underside", "flower", "fruit", "closeup", "bark", "stem", "gills", "cap", "field", "habitat", "unspecified"}
 MAX_SIDE = 2048
 
 _FIELD = re.compile(r"^\s*\**\s*(species|region|credit|licen[cs]e)\s*\**\s*:\s*\**\s*(.+?)\s*$", re.I | re.M)
@@ -79,9 +79,13 @@ def _from_issue_form(body: str) -> str:
 
 
 def stage_from_name(name: str) -> str:
-    """The app names files ``Genus_species__stage__n.jpg``; anything else counts as a general field photo."""
+    """The app names files ``Genus_species__stage__n.jpg``; anything else stays untagged."""
+    from .photo_parts import normalize_part, stage_from_text
+
     parts = (name or "").lower().split("__")
-    return parts[1] if len(parts) >= 2 and parts[1] in STAGES else "field"
+    if len(parts) >= 2 and parts[1] in STAGES:
+        return normalize_part(parts[1])
+    return stage_from_text(name) or "unspecified"
 
 
 def clean_credit(s: str) -> str:

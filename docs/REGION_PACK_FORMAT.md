@@ -62,11 +62,13 @@ CREATE TABLE photo (
   observer    TEXT,
   license     TEXT NOT NULL,        -- shown under the photo, as CC licences require
   url         TEXT NOT NULL,
-  stage       TEXT NOT NULL DEFAULT 'unspecified'  -- seedling, leaves, flower, fruit, closeup, field, specimen
+  stage       TEXT NOT NULL DEFAULT 'unspecified'  -- part/view: flower, fruit, leaves, leaf_underside, stem, bark, gills, cap, closeup, seedling, field (whole plant/mushroom), habitat; unspecified if unknown; specimen/related/example for non-living or borrowed photos
 );
 ```
 
 Packs without a `photo` table still load; the app shows a leaf icon instead of a thumbnail.
+
+Photos are stored in close-to-far order (`rank` 0 is the cover). Plants go flower/bud, fruit/seed, leaf (top, then underside), stem/bark, whole plant, habitat. Fungi go gills/pores, cap close-up, stem, whole mushroom, habitat. Untagged photos are last. The cover stays as it was unless a flower or close-up is present. The app applies the same order when showing an older pack.
 
 ## `meta` keys
 

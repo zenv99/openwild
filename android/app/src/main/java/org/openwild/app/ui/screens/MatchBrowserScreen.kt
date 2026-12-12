@@ -50,6 +50,8 @@ import kotlinx.coroutines.launch
 import org.openwild.app.R
 import org.openwild.app.ui.ReportSender
 import org.openwild.app.ui.rememberReportSender
+import org.openwild.app.ui.rememberSightingSender
+import org.openwild.app.ui.sightingFields
 import org.openwild.app.core.Tier
 import org.openwild.app.data.ReviewStore
 import org.openwild.app.ui.AppViewModel
@@ -80,6 +82,16 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
     val pages = cands.size + 1 // last page: "Not in the list? Search"
     val pager = rememberPagerState(initialPage = start.coerceIn(0, pages - 1)) { pages }
     var saved by remember { mutableStateOf<ReviewStore.Correction?>(null) }
+    val sightings = rememberSightingSender()
+    fun sendSighting() {
+        sightings.send(
+            org.openwild.app.ui.SightingSender.Request(
+                regionId = pack.regionId,
+                fields = sightingFields(res, pack.species.scientificNames, pack.version, state.modelId),
+                photos = state.photos,
+            )
+        )
+    }
     val chips = androidx.compose.foundation.lazy.rememberLazyListState()
     // The selected match always sits first on the left, fully visible.
     androidx.compose.runtime.LaunchedEffect(pager.currentPage) { chips.animateScrollToItem(pager.currentPage) }
@@ -181,13 +193,17 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
                     }
                 }
             } else {
-                SearchAllSpecies(vm) { i -> saved = vm.recordCorrection(i, 0) }
+                SearchAllSpecies(
+                    vm,
+                    onPick = { i -> saved = vm.recordCorrection(i, 0) },
+                    onNoneMatch = { sendSighting() },
+                )
             }
         }
 
         // Fixed controls, always in the same place.
         Row(
-            Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             OutlinedButton(onClick = { go(pager.currentPage - 1) }, enabled = pager.currentPage > 0) {
@@ -208,12 +224,18 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
                 Text(stringResource(R.string.matches_next_short) + " ›")
             }
         }
+        if (pager.currentPage < cands.size) {
+            TextButton(
+                onClick = { sendSighting() },
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+            ) { Text(stringResource(R.string.sighting_none_match)) }
+        }
     }
 }
 
 /** Last page: not among the matches? Find it by name among every species in the region. */
 @Composable
-private fun SearchAllSpecies(vm: AppViewModel, onPick: (Int) -> Unit) {
+private fun SearchAllSpecies(vm: AppViewModel, onPick: (Int) -> Unit, onNoneMatch: () -> Unit) {
     val pack = vm.pack ?: return
     val sp = pack.species
     var q by remember { mutableStateOf("") }
@@ -226,6 +248,9 @@ private fun SearchAllSpecies(vm: AppViewModel, onPick: (Int) -> Unit) {
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.matches_not_listed), style = MaterialTheme.typography.titleMedium)
+        TextButton(onClick = onNoneMatch, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.sighting_none_match))
+        }
         OutlinedTextField(
             value = q, onValueChange = { q = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
             leadingIcon = { Icon(Icons.Filled.Search, null) },

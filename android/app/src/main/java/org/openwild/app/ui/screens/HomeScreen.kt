@@ -2,7 +2,6 @@ package org.openwild.app.ui.screens
 
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.Button
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.RadioButton
 import org.openwild.app.ui.PhotoWanted
 import androidx.compose.material.icons.filled.PhotoCamera
@@ -71,6 +70,7 @@ import org.openwild.app.ui.PlantNetToggle
 import org.openwild.app.ui.Footer
 import org.openwild.app.ui.Pill
 import org.openwild.app.ui.Screen
+import org.openwild.app.ui.TransferProgressBar
 import org.openwild.app.ui.UiState
 import org.openwild.app.ui.WarningBox
 import org.openwild.app.ui.theme.Danger
@@ -176,8 +176,7 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         if (pct != null) {
-                            Text(stringResource(R.string.status_downloading_named, offer.name, (pct * 100).toInt()), style = MaterialTheme.typography.bodySmall)
-                            LinearProgressIndicator(progress = { pct }, modifier = Modifier.fillMaxWidth())
+                            TransferProgressBar(pct)
                         } else {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Button(onClick = { vm.download(offer) }) {
@@ -437,7 +436,7 @@ private fun BrainCard(state: UiState, vm: AppViewModel, onRemoveDownload: () -> 
                 val bioclip = id == org.openwild.app.core.BrainList.BIOCLIP
                 val selected = if (bioclip) bioclipOn else !bioclipOn
                 val status = when {
-                    bioclip && downloading -> stringResource(R.string.brain_status_downloading, ((u.progress ?: 0f) * 100).toInt())
+                    bioclip && downloading -> ""
                     bioclip && u.modelInstalled && u.boostInstalled -> stringResource(R.string.brain_status_installed)
                     bioclip -> stringResource(R.string.brain_status_download)
                     else -> stringResource(R.string.brain_status_installed)
@@ -452,9 +451,7 @@ private fun BrainCard(state: UiState, vm: AppViewModel, onRemoveDownload: () -> 
                     onClick = { if (bioclip) vm.selectBioclip() else vm.selectStandardBrain() },
                 )
             }
-            if (downloading) {
-                LinearProgressIndicator(progress = { u.progress ?: 0f }, modifier = Modifier.fillMaxWidth())
-            }
+            u.progress?.let { TransferProgressBar(it) }
             if (u.error != null) {
                 Text(stringResource(R.string.brain_download_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }

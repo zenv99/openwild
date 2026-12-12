@@ -6,6 +6,8 @@ import org.openwild.app.BuildConfig
 import org.openwild.app.ml.Embedder
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
@@ -166,10 +168,14 @@ class PackManager(private val context: Context) {
      * Copy one bundled pack into app storage. Called only after the user chooses that region
      * (or taps update). Does not run on launch.
      */
-    fun installBundled(regionId: String): Boolean {
+    fun installBundled(regionId: String, onProgress: (TransferProgress) -> Unit = {}): Boolean {
         val entry = bundledCatalog().firstOrNull { it.regionId == regionId && it.complete } ?: return false
         val tmp = File(dir, "${entry.regionId}.bundled")
-        context.assets.open("packs/${entry.fileName}").use { input -> tmp.outputStream().use { input.copyTo(it) } }
+        val assetPath = "packs/${entry.fileName}"
+        val total = runCatching { context.assets.openFd(assetPath).use { it.length } }.getOrDefault(0L).coerceAtLeast(0L)
+        context.assets.open(assetPath).use { input ->
+            tmp.outputStream().use { out -> copyWithProgress(input, out, total, installing = true, onProgress = onProgress) }
+        }
         val meta = RegionPack.readMeta(tmp)
         if (meta?.get("region_id") != regionId) {
             tmp.delete()
@@ -243,25 +249,17 @@ class PackManager(private val context: Context) {
     }
 
     /** Download, verify checksum and model compatibility, then atomically install. */
-    fun download(pack: RemotePack, onProgress: (Float) -> Unit) {
+    fun download(pack: RemotePack, onProgress: (TransferProgress) -> Unit) {
         if (!BuildConfig.ALLOW_NETWORK) throw IOException("Network disabled in this build")
         val tmp = File(dir, "${pack.regionId}.download")
         val digest = MessageDigest.getInstance("SHA-256")
+        onProgress(TransferProgress(0, pack.size))
         val conn = open(pack.url)
         try {
             val total = if (conn.contentLengthLong > 0) conn.contentLengthLong else pack.size
             conn.inputStream.use { input ->
                 tmp.outputStream().use { out ->
-                    val buf = ByteArray(1 shl 16)
-                    var done = 0L
-                    while (true) {
-                        val n = input.read(buf)
-                        if (n < 0) break
-                        out.write(buf, 0, n)
-                        digest.update(buf, 0, n)
-                        done += n
-                        if (total > 0) onProgress((done.toDouble() / total).toFloat().coerceIn(0f, 1f))
-                    }
+                    copyWithProgress(input, out, total, digest, onProgress = onProgress)
                 }
             }
         } finally {
@@ -314,25 +312,17 @@ class PackManager(private val context: Context) {
     }
 
     /** Download a file from GitHub, verify its SHA-256, then move it into place. */
-    fun downloadVerified(url: String, sha256: String, size: Long, dest: File, onProgress: (Float) -> Unit) {
+    fun downloadVerified(url: String, sha256: String, size: Long, dest: File, onProgress: (TransferProgress) -> Unit) {
         if (!BuildConfig.ALLOW_NETWORK) throw IOException("Network disabled in this build")
         val tmp = File(dest.parentFile, dest.name + ".download")
         val digest = MessageDigest.getInstance("SHA-256")
+        onProgress(TransferProgress(0, size))
         val conn = open(url)
         try {
             val total = if (conn.contentLengthLong > 0) conn.contentLengthLong else size
             conn.inputStream.use { input ->
                 tmp.outputStream().use { out ->
-                    val buf = ByteArray(1 shl 16)
-                    var done = 0L
-                    while (true) {
-                        val n = input.read(buf)
-                        if (n < 0) break
-                        out.write(buf, 0, n)
-                        digest.update(buf, 0, n)
-                        done += n
-                        if (total > 0) onProgress((done.toDouble() / total).toFloat().coerceIn(0f, 1f))
-                    }
+                    copyWithProgress(input, out, total, digest, onProgress = onProgress)
                 }
             }
         } finally {
@@ -359,6 +349,38 @@ class PackManager(private val context: Context) {
         fileFor(regionId).delete()
         if (activeRegionId == regionId) activeRegionId = null
         if (hasEnabledPreference()) setEnabledRegions(enabledRegionIds() - regionId)
+    }
+
+
+    /** Copy [input] to [output], reporting bytes even when [total] is 0 (unknown size). */
+    private fun copyWithProgress(
+        input: InputStream,
+        output: OutputStream,
+        total: Long,
+        digest: MessageDigest? = null,
+        installing: Boolean = false,
+        onProgress: (TransferProgress) -> Unit,
+    ): Long {
+        val buf = ByteArray(1 shl 16)
+        var done = 0L
+        var lastDone = 0L
+        var lastTick = 0L
+        onProgress(TransferProgress(0, total, installing))
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) break
+            output.write(buf, 0, n)
+            digest?.update(buf, 0, n)
+            done += n
+            val now = System.nanoTime()
+            if (done - lastDone >= 256 * 1024 || now - lastTick >= 200_000_000L) {
+                lastDone = done
+                lastTick = now
+                onProgress(TransferProgress(done, total, installing))
+            }
+        }
+        onProgress(TransferProgress(done, total, installing))
+        return done
     }
 
     private fun checkHost(u: URL) {

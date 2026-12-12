@@ -23,8 +23,9 @@ from pathlib import Path
 
 from . import config
 from .http import USER_AGENT, get_json
+from .photo_parts import normalize_part
 
-LIVING = {"field", "flower", "fruit", "leaves", "closeup", "seedling", "bark"}
+LIVING = {"field", "flower", "fruit", "leaves", "leaf_top", "leaf_underside", "closeup", "seedling", "bark", "stem", "gills", "cap", "habitat", "unspecified"}
 # Shown in the app, but not a photo of this species (or not a living plant).
 # "example" is a labeled photo of a representative species on a genus or family warning.
 NOT_LIVING = {"specimen", "related", "exact_specimen", "example"}
@@ -170,7 +171,7 @@ def _candidate(name: str, url: str, license_: str, observer: str, page: str, sta
         "license": license_,
         "observer": (observer or "")[:200],
         "page": page or url,
-        "stage": stage if stage in LIVING or stage == "exact_specimen" else "field",
+        "stage": stage if stage == "exact_specimen" else (stage if stage in LIVING else normalize_part(stage)),
         "source": source,
     }
 

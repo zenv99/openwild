@@ -1,12 +1,12 @@
 {
- "photos_tested": 24629,
- "species_tested": 5419,
- "species_total": 6210,
+ "photos_tested": 26039,
+ "species_tested": 5855,
+ "species_total": 6827,
  "top_k": {
-  "top1": 0.3687,
-  "top3": 0.493,
-  "top5": 0.5437,
-  "top10": 0.6075
+  "top1": 0.3588,
+  "top3": 0.4809,
+  "top5": 0.5319,
+  "top10": 0.5961
  },
  "median_rank": 4.0,
  "most_confused": [
@@ -26,6 +26,11 @@
    "times": 6
   },
   {
+   "true": "Aeschynanthus hians",
+   "shown_first": "Aeschynanthus tricolor",
+   "times": 6
+  },
+  {
    "true": "Phymatosorus membranifolius",
    "shown_first": "Microsorum membranifolium",
    "times": 6
@@ -33,11 +38,6 @@
   {
    "true": "Pneumatopteris callosa",
    "shown_first": "Thelypteris callosa",
-   "times": 6
-  },
-  {
-   "true": "Sonneratia griffithii",
-   "shown_first": "Sonneratia alba",
    "times": 6
   },
   {
@@ -51,16 +51,6 @@
    "times": 5
   },
   {
-   "true": "Cymbidium aloifolium",
-   "shown_first": "Cymbidium bicolor",
-   "times": 5
-  },
-  {
-   "true": "Favolaschia calocera",
-   "shown_first": "Favolaschia claudopus",
-   "times": 5
-  },
-  {
    "true": "Camphora parthenoxylon",
    "shown_first": "Cinnamomum parthenoxylon",
    "times": 5
@@ -71,14 +61,29 @@
    "times": 5
   },
   {
-   "true": "Aeschynanthus hians",
-   "shown_first": "Aeschynanthus tricolor",
-   "times": 5
-  },
-  {
    "true": "Licuala grandis",
    "shown_first": "Licuala peltata",
    "times": 5
+  },
+  {
+   "true": "Sonneratia griffithii",
+   "shown_first": "Sonneratia alba",
+   "times": 5
+  },
+  {
+   "true": "Cymbidium aloifolium",
+   "shown_first": "Cymbidium bicolor",
+   "times": 4
+  },
+  {
+   "true": "Favolaschia calocera",
+   "shown_first": "Favolaschia claudopus",
+   "times": 4
+  },
+  {
+   "true": "Fagraea auriculata",
+   "shown_first": "Fagraea imperialis",
+   "times": 4
   },
   {
    "true": "Ficus fistulosa",
@@ -91,13 +96,28 @@
    "times": 4
   },
   {
-   "true": "Solanum nigrum",
-   "shown_first": "Lycianthes denticulata",
+   "true": "Asplenium musifolium",
+   "shown_first": "Asplenium nidus",
    "times": 4
   },
   {
-   "true": "Asplenium musifolium",
-   "shown_first": "Asplenium nidus",
+   "true": "Phyllanthus obscurus",
+   "shown_first": "Glochidion obscurum",
+   "times": 4
+  },
+  {
+   "true": "Glochidion obscurum",
+   "shown_first": "Phyllanthus obscurus",
+   "times": 4
+  },
+  {
+   "true": "Mitrephora teysmannii",
+   "shown_first": "Mitrephora maingayi",
+   "times": 4
+  },
+  {
+   "true": "Fagraea imperialis",
+   "shown_first": "Fagraea auriculata",
    "times": 4
   },
   {
@@ -106,8 +126,13 @@
    "times": 3
   },
   {
+   "true": "Medinilla speciosa",
+   "shown_first": "Medinilla eximia",
+   "times": 3
+  },
+  {
    "true": "Sonneratia caseolaris",
-   "shown_first": "Sonneratia griffithii",
+   "shown_first": "Sonneratia alba",
    "times": 3
   },
   {
@@ -156,18 +181,23 @@
    "times": 3
   },
   {
-   "true": "Dacryodes rugosa",
-   "shown_first": "Dacryodes rostrata",
-   "times": 3
-  },
-  {
-   "true": "Lobaria isidiophora",
-   "shown_first": "Lobaria spathulata",
+   "true": "Ficus binnendijkii",
+   "shown_first": "Ficus binnendykii",
    "times": 3
   },
   {
    "true": "Trametes hirsuta",
    "shown_first": "Trametes lactinea",
+   "times": 3
+  },
+  {
+   "true": "Hypericum taihezanense",
+   "shown_first": "Hypericum japonicum",
+   "times": 3
+  },
+  {
+   "true": "Mitrephora maingayi",
+   "shown_first": "Mitrephora teysmannii",
    "times": 3
   },
   {
@@ -178,36 +208,6 @@
   {
    "true": "Asplenium nidus",
    "shown_first": "Asplenium musifolium",
-   "times": 3
-  },
-  {
-   "true": "Gnetum cuspidatum",
-   "shown_first": "Gnetum gnemonoides",
-   "times": 3
-  },
-  {
-   "true": "Bruguiera gymnorhiza",
-   "shown_first": "Bruguiera sexangula",
-   "times": 3
-  },
-  {
-   "true": "Amorphophallus brachyphyllus",
-   "shown_first": "Amorphophallus julaihii",
-   "times": 3
-  },
-  {
-   "true": "Tacca integrifolia",
-   "shown_first": "Tacca cristata",
-   "times": 3
-  },
-  {
-   "true": "Portulaca quadrifida",
-   "shown_first": "Portulaca oleracea",
-   "times": 3
-  },
-  {
-   "true": "Blumea sinuata",
-   "shown_first": "Blumea sessiliflora",
    "times": 3
   }
  ],
@@ -228,12 +228,17 @@
    "top1": 0.0
   },
   {
-   "species": "Averrhoa carambola",
+   "species": "Cyperus cyperoides",
    "photos": 9,
    "top1": 0.0
   },
   {
-   "species": "Thysanolaena latifolia",
+   "species": "Citrus medica",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Averrhoa carambola",
    "photos": 9,
    "top1": 0.0
   },
@@ -298,6 +303,16 @@
    "top1": 0.0
   },
   {
+   "species": "Cinnamomum verum",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Rubia cordifolia",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
    "species": "Persicaria posumbu",
    "photos": 8,
    "top1": 0.0
@@ -314,6 +329,11 @@
   },
   {
    "species": "Diospyros maritima",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Albizia procera",
    "photos": 8,
    "top1": 0.0
   },
@@ -388,27 +408,7 @@
    "top1": 0.0
   },
   {
-   "species": "Ricinus communis",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Dendrolobium umbellatum",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Tectona grandis",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Trema orientale",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Syzygium malaccense",
+   "species": "Lepisanthes tetraphylla",
    "photos": 7,
    "top1": 0.0
   }

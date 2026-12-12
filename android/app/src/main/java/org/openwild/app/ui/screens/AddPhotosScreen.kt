@@ -71,7 +71,8 @@ import org.openwild.app.ui.PhotoWanted
 import org.openwild.app.ui.ScrollColumn
 import org.openwild.app.ui.stageLabel
 
-private val ContributeStages = listOf("closeup", "leaves", "flower", "fruit", "bark", "seedling", "field")
+private val ContributePlantStages = listOf("flower", "fruit", "leaves", "leaf_underside", "bark", "stem", "seedling", "field", "habitat")
+private val ContributeFungusStages = listOf("gills", "cap", "stem", "field", "habitat")
 private const val MAX_PHOTOS = 20
 
 /**
@@ -84,6 +85,8 @@ private const val MAX_PHOTOS = 20
 fun AddPhotosScreen(index: Int, vm: AppViewModel, initialStage: String? = null) {
     val pack = vm.pack ?: return
     val sp = pack.species
+    val fungus = sp.isFungus[index]
+    val contributeStages = if (fungus) ContributeFungusStages else ContributePlantStages
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val prefs = remember { context.getSharedPreferences("contribute", Context.MODE_PRIVATE) }
@@ -130,7 +133,7 @@ fun AddPhotosScreen(index: Int, vm: AppViewModel, initialStage: String? = null) 
             Text(stringResource(R.string.contrib_tips), style = MaterialTheme.typography.bodySmall)
             if (gaps.isNotEmpty()) {
                 Text(
-                    stringResource(R.string.contrib_needed, gaps.map { stageLabel(it) }.joinToString(", ")),
+                    stringResource(R.string.contrib_needed, gaps.map { stageLabel(it, fungus) }.joinToString(", ")),
                     style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = PhotoWanted,
                 )
             }
@@ -138,11 +141,11 @@ fun AddPhotosScreen(index: Int, vm: AppViewModel, initialStage: String? = null) 
 
         Text(stringResource(R.string.contrib_stage_prompt), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            ContributeStages.forEach { s ->
+            contributeStages.forEach { s ->
                 val n = staged.count { it.stage == s }
                 FilterChip(
                     selected = stage == s, onClick = { stage = s },
-                    label = { Text(stageLabel(s) + if (n > 0) " · $n" else if (s in gaps) " ★" else "") },
+                    label = { Text(stageLabel(s, fungus) + if (n > 0) " · $n" else if (s in gaps) " ★" else "") },
                 )
             }
         }
@@ -174,7 +177,7 @@ fun AddPhotosScreen(index: Int, vm: AppViewModel, initialStage: String? = null) 
                     Box {
                         StagedThumb(context, p.uri)
                         Text(
-                            stageLabel(p.stage), color = Color.White, style = MaterialTheme.typography.labelSmall,
+                            stageLabel(p.stage, fungus), color = Color.White, style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.align(Alignment.BottomStart).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 4.dp),
                         )
                         IconButton(onClick = { staged.removeAt(k) }, modifier = Modifier.align(Alignment.TopEnd).size(28.dp)) {

@@ -288,7 +288,7 @@ def add_display_photos(pack: Path, rows: list[dict], embeddings) -> dict:
             continue
         cur = con.execute(
             "INSERT INTO photo (species_id, rank, thumb, image, observer, license, url, stage) VALUES (?,?,?,?,?,?,?,?)",
-            (sid, 0, enc[0], enc[1], (row.get("observer") or "")[:200], lic, page, row.get("stage") or "field"),
+            (sid, 0, enc[0], enc[1], (row.get("observer") or "")[:200], lic, page, row.get("stage") or "unspecified"),
         )
         new_ids.add(cur.lastrowid)
         touched.add(sid)
@@ -316,15 +316,11 @@ def add_display_photos(pack: Path, rows: list[dict], embeddings) -> dict:
             )
             proto_n[sid] = proto_n.get(sid, 0) + 1
             fingerprinted += 1
-    # New living photos lead the gallery. Pressed specimens and photos of a relative stay after them.
-    borrowed = {"specimen", "related", "exact_specimen"}
+    # Close-detail first, untagged last. A flower or close-up becomes the cover; borrowed photos stay last.
+    from .pack import rerank_species_photos
+
     for sid in touched:
-        have = con.execute("SELECT id, stage FROM photo WHERE species_id = ?", (sid,)).fetchall()
-        lead = [pid for pid, stage in have if stage not in borrowed]
-        tail = [pid for pid, stage in have if stage in borrowed]
-        lead.sort(key=lambda pid: (0 if pid in new_ids else 1, pid))
-        for rank, pid in enumerate(lead + tail):
-            con.execute("UPDATE photo SET rank = ? WHERE id = ?", (rank, pid))
+        rerank_species_photos(con, sid)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     version = datetime.now(timezone.utc).strftime("%Y%m%d%H")
     previous = con.execute("SELECT value FROM meta WHERE key = 'pack_version'").fetchone()

@@ -7,12 +7,24 @@ plugins {
 // Project links and settings. Override any with -P<name>=... when building.
 val repoUrl: String = (findProperty("repoUrl") as String?) ?: "https://github.com/zenv99/openwild"
 val packIndexUrl: String = (findProperty("packIndexUrl") as String?) ?: "$repoUrl/releases/download/packs/index.json"
-// Bitcoin Lightning address for tips.
-val lightningAddress: String = (findProperty("lightningAddress") as String?) ?: "zenv9@cake.cash"
 // App feedback inbox. Empty = feedback goes to GitHub issues.
 val feedbackEmail: String = (findProperty("feedbackEmail") as String?) ?: ""
 // Google Play restricts in-app donation links; build Play releases with -PshowDonations=false.
 val showDonations: Boolean = ((findProperty("showDonations") as String?) ?: "true").toBoolean()
+
+// Private release key, supplied by CI from GitHub secrets (never committed).
+// Debug builds use the default Android debug key. A release task that needs
+// signing fails if the private key is missing (no fallback). CI pull requests
+// can package an unsigned release with -PunsignedRelease=true.
+val releaseStorePath = System.getenv("OW_KEYSTORE")?.takeIf { it.isNotBlank() && file(it).exists() }
+val releaseStorePassword = System.getenv("OW_STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+val releaseKeyAlias = System.getenv("OW_KEY_ALIAS")?.takeIf { it.isNotBlank() }
+val releaseKeyPassword = System.getenv("OW_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+val hasReleaseSigning = releaseStorePath != null &&
+    releaseStorePassword != null &&
+    releaseKeyAlias != null &&
+    releaseKeyPassword != null
+val allowUnsignedRelease = (findProperty("unsignedRelease") as String?) == "true"
 
 android {
     namespace = "org.openwild.app"
@@ -31,52 +43,36 @@ android {
         versionName = if (!releaseName.isNullOrBlank()) releaseName else "1.0.0-dev"
         buildConfigField("String", "PACK_INDEX_URL", "\"$packIndexUrl\"")
         buildConfigField("String", "REPO_URL", "\"$repoUrl\"")
-        buildConfigField("String", "LIGHTNING_ADDRESS", "\"$lightningAddress\"")
         buildConfigField("String", "FEEDBACK_EMAIL", "\"$feedbackEmail\"")
         buildConfigField("boolean", "SHOW_DONATIONS", "$showDonations")
         // The app has no INTERNET permission; keep network code paths switched off too.
         buildConfigField("boolean", "ALLOW_NETWORK", "true")
         // Photo inbox: users can send their plant photos (after a permission screen) to a private repo,
-        // where a bot checks them. The key only allows writing files to that one repo. Empty = feature off,
-        // and the app falls back to the GitHub upload form.
-        val inboxRepo = (findProperty("inboxRepo") as String?) ?: "zenv99/openwild-inbox"
-        val inboxToken = System.getenv("OW_INBOX_TOKEN") ?: ""
-        buildConfigField("String", "INBOX_REPO", "\"$inboxRepo\"")
-        buildConfigField("String", "INBOX_TOKEN", "\"$inboxToken\"")
-        // Optional Pl@ntNet key for a private build. Empty in source and in CI.
-        // A key typed in the app replaces this. Never commit a real key.
-        val plantnetKey = (System.getenv("OW_PLANTNET_API_KEY") ?: (findProperty("plantnetApiKey") as String?) ?: "")
-            .replace(Regex("[^A-Za-z0-9-]"), "")
-        buildConfigField("String", "PLANTNET_API_KEY", "\"$plantnetKey\"")
+        // where a bot checks them. Uploads go through the OpenWild relay (relay/), which holds the only
+        // credential; the APK carries no key. Release builds send; debug builds only with -PinboxDebug=true.
+        buildConfigField("boolean", "INBOX_ENABLED", "true")
+        // No Pl@ntNet key lives in the app: the OpenWild relay (relay/) holds it as a Worker secret.
     }
 
-    signingConfigs {
-        // Shared debug key committed to the repo so every CI build can be installed over the last one.
-        // NOT for Play Store releases — create a private release key for that.
-        getByName("debug") {
-            storeFile = file("openwild-dev.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-    }
-
-    // Private release key, supplied by CI from GitHub secrets (never committed). Without it (forks,
-    // local builds) the release APK falls back to the public dev key and cannot update an official install.
-    val releaseStore = System.getenv("OW_KEYSTORE")?.takeIf { file(it).exists() }
-    if (releaseStore != null) {
+    if (hasReleaseSigning) {
         signingConfigs.create("release") {
-            storeFile = file(releaseStore)
-            storePassword = System.getenv("OW_STORE_PASSWORD")
-            keyAlias = System.getenv("OW_KEY_ALIAS")
-            keyPassword = System.getenv("OW_KEY_PASSWORD")
+            storeFile = file(releaseStorePath!!)
+            storePassword = releaseStorePassword!!
+            keyAlias = releaseKeyAlias!!
+            keyPassword = releaseKeyPassword!!
         }
     }
 
     buildTypes {
+        debug {
+            val inboxDebug = (findProperty("inboxDebug") as String?) == "true"
+            buildConfigField("boolean", "INBOX_ENABLED", "$inboxDebug")
+        }
         release {
-            // Not debuggable, shrunk and obfuscated. Signed with the private release key when CI has it.
-            signingConfig = signingConfigs.getByName(if (releaseStore != null) "release" else "debug")
+            // Not debuggable, shrunk and obfuscated. Signed only with the private release key.
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
@@ -114,6 +110,25 @@ dependencies {
     implementation(libs.androidx.exifinterface)
     implementation(libs.litert)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.zxing)
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation(libs.junit)
+}
+
+gradle.taskGraph.whenReady {
+    val needsSignedRelease = allTasks.any { task ->
+        val n = task.name
+        n == "assembleRelease" ||
+            n == "bundleRelease" ||
+            n.startsWith("signRelease") ||
+            n == "packageReleaseBundle"
+    }
+    if (needsSignedRelease && !hasReleaseSigning && !allowUnsignedRelease) {
+        throw GradleException(
+            "Release signing requires OW_KEYSTORE, OW_STORE_PASSWORD, OW_KEY_ALIAS, and OW_KEY_PASSWORD. " +
+                "These come from CI secrets and are never committed. " +
+                "Debug builds use the default Android debug key. " +
+                "For an unsigned release APK (CI checks), pass -PunsignedRelease=true."
+        )
+    }
 }

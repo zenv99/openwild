@@ -806,6 +806,8 @@ def main(argv=None):
             except Exception:  # noqa: BLE001
                 result["reject"].append({"folder": rel, "reason": "unreadable report"})
                 continue
+            if str(rep.get("kind") or "") == "sighting":
+                continue
             if rep.get("region") != region:
                 result["reject"].append({"folder": rel, "reason": "unknown region"})
                 continue
@@ -881,6 +883,91 @@ def main(argv=None):
     sp.add_argument("--out", required=True)
     sp.add_argument("--only", default=None, help="one report folder, relative to --inbox")
     sp.add_argument("--approve", action="store_true", help="a maintainer confirmed this report")
+
+    def cmd_inbox_sightings(a):
+        """Read unmatched sighting reports, try identification, and write a review queue.
+
+        Candidates are never added to region packs from this command.
+        """
+        import datetime as _dt
+        import json as _j
+        import shutil
+        import tempfile
+
+        import numpy as np
+
+        from . import inbox as ib
+        from .commercial_photos import looks_like_sheet
+        from .freemodel import embed_tflite
+
+        model = config.ANDROID_ASSETS / "embedder.tflite"
+        tmp = Path(tempfile.mkdtemp())
+
+        def embed(blobs):
+            paths = []
+            for k, b in enumerate(blobs):
+                p = tmp / f"q{k}.jpg"
+                p.write_bytes(b)
+                paths.append(p)
+            v = embed_tflite(paths, model).astype(np.float32)
+            return v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-8)
+
+        def is_sheet(b):
+            p = tmp / "s.jpg"
+            p.write_bytes(b)
+            return looks_like_sheet(p)
+
+        today = _dt.date.today().isoformat()
+        libs = {}
+        result = {"review": [], "skipped": []}
+        root = Path(a.inbox)
+        only = (getattr(a, "only", None) or "").strip("/")
+        queued = 0
+        for folder in ib.sighting_folders(root):
+            rel = str(folder.relative_to(root))
+            if only and rel != only:
+                continue
+            if len(folder.parts) < 4:
+                continue
+            region = folder.parts[-3]
+            try:
+                rep, images = ib.read_sighting(folder)
+            except Exception:  # noqa: BLE001
+                result["skipped"].append({"folder": rel, "reason": "unreadable sighting"})
+                continue
+            if rep.get("region") not in (None, "", region):
+                result["skipped"].append({"folder": rel, "reason": "region mismatch"})
+                continue
+            pack = Path(a.packs) / f"{region}.owpack"
+            guesses, reason, detail = [], "sighting queued for review", {}
+            if images and pack.exists() and model.exists():
+                if region not in libs:
+                    libs[region] = ib.load_library(pack)
+                g = ib.guess_sighting(images, libs[region], embed, is_sheet)
+                guesses, reason, detail = g["guesses"], g["reason"], g.get("detail") or {}
+            elif not images:
+                reason = "no photos in the sighting"
+            elif not pack.exists() or not model.exists():
+                reason = "queued without a new identification (pack or model missing)"
+            row = ib.sighting_queue_row(rep, region, rel, today, guesses, reason)
+            added = ib.save_sighting_queue(region, [row])
+            queued += added
+            entry = {
+                "folder": rel, "region": region, "sighting_id": rep.get("sighting_id") or "",
+                "photos": len(images), "guesses": guesses, "reason": reason,
+                "status": "review", "added": added, "detail": detail,
+            }
+            result["review"].append(entry)
+            print(f"SIGHTING review {region} {rep.get('sighting_id') or folder.name}: {reason}", flush=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+        _j.dump(result, open(a.out, "w"), indent=1)
+        print(f"SIGHTINGS review {len(result['review'])}, queued {queued}, skipped {len(result['skipped'])}")
+
+    sp = add("inbox-sightings", cmd_inbox_sightings, "read unmatched sightings, try identification, write a review queue (does not publish)")
+    sp.add_argument("--inbox", required=True)
+    sp.add_argument("--packs", required=True)
+    sp.add_argument("--out", required=True)
+    sp.add_argument("--only", default=None, help="one sighting folder, relative to --inbox")
 
     def cmd_inbox_feedback(a):
         """Weekly: file votes and reviews sent from the app, work out which photos people say are wrong."""

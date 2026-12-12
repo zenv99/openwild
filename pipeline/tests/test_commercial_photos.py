@@ -13,7 +13,7 @@ def test_stage_labels_come_from_words_not_guesses():
     assert stage_from_text("seeds of coconut") == "fruit"
     assert stage_from_text("mature leaves") == "leaves"
     assert stage_from_text("flowering branch") == "flower"
-    assert stage_from_text("bark close-up") == "closeup"
+    assert stage_from_text("bark close-up") == "bark"
     assert stage_from_text("a nice picture") is None
     assert stage_from_category("Category:Coconuts", "Cocos nucifera") is None
     assert stage_from_category("Category:Cocos nucifera (flowers)", "Cocos nucifera") == "flower"
@@ -145,14 +145,14 @@ def test_three_per_stage_round_robin(tmp_path, monkeypatch):
              for st in ("flower", "fruit", "leaves", "field") for i in range(5)]
     got = cp._take(cands, tmp_path, "Musa acuminata")
     stages = [g["stage"] for g in got]
-    assert stages[:4] == ["leaves", "flower", "fruit", "field"]          # first photos show different stages
+    assert stages[:4] == ["flower", "fruit", "leaves", "field"]          # close-to-far, still one of each first
     assert all(stages.count(s) == 3 for s in ("flower", "fruit", "leaves", "field"))
 
 
-def test_no_evidence_of_flowering_is_leaves():
+def test_no_evidence_of_flowering_is_untagged():
     from openwild_pipeline.commercial_photos import stage_from_text
 
-    assert stage_from_text("no evidence of flowering") == "leaves"
+    assert stage_from_text("no evidence of flowering") is None
     assert stage_from_text("flowering") == "flower"
     assert stage_from_text("fruiting") == "fruit"
 
