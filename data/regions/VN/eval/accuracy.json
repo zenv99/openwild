@@ -1,12 +1,12 @@
 {
- "photos_tested": 28224,
- "species_tested": 5650,
- "species_total": 6226,
+ "photos_tested": 32294,
+ "species_tested": 6735,
+ "species_total": 7682,
  "top_k": {
-  "top1": 0.3741,
-  "top3": 0.4913,
-  "top5": 0.5385,
-  "top10": 0.6051
+  "top1": 0.3686,
+  "top3": 0.4859,
+  "top5": 0.5324,
+  "top10": 0.5961
  },
  "median_rank": 4.0,
  "most_confused": [
@@ -91,6 +91,11 @@
    "times": 6
   },
   {
+   "true": "Pauldopia ghorta",
+   "shown_first": "Pauldopia ghonta",
+   "times": 6
+  },
+  {
    "true": "Phymatosorus membranifolius",
    "shown_first": "Microsorum membranifolium",
    "times": 6
@@ -131,6 +136,11 @@
    "times": 6
   },
   {
+   "true": "Pauldopia ghonta",
+   "shown_first": "Pauldopia ghorta",
+   "times": 6
+  },
+  {
    "true": "Breynia vitis-idaea",
    "shown_first": "Phyllanthus vitis-idaea",
    "times": 5
@@ -143,6 +153,16 @@
   {
    "true": "Taxus chinensis",
    "shown_first": "Taxus calcicola",
+   "times": 5
+  },
+  {
+   "true": "Shorea wangtianshuea",
+   "shown_first": "Parashorea chinensis",
+   "times": 5
+  },
+  {
+   "true": "Coelogyne annamensis",
+   "shown_first": "Coelogyne assamica",
    "times": 5
   },
   {
@@ -186,29 +206,9 @@
    "times": 5
   },
   {
-   "true": "Stachytarpheta jamaicensis",
-   "shown_first": "Stachytarpheta urticifolia",
-   "times": 4
-  },
-  {
-   "true": "Malpighia emarginata",
-   "shown_first": "Malpighia glabra",
-   "times": 4
-  },
-  {
-   "true": "Murraya koenigii",
-   "shown_first": "Bergera koenigii",
-   "times": 4
-  },
-  {
-   "true": "Thysanolaena latifolia",
-   "shown_first": "Miscanthus floridulus",
-   "times": 3
-  },
-  {
-   "true": "Thunbergia laurifolia",
-   "shown_first": "Thunbergia erecta",
-   "times": 3
+   "true": "Coelogyne assamica",
+   "shown_first": "Coelogyne annamensis",
+   "times": 5
   }
  ],
  "hardest_species": [

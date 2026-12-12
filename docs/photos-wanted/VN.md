@@ -8,7 +8,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Cinnamomum curvifolium* | 0 |
 | *Mortierella rishikesha* | 0 |
 | *Mortierella gemmifera* | 0 |
-| *Beilschmiedia roxburghiana* | 0 |
+| Thulo Tarshing (*Beilschmiedia roxburghiana*) | 0 |
 | *Thuidium pristocalyx* | 0 |
 | *Trachypus bicolor* | 0 |
 | *Apiotrichum dehoogii* | 0 |
@@ -25,12 +25,12 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Castanopsis ferox* | 0 |
 | *Pinnatella ambigua* | 0 |
 | *Quercus langbianensis* | 0 |
-| *Calamus inermis* | 0 |
+| Rattan palm (*Calamus inermis*) | 0 |
 | *Gliocephalotrichum ohiense* | 0 |
 | *Lithocarpus silvicolarum* | 0 |
-| *Podocarpus pilgeri* | 0 |
+| Thông tre lá ngắn (*Podocarpus pilgeri*) | 0 |
 | *Rhodoleia championiae* | 0 |
-| *Lindera tonkinensis* | 0 |
+| Lòng trứng Bắc Bộ (*Lindera tonkinensis*) | 0 |
 | *Lanonia centralis* | 0 |
 | *Goniophlebium bourretii* | 0 |
 | *Calamus henryanus* | 0 |
@@ -39,7 +39,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Isopterygium albescens* | 0 |
 | *Asplenium antrophyoides* | 0 |
 | *Liparis mannii* | 0 |
-| *Pinanga annamensis* | 0 |
+| Cau chuột Trung Bộ (*Pinanga annamensis*) | 0 |
 | *Lithocarpus trachycarpus* | 0 |
 | *Cololejeunea spathulifolia* | 0 |
 | *Calamus eugenei* | 0 |
@@ -53,7 +53,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Calamus poilanei* | 0 |
 | *Pseudotaxiphyllum pohliicarpum* | 0 |
 | *Litsea balansae* | 0 |
-| *Caryodaphnopsis tonkinensis* | 0 |
+| Cà lồ bắc (*Caryodaphnopsis tonkinensis*) | 0 |
 | *Lanonia calciphila* | 0 |
 | *Russula kewzingensis* | 0 |
 | *Antrophyum spec* | 0 |
@@ -70,9 +70,9 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Lithocarpus tubulosus* | 0 |
 | *Gymnostellatospora japonica* | 0 |
 | *Thuidium plumulosum* | 0 |
-| *Desmos cochinchinensis* | 0 |
+| Dây chân chim núi (*Desmos cochinchinensis*) | 0 |
 | *Urophyllum chinense* | 0 |
-| *Callerya cinerea* | 0 |
+| Thàn mát tro (*Callerya cinerea*) | 0 |
 | *Macaranga andamanica* | 0 |
 | *Dendrobium acinaciforme* | 0 |
 | *Ulva meridionalis* | 0 |
@@ -125,7 +125,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Carex thinii* | 0 |
 | *Homaliodendron spinosum* | 0 |
 | *Pseudotrachypus wallichii* | 0 |
-| *Geostachys annamensis* | 0 |
+| Đại sa Trung Bộ (*Geostachys annamensis*) | 0 |
 | *Arachniodes tonkinensis* | 0 |
 | *Coryphopteris hirsutipes* | 0 |
 | *Litsea lancilimba* | 0 |
@@ -149,7 +149,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Ixora henryi* | 0 |
 | *Brachytome wallichii* | 0 |
 | Prosperous Music Smiling Tree (*Magnolia chapensis*) | 0 |
-| *Xylopia pierrei* | 0 |
+| Giền trắng (*Xylopia pierrei*) | 0 |
 | 狭叶泡花树 (*Meliosma angustifolia*) | 0 |
 | *Ephemeropsis tjibodensis* | 0 |
 | *Appendicula hexandra* | 0 |
@@ -191,7 +191,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Eberhardtia tonkinensis* | 0 |
 | *Adina trichotoma* | 0 |
 | *Psychotria laui* | 0 |
-| *Dischidia acuminata* | 0 |
+| Tai chuột (*Dischidia acuminata*) | 0 |
 | *Gomphandra cambodiana* | 0 |
 | *Staurogyne major* | 0 |
 | *Polystichum subacutidens* | 0 |
@@ -199,7 +199,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Machilus leptophylla* | 0 |
 | *Machilus balansae* | 0 |
 | *Liparis averyanoviana* | 0 |
-| *Castanopsis annamensis* | 0 |
+| Kha thụ Trung Bộ (*Castanopsis annamensis*) | 0 |
 | *Castanopsis chevalieri* | 0 |
 | *Calamus centralis* | 0 |
 | *Licuala dakrongensis* | 0 |
@@ -219,7 +219,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | Nua dut doan (*Amorphophallus interruptus*) | 0 |
 | *Xantolis boniana* | 0 |
 | *Tarenna lancilimba* | 0 |
-| *Aralia vietnamensis* | 0 |
+| Cuồng Việt Nam (*Aralia vietnamensis*) | 0 |
 | *Eurya quinquelocularis* | 0 |
 | *Pavieasia anamensis* | 0 |
 | *Melicope accedens* | 0 |
@@ -230,7 +230,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | 鼎湖钓樟 (*Lindera chunii*) | 0 |
 | *Actinidia fulvicoma* | 0 |
 | *Elatostema nasutum* | 0 |
-| *Pseudophegopteris pyrrhorachis* | 0 |
+| Pseudophegopteris pyrrhorhachis (*Pseudophegopteris pyrrhorachis*) | 0 |
 | *Trichocolea pluma* | 0 |
 | *Machilus coriacea* | 0 |
 | *Cinnamomum scalarinervium* | 0 |
@@ -249,7 +249,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Toloxis semitorta* | 0 |
 | *Trigonostemon philippinensis* | 0 |
 | Dongjin Tong (*Deutzianthus tonkinensis*) | 0 |
-| *Ixodonerium annamense* | 0 |
+| Néo (*Ixodonerium annamense*) | 0 |
 | *Aeschynanthus poilanei* | 0 |
 | *Buxus cochinchinensis* | 0 |
 | *Loxogramme acroscopa* | 0 |
@@ -261,7 +261,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Lasianthus chevalieri* | 0 |
 | *Lasianthus rhinocerotis* | 0 |
 | *Millettia pachyloba* | 0 |
-| *Mangifera dongnaiensis* | 0 |
+| Xoài Đồng Nai (*Mangifera dongnaiensis*) | 0 |
 | *Aerobryidium laosiense* | 0 |
 | *Abrodictyum obscurum* | 0 |
 | Manila elemi-tree (*Canarium luzonicum*) | 0 |
@@ -282,7 +282,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Licuala robinsoniana* | 0 |
 | *Pinanga sylvestris* | 0 |
 | *Chlorophytum malayense* | 0 |
-| *Quercus austrocochinchinensis* | 0 |
+| Cyclobalanopsis austrocochinchinensis (*Quercus austrocochinchinensis*) | 0 |
 | *Heteropanax chinensis* | 0 |
 | *Epiprinus siletianus* | 0 |
 | *Disepalum plagioneurum* | 0 |

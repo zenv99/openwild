@@ -3,9 +3,9 @@
 Leave-one-out on the pack's own reference photos: each photo is matched as if a user had just taken it,
 with its own fingerprint hidden. Good labelled photos, so treat this as an upper bound for real use.
 
-- Photos tested: 28224 across 5650 species (of 6226 with photos; a species needs 2+ photos to be tested)
-- Right plant shown first: 37.4%
-- In the top 3: 49.1% · top 5: 53.8% · top 10: 60.5%
+- Photos tested: 32294 across 6735 species (of 7682 with photos; a species needs 2+ photos to be tested)
+- Right plant shown first: 36.9%
+- In the top 3: 48.6% · top 5: 53.2% · top 10: 59.6%
 - Median position of the right plant: 4.0
 
 ## Most often confused (true plant -> shown first instead)
@@ -26,6 +26,7 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Guihaia grossifibrosa -> Guihaia grossefibrosa (6x)
 - Thelypteris tenera -> Trigonospora tenera (6x)
 - Thelypteris parasitica -> Christella parasitica (6x)
+- Pauldopia ghorta -> Pauldopia ghonta (6x)
 - Phymatosorus membranifolius -> Microsorum membranifolium (6x)
 - Thelypteris erubescens -> Glaphyropteridopsis erubescens (6x)
 - Phlegmariurus phlegmaria -> Huperzia phlegmaria (6x)
@@ -34,7 +35,6 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Thelypteris immersa -> Amblovenatum immersum (6x)
 - Glochidion littorale -> Phyllanthus littoralis (6x)
 - Glaphyropteridopsis erubescens -> Thelypteris erubescens (6x)
-- Breynia vitis-idaea -> Phyllanthus vitis-idaea (5x)
 
 ## Hardest species (3+ test photos, lowest top-1)
 
