@@ -1,0 +1,15 @@
+{
+  "region": "ID",
+  "species": 36394,
+  "plants": 34507,
+  "fungi": 1887,
+  "with_common_name": 2553,
+  "with_description": 0,
+  "safety_info": {
+    "species": 64,
+    "quick": 5548,
+    "genus": 675,
+    "family": 1697,
+    "none": 28410
+  }
+}
