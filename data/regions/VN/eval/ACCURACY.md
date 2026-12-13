@@ -3,9 +3,9 @@
 Leave-one-out on the pack's own reference photos: each photo is matched as if a user had just taken it,
 with its own fingerprint hidden. Good labelled photos, so treat this as an upper bound for real use.
 
-- Photos tested: 32294 across 6735 species (of 7682 with photos; a species needs 2+ photos to be tested)
-- Right plant shown first: 36.9%
-- In the top 3: 48.6% · top 5: 53.2% · top 10: 59.6%
+- Photos tested: 32751 across 6879 species (of 7892 with photos; a species needs 2+ photos to be tested)
+- Right plant shown first: 36.6%
+- In the top 3: 48.3% · top 5: 53.0% · top 10: 59.3%
 - Median position of the right plant: 4.0
 
 ## Most often confused (true plant -> shown first instead)
@@ -22,6 +22,7 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Amblovenatum immersum -> Thelypteris immersa (6x)
 - Microsorum membranifolium -> Phymatosorus membranifolius (6x)
 - Hemionitis tenuifolia -> Cheilanthes tenuifolia (6x)
+- Sinoradlkofera minor -> Boniodendron parviflorum (6x)
 - Cheilanthes tenuifolia -> Hemionitis tenuifolia (6x)
 - Guihaia grossifibrosa -> Guihaia grossefibrosa (6x)
 - Thelypteris tenera -> Trigonospora tenera (6x)
@@ -34,7 +35,6 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Trigonospora tenera -> Thelypteris tenera (6x)
 - Thelypteris immersa -> Amblovenatum immersum (6x)
 - Glochidion littorale -> Phyllanthus littoralis (6x)
-- Glaphyropteridopsis erubescens -> Thelypteris erubescens (6x)
 
 ## Hardest species (3+ test photos, lowest top-1)
 

@@ -1,12 +1,12 @@
 {
- "photos_tested": 32294,
- "species_tested": 6735,
- "species_total": 7682,
+ "photos_tested": 32751,
+ "species_tested": 6879,
+ "species_total": 7892,
  "top_k": {
-  "top1": 0.3686,
-  "top3": 0.4859,
-  "top5": 0.5324,
-  "top10": 0.5961
+  "top1": 0.3659,
+  "top3": 0.4829,
+  "top5": 0.5303,
+  "top10": 0.5926
  },
  "median_rank": 4.0,
  "most_confused": [
@@ -68,6 +68,11 @@
   {
    "true": "Hemionitis tenuifolia",
    "shown_first": "Cheilanthes tenuifolia",
+   "times": 6
+  },
+  {
+   "true": "Sinoradlkofera minor",
+   "shown_first": "Boniodendron parviflorum",
    "times": 6
   },
   {
@@ -153,11 +158,6 @@
   {
    "true": "Taxus chinensis",
    "shown_first": "Taxus calcicola",
-   "times": 5
-  },
-  {
-   "true": "Shorea wangtianshuea",
-   "shown_first": "Parashorea chinensis",
    "times": 5
   },
   {
@@ -338,12 +338,22 @@
    "top1": 0.0
   },
   {
+   "species": "Eurya japonica",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Setaria italica",
    "photos": 9,
    "top1": 0.0
   },
   {
    "species": "Schima crenata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Aristolochia contorta",
    "photos": 9,
    "top1": 0.0
   },
@@ -399,16 +409,6 @@
   },
   {
    "species": "Schima wallichii",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Ficus callosa",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Hopea odorata",
    "photos": 8,
    "top1": 0.0
   }
