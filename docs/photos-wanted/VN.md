@@ -17,7 +17,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Cinnamomum polyadelphum* | 0 |
 | *Podila humilis* | 0 |
 | *Lithocarpus garrettianus* | 0 |
-| *Pogonatum neesii* | 0 |
 | *Circulifolium microdendron* | 0 |
 | *Claopodium assurgens* | 0 |
 | *Linnemannia sclerotiella* | 0 |
@@ -58,7 +57,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Russula kewzingensis* | 0 |
 | *Antrophyum spec* | 0 |
 | *Mischocarpus pentapetalus* | 0 |
-| *Lithocarpus thomsonii* | 0 |
 | *Lanonia dasyantha* | 0 |
 | *Coelogyne kouytcheensis* | 0 |
 | *Cryptopapillaria feae* | 0 |
@@ -77,7 +75,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Dendrobium acinaciforme* | 0 |
 | *Ulva meridionalis* | 0 |
 | *Trachycladiella sparsa* | 0 |
-| Species code: Cr (*Cymodocea rotundata*) | 0 |
 | *Idriella lunata* | 0 |
 | *Pterobryopsis crassicaulis* | 0 |
 | *Pilotrichopsis dentata* | 0 |
@@ -105,7 +102,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Carex geographica* | 0 |
 | *Pachyneuropsis perinvoluta* | 0 |
 | *Syrrhopodon gardneri* | 0 |
-| *Maesa acuminatissima* | 0 |
 | *Schizomussaenda henryi* | 0 |
 | Medang Batu (*Dehaasia cuneata*) | 0 |
 | *Calamus rudentum* | 0 |
@@ -133,7 +129,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Rhaphidophora crassicaulis* | 0 |
 | *Pothos lancifolius* | 0 |
 | *Lithocarpus magneinii* | 0 |
-| *Castanopsis ceratacantha* | 0 |
 | *Ficus costata* | 0 |
 | *Litsea elongata* | 0 |
 | *Illicium parvifolium* | 0 |
@@ -180,10 +175,8 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Heptapleurum vidalianum* | 0 |
 | *Calyptrochaeta remotifolia* | 0 |
 | *Macromitrium fortunatii* | 0 |
-| *Macromitrium japonicum* | 0 |
 | *Ochrobryum kurzianum* | 0 |
 | *Himantocladium plumula* | 0 |
-| *Siliquamomum tonkinense* | 0 |
 | *Aspidistra bogneri* | 0 |
 | *Tupistra muricata* | 0 |
 | *Vanilla annamica* | 0 |
@@ -259,11 +252,9 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Lithocarpus touranensis* | 0 |
 | *Castanopsis calathiformis* | 0 |
 | *Lasianthus chevalieri* | 0 |
-| *Lasianthus rhinocerotis* | 0 |
 | *Millettia pachyloba* | 0 |
 | Xoài Đồng Nai (*Mangifera dongnaiensis*) | 0 |
 | *Aerobryidium laosiense* | 0 |
-| *Abrodictyum obscurum* | 0 |
 | Manila elemi-tree (*Canarium luzonicum*) | 0 |
 | *Acroporium hyalinum* | 0 |
 | *Cololejeunea lanciloba* | 0 |
@@ -294,7 +285,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Sonerila annamica* | 0 |
 | *Blastus borneensis* | 0 |
 | *Lomariopsis spectabilis* | 0 |
-| Keruing etoi (*Dipterocarpus dyeri*) | 0 |
 | *Cryptocarya hainanensis* | 0 |
 | *Litsea myristicifolia* | 0 |
 | *Alseodaphne glaucina* | 0 |
@@ -304,3 +294,13 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Lasianthus sikkimensis* | 0 |
 | *Pteris edanyoi* | 0 |
 | *Lindera racemosa* | 0 |
+| *Mniodendron dendroides* | 0 |
+| *Areca gracilis* | 0 |
+| *Sabia fasciculata* | 0 |
+| *Beilschmiedia poilanei* | 0 |
+| *Ctenitis decurrentipinnata* | 0 |
+| *Actinodaphne rehderiana* | 0 |
+| *Stixis ovata* | 0 |
+| *Memecylon coeruleum* | 0 |
+| *Orthomnion dilatatum* | 0 |
+| *Gliocephalotrichum cylindrosporum* | 0 |
