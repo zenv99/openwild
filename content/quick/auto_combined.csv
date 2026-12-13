@@ -205,6 +205,7 @@ Acacia indica,deadly,,"Some parts can kill, even in small amounts. Some parts co
 Acacia insignis,toxic,,"Some parts are poisonous. Can release cyanide: peel, soak and cook thoroughly, never eat it raw. A food use is recorded by PFAF, but it is not safe to rely on.",,PFAF,Plantae,,1
 Acacia julibrissin,edible_cooked,Edible: flowers and leaves. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal,PFAF,Plantae,,1
 Acacia jurema,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Acacia karroo,medicinal,Used in traditional medicine (Wikipedia/Commons). Not a survival food.,,medicinal,Wikipedia/Commons,Plantae,2979128,1
 Acacia kauaiensis,medicinal,Used in traditional medicine (PFAF). Not a survival food.,,medicinal,PFAF,Plantae,,1
 Acacia kempeana,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food;medicinal,Kew; Wikipedia/Commons,Plantae,2980901,2
 Acacia koa,medicinal,Used in traditional medicine (PFAF and Kew). Not a survival food.,,medicinal,Kew; PFAF,Plantae,,2
@@ -921,6 +922,7 @@ Adenophora trachelioides,medicinal,Used in traditional medicine (Kew). Not a sur
 Adenophora tricuspidata,edible_cooked,Edible: root. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.,,food,PFAF,Plantae,,1
 Adenophora triphylla,edible_cooked,Edible: leaves and root. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal,PFAF; Wikipedia/Commons,Plantae,5409255,2
 Adenophora verticillata,edible,Edible: leaves and root. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal,PFAF,Plantae,,1
+Adenophyllum cancellatum,medicinal,Used in traditional medicine (Wikipedia/Commons). Not a survival food.,,medicinal,Wikipedia/Commons,Plantae,,1
 Adenophyllum glandulosum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Adenopodia scelerata,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Adenopodia spicata,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -2142,7 +2144,7 @@ Allosidastrum pyramidatum,medicinal,Used in traditional medicine (Kew). Not a su
 Alloteropsis cimicina,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Allouya americana,edible_cooked,"Edible: flowers, leaves and root. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.",,food;cordage,PFAF,Plantae,,1
 Alluaudia dumosa,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Alnus acuminata,medicinal,Used in traditional medicine (PFAF and Kew). Not a survival food.,,medicinal;fire;shelter,Kew; PFAF,Plantae,,2
+Alnus acuminata,medicinal,"Used in traditional medicine (PFAF, Kew and Wikipedia/Commons). Not a survival food.",,medicinal;fire;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,2876131,3
 Alnus acutissima,medicinal,Used in traditional medicine (PFAF). Not a survival food.,,medicinal;fire;shelter,PFAF,Plantae,,1
 Alnus alnobetula,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Alnus arguta,medicinal,Used in traditional medicine (PFAF). Not a survival food.,,medicinal;fire;shelter,PFAF,Plantae,,1
@@ -2314,7 +2316,6 @@ Aloe spicata,medicinal,Used in traditional medicine (Kew). Not a survival food.,
 Aloe succotrina,medicinal,Used in traditional medicine (Kew and Wikipedia/Commons). Not a survival food.,,medicinal,Kew; Wikipedia/Commons,Plantae,2777476,2
 Aloe suprafoliata,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aloe swynnertonii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Aloe tenuior,medicinal,Used in traditional medicine (Wikipedia/Commons). Not a survival food.,,medicinal,Wikipedia/Commons,Plantae,2778196,1
 Aloe thraskii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aloe tomentosa,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aloe transvaalensis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -2335,7 +2336,7 @@ Aloiampelos ciliaris,medicinal,Used in traditional medicine (Kew). Not a surviva
 Aloiampelos commixta,medicinal,Used in traditional medicine (Wikipedia/Commons). Not a survival food.,,medicinal,Wikipedia/Commons,Plantae,9632158,1
 Aloiampelos gracilis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aloiampelos striatula,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Aloiampelos tenuior,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Aloiampelos tenuior,medicinal,Used in traditional medicine (Kew and Wikipedia/Commons). Not a survival food.,,medicinal,Kew; Wikipedia/Commons,Plantae,9568726,2
 Aloidendron barberae,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aloidendron dichotomum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aloidendron sabaeum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -2404,6 +2405,7 @@ Alpinia tonkinensis,medicinal,Used in traditional medicine (Kew). Not a survival
 Alpinia vitellina,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Alpinia vitiensis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Alpinia zerumbet,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal,Kew; Wikipedia/Commons,Plantae,5301979,2
+Alseis yucatanensis,medicinal,Used in traditional medicine (Wikipedia/Commons). Not a survival food.,,medicinal,Wikipedia/Commons,Plantae,5334878,1
 Alsine americana,deadly,,"Some parts can kill, even in small amounts. Contains soapy saponins; rinse and cook well.",,PFAF,Plantae,,1
 Alsine apetala,toxic,"Only the leaves and seed are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Contains soapy saponins; rinse and cook well. Avoid during pregnancy.",,PFAF,Plantae,,1
 Alsine curtisii,toxic,"Only the leaves and root are eaten, by people who know this plant well. Do not eat it in a survival situation.","Some parts can kill, even in small amounts. Contains soapy saponins; rinse and cook well.",,PFAF,Plantae,,1
@@ -3494,7 +3496,7 @@ Aphanostephus pinulensis,edible_cooked,Used as food. Eat it cooked. Also used in
 Aphelandra aurantiaca,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aphelandra goodspeedii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aphelandra pilosa,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Aphelandra scabra,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Aphelandra scabra,medicinal,Used in traditional medicine (Kew and Wikipedia/Commons). Not a survival food.,,medicinal,Kew; Wikipedia/Commons,Plantae,7264013,2
 Aphloia theiformis,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Aphyllocladus spartioides,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Aphyllodium biarticulatum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -3505,6 +3507,7 @@ Apios americana,edible,"Edible: root, seed and seedpod. Eaten raw or cooked. Als
 Apios fortunei,edible,Edible: root. Eaten raw or cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Kew).,,food;medicinal,Kew; PFAF,Plantae,,2
 Apios priceana,edible,Edible: root. Eaten raw or cooked. Food use recorded by one source (PFAF); be extra careful.,,food,PFAF,Plantae,,1
 Apios tuberosa,edible,"Edible: root, seed and seedpod. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.",,food;medicinal,PFAF,Plantae,,1
+Apis mellifera,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,1341976,1
 Apium annuum,inedible,No food use recorded.,,,PFAF,Plantae,,0
 Apium australe,edible,"Edible: leaves, root and seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.",Sap or hairs can irritate the skin.,food;medicinal,Kew; PFAF,Plantae,,2
 Apium bulbocastanum,edible,Edible: leaves and root. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal,PFAF,Plantae,,1
@@ -5181,7 +5184,7 @@ Avena strigosa,edible,Edible: seed. Eaten raw or cooked. Also used in traditiona
 Avena wiestii,edible,Edible: seed. Eaten raw or cooked. Food use recorded by one source (PFAF); be extra careful.,,food;cordage;shelter,PFAF,Plantae,,1
 Averrhoa acutangula,toxic,,"Raw plant contains oxalate crystals that burn the mouth and throat; cook thoroughly. A food use is recorded by PFAF, but it is not safe to rely on.",fire;shelter,PFAF,Plantae,,1
 Averrhoa bilimbi,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal,Kew; Wikipedia/Commons,Plantae,2891640,2
-Averrhoa carambola,edible_cooked,"Edible: flowers, fruit and leaves. Eat it cooked. Also used in traditional medicine. Food use confirmed by 3 sources (PFAF, Kew and Wikipedia/Commons).",Raw plant contains oxalate crystals that burn the mouth and throat; cook thoroughly.,food;medicinal;fire;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,9407103,3
+Averrhoa carambola,edible_cooked,"Edible: flowers, fruit and leaves. Eat it cooked. Also used in traditional medicine. Food use confirmed by 3 sources (PFAF, Kew and Wikipedia/Commons).",Raw plant contains oxalate crystals that burn the mouth and throat; cook thoroughly.,food;medicinal;fire;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,,3
 Avicennia alba,toxic,,"Kew records it as a poison plant. A food use is recorded by Kew, but it is not safe to rely on.",fire,Kew,Plantae,,1
 Avicennia germinans,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal;fire,Kew,Plantae,,1
 Avicennia marina,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal;fire,Kew,Plantae,,1
@@ -9951,7 +9954,6 @@ Citrus ×limonia,edible_cooked,Used as food. Eat it cooked. Food use recorded by
 Citrus ×lumia,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3831490,1
 Citrus ×meyeri,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,4937023,1
 Citrus ×natsudaidai,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3831169,1
-Citrus ×sinensis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,8206387,1
 Citrus ×taiwanica,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3837672,1
 Citrus ×tangelo,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3190163,1
 Citrus ×tangerina,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3837628,1
@@ -10295,7 +10297,7 @@ Clitoria mariana,toxic,,Some parts are poisonous.,,Kew; PFAF,Plantae,,2
 Clitoria marina,toxic,,Some parts are poisonous.,,PFAF,Plantae,,1
 Clitoria mearnsii,edible_cooked,"Edible: flowers, leaves and seedpod. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.",,food,PFAF,Plantae,,1
 Clitoria tanganicensis,edible_cooked,"Edible: flowers, leaves and seedpod. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.",,food,PFAF,Plantae,,1
-Clitoria ternatea,edible_cooked,"Edible: flowers, leaves and seedpod. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Kew).",,food;medicinal,Kew; PFAF,Plantae,,2
+Clitoria ternatea,edible_cooked,"Edible: flowers, leaves and seedpod. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Kew).",,food;medicinal,Kew; PFAF; Wikipedia/Commons,Plantae,2946519,3
 Clitoria zanzibarensis,edible_cooked,"Edible: flowers, leaves and seedpod. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.",,food,PFAF,Plantae,,1
 Clivia caulescens,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Clivia gardenii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -12337,7 +12339,7 @@ Curcuma inodora,medicinal,Used in traditional medicine (Kew). Not a survival foo
 Curcuma involucrata,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Curcuma kwangsiensis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Curcuma leucorrhiza,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
-Curcuma longa,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal,Kew; Wikipedia/Commons,Plantae,,2
+Curcuma longa,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal,Kew; Wikipedia/Commons,Plantae,2757624,2
 Curcuma mangga,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew; Wikipedia/Commons,Plantae,2757639,2
 Curcuma montana,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Curcuma neilgherrensis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -13100,7 +13102,7 @@ Dalechampia capensis,medicinal,Used in traditional medicine (Kew). Not a surviva
 Dalechampia cissifolia,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Dalechampia dioscoreifolia,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Dalechampia ipomoeifolia,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Dalechampia scandens,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
+Dalechampia scandens,toxic,,Kew records it as a poison plant.,,Kew; Wikipedia/Commons,Plantae,3055569,2
 Dalechampia tiliifolia,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Dalhousiea africana,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Dalhousiea bracteata,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -22093,7 +22095,6 @@ Labourdonnaisia glauca,medicinal,Used in traditional medicine (Kew). Not a survi
 Labourdonnaisia sericea,edible,Edible: fruit. Eaten raw. Food use recorded by one source (PFAF); be extra careful.,,food;fire;shelter,PFAF,Plantae,,1
 Labramia bojeri,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Kew); be extra careful.,,food,Kew,Plantae,,1
 Labramia costata,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Kew); be extra careful.,,food,Kew,Plantae,,1
-Labrella coryli,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3491523,1
 Laburnum alpinum,toxic,,Strongly poisonous.,shelter,Kew; PFAF,Plantae,,2
 Laburnum anagyroides,toxic,,Strongly poisonous. Kew records it as a poison plant.,shelter,Kew; PFAF,Plantae,,2
 Laburnum vulgare,toxic,,Strongly poisonous.,shelter,PFAF,Plantae,,1
@@ -23816,6 +23817,7 @@ Lychnodiscus reticulatus,edible_cooked,Used as food. Eat it cooked. Food use rec
 Lychnophora ericoides,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Lycianthes kaernbachii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Lycianthes moszkowskii,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Lycianthes moziniana,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food;medicinal,Wikipedia/Commons,Plantae,7299555,1
 Lycianthes parasitica,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Lycianthes peduncularis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,3799140,1
 Lycianthes repens,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
@@ -27730,6 +27732,7 @@ Packera multilobata,medicinal,Used in traditional medicine (Kew and Wikipedia/Co
 Packera neomexicana,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Packera obovata,toxic,,Some parts are poisonous.,,PFAF,Plantae,,1
 Packera plattensis,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
+Packera sanguisorbae,medicinal,Used in traditional medicine (Wikipedia/Commons). Not a survival food.,,medicinal,Wikipedia/Commons,Plantae,3113950,1
 Packera toluccana,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Pacouria roxburghii,edible,Edible: fruit. Eaten raw. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal,PFAF,Plantae,,1
 Padus alabamensis,deadly,,"Some parts can kill, even in small amounts. Can release cyanide: peel, soak and cook thoroughly, never eat it raw.",,PFAF,Plantae,,1
@@ -31271,7 +31274,7 @@ Priva adhaerens,medicinal,Used in traditional medicine (Kew). Not a survival foo
 Priva cordifolia,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Priva curtisiae,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Priva grandiflora,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Priva lappulacea,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Priva lappulacea,medicinal,Used in traditional medicine (Kew and Wikipedia/Commons). Not a survival food.,,medicinal,Kew; Wikipedia/Commons,Plantae,2925547,2
 Priva mexicana,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Priva meyeri,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Proboscidea althaeifolia,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
@@ -40114,7 +40117,7 @@ Vachellia hindsii,medicinal,Used in traditional medicine (Kew). Not a survival f
 Vachellia hockii,toxic,,"Kew records it as a poison plant. A food use is recorded by Kew, but it is not safe to rely on.",fire,Kew,Plantae,,1
 Vachellia horrida,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal;fire,Kew,Plantae,,1
 Vachellia jacquemontii,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
-Vachellia karroo,edible_cooked,Edible: seed. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Kew).,,food;medicinal;cordage;fire;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,3974754,3
+Vachellia karroo,edible_cooked,Edible: seed. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Kew).,,food;medicinal;cordage;fire;shelter,Kew; PFAF,Plantae,,2
 Vachellia kirkii,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal;fire,Kew,Plantae,,1
 Vachellia lahai,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal;fire,Kew,Plantae,,1
 Vachellia leucophloea,toxic,,"Kew records it as a poison plant. A food use is recorded by Kew, but it is not safe to rely on.",fire,Kew,Plantae,,1

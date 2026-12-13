@@ -388,6 +388,7 @@ Acacia insignis,PFAF,hazard:poison,https://pfaf.org/user/Plant.aspx?LatinName=Ac
 Acacia julibrissin,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Albizia+julibrissin
 Acacia julibrissin,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Albizia+julibrissin
 Acacia jurema,Kew,medicine,https://doi.org/10.5063/F1CV4G34
+Acacia karroo,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Acacia kauaiensis,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Acacia+koa
 Acacia kempeana,Wikipedia/Commons,food,https://www.wikidata.org/
 Acacia kempeana,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -1807,6 +1808,7 @@ Adenophora triphylla,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Ad
 Adenophora triphylla,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Adenophora verticillata,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Adenophora+verticillata
 Adenophora verticillata,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Adenophora+verticillata
+Adenophyllum cancellatum,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Adenophyllum glandulosum,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Adenopodia scelerata,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Adenopodia spicata,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -4164,6 +4166,7 @@ Allouya americana,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Calathea+
 Alluaudia dumosa,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Alnus acuminata,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Alnus+acuminata
 Alnus acuminata,Kew,medicine,https://doi.org/10.5063/F1CV4G34
+Alnus acuminata,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Alnus acutissima,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Alnus+acuminata
 Alnus alnobetula,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Alnus arguta,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Alnus+acuminata
@@ -4516,7 +4519,6 @@ Aloe succotrina,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aloe succotrina,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Aloe suprafoliata,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aloe swynnertonii,Kew,medicine,https://doi.org/10.5063/F1CV4G34
-Aloe tenuior,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Aloe thraskii,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aloe tomentosa,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aloe transvaalensis,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -4558,6 +4560,7 @@ Aloiampelos commixta,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Aloiampelos gracilis,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aloiampelos striatula,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aloiampelos tenuior,Kew,medicine,https://doi.org/10.5063/F1CV4G34
+Aloiampelos tenuior,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Aloidendron barberae,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aloidendron dichotomum,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aloidendron sabaeum,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -4655,6 +4658,7 @@ Alpinia zerumbet,Kew,food,https://doi.org/10.5063/F1CV4G34
 Alpinia zerumbet,Wikipedia/Commons,food,https://www.wikidata.org/
 Alpinia zerumbet,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Alpinia zerumbet,Wikipedia/Commons,medicine,https://www.wikidata.org/
+Alseis yucatanensis,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Alsine americana,PFAF,poison,https://pfaf.org/user/Plant.aspx?LatinName=Stellaria+dichotoma
 Alsine americana,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Stellaria+dichotoma
 Alsine americana,PFAF,hazard:lethal,https://pfaf.org/user/Plant.aspx?LatinName=Stellaria+dichotoma
@@ -6728,6 +6732,7 @@ Aphelandra aurantiaca,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aphelandra goodspeedii,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aphelandra pilosa,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aphelandra scabra,Kew,medicine,https://doi.org/10.5063/F1CV4G34
+Aphelandra scabra,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Aphloia theiformis,Kew,food,https://doi.org/10.5063/F1CV4G34
 Aphloia theiformis,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Aphyllocladus spartioides,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -6748,6 +6753,7 @@ Apios fortunei,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Apios priceana,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Apios+priceana
 Apios tuberosa,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Apios+americana
 Apios tuberosa,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Apios+americana
+Apis mellifera,Wikipedia/Commons,food,https://www.wikidata.org/
 Apium australe,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Apium+australe
 Apium australe,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Apium australe,PFAF,hazard:skin,https://pfaf.org/user/Plant.aspx?LatinName=Apium+australe
@@ -19195,7 +19201,6 @@ Citrus ×limonia,Wikipedia/Commons,food,https://www.wikidata.org/
 Citrus ×lumia,Wikipedia/Commons,food,https://www.wikidata.org/
 Citrus ×meyeri,Wikipedia/Commons,food,https://www.wikidata.org/
 Citrus ×natsudaidai,Wikipedia/Commons,food,https://www.wikidata.org/
-Citrus ×sinensis,Wikipedia/Commons,food,https://www.wikidata.org/
 Citrus ×taiwanica,Wikipedia/Commons,food,https://www.wikidata.org/
 Citrus ×tangelo,Wikipedia/Commons,food,https://www.wikidata.org/
 Citrus ×tangerina,Wikipedia/Commons,food,https://www.wikidata.org/
@@ -19742,6 +19747,7 @@ Clitoria tanganicensis,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Clit
 Clitoria ternatea,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Clitoria+ternatea
 Clitoria ternatea,Kew,food,https://doi.org/10.5063/F1CV4G34
 Clitoria ternatea,Kew,medicine,https://doi.org/10.5063/F1CV4G34
+Clitoria ternatea,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Clitoria ternatea,Kew,used-as-poison (not counted: food per other sources),https://doi.org/10.5063/F1CV4G34
 Clitoria zanzibarensis,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Clitoria+ternatea
 Clivia caulescens,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -24636,6 +24642,7 @@ Dalechampia cissifolia,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Dalechampia dioscoreifolia,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Dalechampia ipomoeifolia,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Dalechampia scandens,Kew,poison,https://doi.org/10.5063/F1CV4G34
+Dalechampia scandens,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Dalechampia tiliifolia,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Dalhousiea africana,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Dalhousiea bracteata,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -40185,7 +40192,6 @@ Labourdonnaisia glauca,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Labourdonnaisia sericea,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Manilkara+discolor
 Labramia bojeri,Kew,food,https://doi.org/10.5063/F1CV4G34
 Labramia costata,Kew,food,https://doi.org/10.5063/F1CV4G34
-Labrella coryli,Wikipedia/Commons,food,https://www.wikidata.org/
 Laburnum alpinum,PFAF,poison,https://pfaf.org/user/Plant.aspx?LatinName=Laburnum+alpinum
 Laburnum alpinum,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Laburnum+alpinum
 Laburnum alpinum,Kew,medicine,https://doi.org/10.5063/F1CV4G34
@@ -43262,6 +43268,8 @@ Lychnodiscus reticulatus,Kew,food,https://doi.org/10.5063/F1CV4G34
 Lychnophora ericoides,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Lycianthes kaernbachii,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Lycianthes moszkowskii,Kew,medicine,https://doi.org/10.5063/F1CV4G34
+Lycianthes moziniana,Wikipedia/Commons,food,https://www.wikidata.org/
+Lycianthes moziniana,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Lycianthes parasitica,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Lycianthes peduncularis,Wikipedia/Commons,food,https://www.wikidata.org/
 Lycianthes repens,Kew,food,https://doi.org/10.5063/F1CV4G34
@@ -50199,6 +50207,7 @@ Packera neomexicana,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Packera obovata,PFAF,poison,https://pfaf.org/user/Plant.aspx?LatinName=Packera+obovata
 Packera obovata,PFAF,hazard:poison,https://pfaf.org/user/Plant.aspx?LatinName=Packera+obovata
 Packera plattensis,Kew,poison,https://doi.org/10.5063/F1CV4G34
+Packera sanguisorbae,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Packera toluccana,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Pacouria roxburghii,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Willughbeia+edulis
 Pacouria roxburghii,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Willughbeia+edulis
@@ -56778,6 +56787,7 @@ Priva cordifolia,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Priva curtisiae,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Priva grandiflora,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Priva lappulacea,Kew,medicine,https://doi.org/10.5063/F1CV4G34
+Priva lappulacea,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Priva mexicana,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Priva meyeri,Kew,medicine,https://doi.org/10.5063/F1CV4G34
 Proboscidea althaeifolia,Kew,food,https://doi.org/10.5063/F1CV4G34
@@ -73469,7 +73479,6 @@ Vachellia karroo,PFAF,food,https://pfaf.org/user/Plant.aspx?LatinName=Vachellia+
 Vachellia karroo,Kew,food,https://doi.org/10.5063/F1CV4G34
 Vachellia karroo,PFAF,medicine,https://pfaf.org/user/Plant.aspx?LatinName=Vachellia+karroo
 Vachellia karroo,Kew,medicine,https://doi.org/10.5063/F1CV4G34
-Vachellia karroo,Wikipedia/Commons,medicine,https://www.wikidata.org/
 Vachellia karroo,Kew,used-as-poison (not counted: food per other sources),https://doi.org/10.5063/F1CV4G34
 Vachellia kirkii,Kew,food,https://doi.org/10.5063/F1CV4G34
 Vachellia kirkii,Kew,medicine,https://doi.org/10.5063/F1CV4G34

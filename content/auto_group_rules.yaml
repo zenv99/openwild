@@ -471,6 +471,15 @@
   onset: Varies by species and amount.
   what_to_do: Seek medical care if symptoms appear.
   source: Wikipedia categories + Wikidata
+- taxon: Turbina
+  rank: genus
+  kingdom: Plantae
+  toxicity: serious
+  psychoactive: true
+  warning: This genus includes a psychoactive plant; toxic lookalikes are common. Treat every species in it as unsafe unless identified with certainty.
+  onset: Varies by species and amount.
+  what_to_do: Seek medical care if symptoms appear.
+  source: Wikipedia categories + Wikidata
 - taxon: Urtica
   rank: genus
   kingdom: Plantae
