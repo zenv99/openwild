@@ -1,0 +1,416 @@
+{
+ "photos_tested": 18274,
+ "species_tested": 3495,
+ "species_total": 3757,
+ "top_k": {
+  "top1": 0.4001,
+  "top3": 0.5225,
+  "top5": 0.5729,
+  "top10": 0.6404
+ },
+ "median_rank": 3.0,
+ "most_confused": [
+  {
+   "true": "Schima crenata",
+   "shown_first": "Schima wallichii",
+   "times": 8
+  },
+  {
+   "true": "Schima wallichii",
+   "shown_first": "Schima crenata",
+   "times": 8
+  },
+  {
+   "true": "Rhododendron moulmainense",
+   "shown_first": "Rhododendron klossii",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris parasitica",
+   "shown_first": "Christella parasitica",
+   "times": 6
+  },
+  {
+   "true": "Christella parasitica",
+   "shown_first": "Thelypteris parasitica",
+   "times": 6
+  },
+  {
+   "true": "Phyllanthus vitis-idaea",
+   "shown_first": "Breynia vitis-idaea",
+   "times": 5
+  },
+  {
+   "true": "Breynia vitis-idaea",
+   "shown_first": "Phyllanthus vitis-idaea",
+   "times": 5
+  },
+  {
+   "true": "Pandanus tectorius",
+   "shown_first": "Pandanus odorifer",
+   "times": 5
+  },
+  {
+   "true": "Phyllanthus obscurus",
+   "shown_first": "Glochidion obscurum",
+   "times": 5
+  },
+  {
+   "true": "Glochidion obscurum",
+   "shown_first": "Phyllanthus obscurus",
+   "times": 5
+  },
+  {
+   "true": "Rhododendron klossii",
+   "shown_first": "Rhododendron moulmainense",
+   "times": 5
+  },
+  {
+   "true": "Desmodesmus opoliensis",
+   "shown_first": "Desmodesmus intermedius",
+   "times": 5
+  },
+  {
+   "true": "Eurya chinensis",
+   "shown_first": "Eurya nitida",
+   "times": 4
+  },
+  {
+   "true": "Aeschynanthus radicans",
+   "shown_first": "Aeschynanthus pulcher",
+   "times": 4
+  },
+  {
+   "true": "Bruguiera gymnorhiza",
+   "shown_first": "Bruguiera sexangula",
+   "times": 3
+  },
+  {
+   "true": "Kaempferia galanga",
+   "shown_first": "Kaempferia laotica",
+   "times": 3
+  },
+  {
+   "true": "Polygala glomerata",
+   "shown_first": "Polygala chinensis",
+   "times": 3
+  },
+  {
+   "true": "Adonidia merrillii",
+   "shown_first": "Wodyetia bifurcata",
+   "times": 3
+  },
+  {
+   "true": "Euphorbia atoto",
+   "shown_first": "Euphorbia serpens",
+   "times": 3
+  },
+  {
+   "true": "Cortinarius triformis",
+   "shown_first": "Cortinarius valgus",
+   "times": 3
+  },
+  {
+   "true": "Elsholtzia ciliata",
+   "shown_first": "Pogostemon auricularius",
+   "times": 3
+  },
+  {
+   "true": "Leucas aspera",
+   "shown_first": "Leucas zeylanica",
+   "times": 3
+  },
+  {
+   "true": "Huperzia phlegmaria",
+   "shown_first": "Phlegmariurus phlegmaria",
+   "times": 3
+  },
+  {
+   "true": "Phlegmariurus phlegmaria",
+   "shown_first": "Huperzia phlegmaria",
+   "times": 3
+  },
+  {
+   "true": "Coelogyne parishii",
+   "shown_first": "Coelogyne brachyptera",
+   "times": 3
+  },
+  {
+   "true": "Ruellia simplex",
+   "shown_first": "Ruellia tuberosa",
+   "times": 3
+  },
+  {
+   "true": "Cyperus javanicus",
+   "shown_first": "Cyperus compactus",
+   "times": 3
+  },
+  {
+   "true": "Uraria crinita",
+   "shown_first": "Uraria picta",
+   "times": 3
+  },
+  {
+   "true": "Crotalaria juncea",
+   "shown_first": "Crotalaria retusa",
+   "times": 3
+  },
+  {
+   "true": "Ipomoea nil",
+   "shown_first": "Ipomoea indica",
+   "times": 3
+  },
+  {
+   "true": "Opuntia elatior",
+   "shown_first": "Opuntia cochenillifera",
+   "times": 3
+  },
+  {
+   "true": "Oxystelma esculentum",
+   "shown_first": "Oxystelma wallichii",
+   "times": 3
+  },
+  {
+   "true": "Neptunia oleracea",
+   "shown_first": "Neptunia prostrata",
+   "times": 3
+  },
+  {
+   "true": "Asplenium normale",
+   "shown_first": "Bolbitis appendiculata",
+   "times": 3
+  },
+  {
+   "true": "Neolamarckia cadamba",
+   "shown_first": "Breonia chinensis",
+   "times": 3
+  },
+  {
+   "true": "Sambucus canadensis",
+   "shown_first": "Sambucus javanica",
+   "times": 3
+  },
+  {
+   "true": "Euphorbia ophthalmica",
+   "shown_first": "Euphorbia hirta",
+   "times": 3
+  },
+  {
+   "true": "Calanthe rubens",
+   "shown_first": "Calanthe vestita",
+   "times": 3
+  },
+  {
+   "true": "Echinochloa colona",
+   "shown_first": "Echinochloa colonum",
+   "times": 3
+  },
+  {
+   "true": "Halophila decipiens",
+   "shown_first": "Halophila minor",
+   "times": 3
+  }
+ ],
+ "hardest_species": [
+  {
+   "species": "Adonidia merrillii",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Thysanolaena latifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Schima crenata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Citrus maxima",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Dillenia pentagyna",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Trichosanthes costata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Averrhoa carambola",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus thonningii",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Pongamia pinnata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Paspalum scrobiculatum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Albizia chinensis",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Phoenix loureiroi",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Paspalum distichum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Mimusops elengi",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Capparis sabiifolia",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Cryptocarya concinna",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Mallotus peltatus",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Cochlospermum religiosum",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Pontederia vaginalis",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus benjamina",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Canavalia cathartica",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Neolamarckia cadamba",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Terminalia bellirica",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Harpullia arborea",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Hevea brasiliensis",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Derris trifoliata",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Putranjiva roxburghii",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Senna siamea",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Schima wallichii",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Eriochloa procera",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Albizia procera",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus callosa",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Heritiera littoralis",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Pterocymbium tinctorium",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Croton lachnocarpus",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Indigofera hirsuta",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Eucalyptus globulus",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Camphora officinarum",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Aristolochia acuminata",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Luffa acutangula",
+   "photos": 7,
+   "top1": 0.0
+  }
+ ]
+}
