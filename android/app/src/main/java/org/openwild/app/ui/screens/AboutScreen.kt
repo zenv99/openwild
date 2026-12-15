@@ -56,6 +56,7 @@ import org.openwild.app.ui.Footer
 import org.openwild.app.ui.Screen
 import org.openwild.app.ui.ScrollColumn
 import org.openwild.app.ui.SectionCard
+import org.openwild.app.ui.SubmitSettings
 import org.openwild.app.ui.ThemeMode
 import org.openwild.app.ui.UiState
 import org.openwild.app.ui.WarningBox
@@ -152,6 +153,11 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
         // 8. Privacy
         SectionCard(stringResource(R.string.privacy_title), Icons.Filled.Lock, Leaf) {
             Text(stringResource(R.string.privacy_body))
+        }
+
+        // 8b. Sending photos: photo sharing, precise location and background (same switches as the send screen)
+        SectionCard(stringResource(R.string.sub_settings_title), Icons.Filled.PhotoLibrary, Leaf) {
+            SubmitSettings()
         }
 
         // 9. About the project (moved from the top card)

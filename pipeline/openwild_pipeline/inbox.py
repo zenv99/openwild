@@ -32,6 +32,7 @@ from pathlib import Path
 import numpy as np
 
 from . import config
+from . import geoprivacy, trust
 from .community import COMMUNITY, FIELDS, STAGES, clean_credit, licence_ok, reencode, slug
 
 MIN_SIDE = 320          # shorter side in pixels, after re-encoding
@@ -345,13 +346,26 @@ def load_aka(pack: Path) -> dict[str, str]:
 CANDIDATE_FIELDS = [
     "date", "region", "suggested", "matched", "predicted", "note", "top_matches", "model",
     "pack_version", "app_version", "has_photos", "has_embedding", "share_location", "status", "source",
+    "how_sure", "background", "trust", "weight", "area",
 ]
 
 
-def candidate_from_report(rep: dict, region: str, matched: str | None, source: str, today: str, status: str = "review") -> dict:
-    """A candidate label for a person to check. Never trusted, even if the payload says so."""
+def _report_name(rep: dict, matched: str | None) -> str:
+    return (matched or "").strip()
+
+
+def candidate_from_report(
+    rep: dict, region: str, matched: str | None, source: str, today: str, status: str = "review",
+    trust_score: float | None = None,
+) -> dict:
+    """A candidate label for a person to check. Never trusted, even if the payload says so.
+
+    This row is public (content/community/), so it never carries the submitter or the phone's coordinates: only
+    the 0.2-degree cell for a confirmed, non-sensitive plant (see geoprivacy), else nothing.
+    """
     suggested = str(rep.get("suggested") or rep.get("guess") or rep.get("chosen") or "").strip()[:160]
     kept = "reviewed" if status == "reviewed" else "review"
+    sure = trust.how_sure(rep)
     return {
         "date": today,
         "region": region[:32],
@@ -368,6 +382,11 @@ def candidate_from_report(rep: dict, region: str, matched: str | None, source: s
         "share_location": "yes" if rep.get("share_location") is True else "no",
         "status": kept,
         "source": source[:300],
+        "how_sure": "" if sure is None else str(sure),
+        "background": trust.background(rep),
+        "trust": "" if trust_score is None else f"{trust_score:.3f}",
+        "weight": f"{trust.label_weight(trust_score, sure):.3f}",
+        "area": geoprivacy.public_area(rep.get("lat"), rep.get("lon"), _report_name(rep, matched)),
     }
 
 
@@ -386,7 +405,16 @@ def save_candidates(region: str, rows: list[dict]) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     seen: set[tuple] = set()
     if path.exists():
-        for prev in csv.DictReader(open(path, encoding="utf-8")):
+        with open(path, encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            old = list(reader)
+            header = reader.fieldnames or []
+        if header != CANDIDATE_FIELDS:   # older file: rewrite it once with the new columns (blank for old rows)
+            with open(path, "w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=CANDIDATE_FIELDS)
+                w.writeheader()
+                w.writerows({k: (prev.get(k) or "") for k in CANDIDATE_FIELDS} for prev in old)
+        for prev in old:
             seen.add(_candidate_key(prev))
     fresh = []
     for row in rows:

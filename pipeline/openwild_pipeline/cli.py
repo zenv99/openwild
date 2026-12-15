@@ -767,6 +767,7 @@ def main(argv=None):
         import numpy as np
 
         from . import inbox as ib
+        from . import trust as tr
         from .commercial_photos import looks_like_sheet
         from .freemodel import embed_tflite
 
@@ -793,6 +794,8 @@ def main(argv=None):
         root = Path(a.inbox)
         only = (getattr(a, "only", None) or "").strip("/")
         approve = bool(getattr(a, "approve", False))
+        decline = bool(getattr(a, "decline", False)) and not approve
+        ledger = tr.load(root)
         for folder in ib.reports(root):
             rel = str(folder.relative_to(root))
             if only and rel != only:
@@ -811,6 +814,15 @@ def main(argv=None):
             if rep.get("region") != region:
                 result["reject"].append({"folder": rel, "reason": "unknown region"})
                 continue
+            # Submitter trust (hashed install id only; private inbox only). Only a maintainer's call moves it.
+            who = tr.submitter_key(rep)
+            outcome = "confirmed" if approve else "declined" if decline else "pending"
+            if who:
+                tr.record(ledger, who, folder.name, outcome, tr.background(rep), today)
+            trust_score = tr.score(ledger["submitters"].get(who)) if who else None
+            if decline:
+                print(f"REPORT declined {region} {rel}: marked a wrong ID; folder kept", flush=True)
+                continue
             target = None
             if pack.exists():
                 if region not in libs:
@@ -821,7 +833,7 @@ def main(argv=None):
                     or ib.resolve_name(str(rep.get("guess") or rep.get("suggested") or ""), names, akas[region])
                 )
             ib.save_candidates(region, [ib.candidate_from_report(
-                rep, region, target, rel, today, status="reviewed" if approve else "review",
+                rep, region, target, rel, today, status="reviewed" if approve else "review", trust_score=trust_score,
             )])
             images = []
             for ph in (rep.get("photos") or [])[:10]:
@@ -831,7 +843,13 @@ def main(argv=None):
             suggested = str(rep.get("guess") or rep.get("suggested") or rep.get("chosen") or "")
             entry = {"folder": rel, "region": region, "species": target or suggested or "unknown",
                      "credit": ib.clean_credit(rep.get("credit", "")), "predicted": rep.get("predicted"),
-                     "photos": len(images), "matched": target or "", "status": "reviewed" if approve else "review"}
+                     "photos": len(images), "matched": target or "", "status": "reviewed" if approve else "review",
+                     "trust": tr.NEUTRAL if trust_score is None else trust_score,
+                     "how_sure": tr.how_sure(rep), "background": tr.background(rep)}
+            # A sender who said no to sharing photos: their answers count, their photos never join the library.
+            if rep.get("consent") is False:
+                images = []
+                entry["photos"] = 0
             useful = bool(images or suggested.strip() or rep.get("embeddings") or rep.get("top_matches") or rep.get("note"))
             verdict = "review"
             if approve and target and images and pack.exists() and model.exists():
@@ -873,6 +891,9 @@ def main(argv=None):
             cands.setdefault(region, []).append(row)
         for region, rows in cands.items():
             ib.save_candidates(region, rows)
+        tr.save(root, ledger)
+        # Review queue: most trusted senders first.
+        result["review"].sort(key=lambda e: -(e["trust"] if isinstance(e.get("trust"), float) else tr.NEUTRAL))
         shutil.rmtree(tmp, ignore_errors=True)
         _j.dump(result, open(a.out, "w"), indent=1)
         print(f"REPORTS accepted {len(result['accept'])}, review {len(result['review'])}, logged/rejected {len(result['reject'])}")
@@ -883,6 +904,7 @@ def main(argv=None):
     sp.add_argument("--out", required=True)
     sp.add_argument("--only", default=None, help="one report folder, relative to --inbox")
     sp.add_argument("--approve", action="store_true", help="a maintainer confirmed this report")
+    sp.add_argument("--decline", action="store_true", help="a maintainer marked this report a wrong ID (trust only)")
 
     def cmd_inbox_sightings(a):
         """Read unmatched sighting reports, try identification, and write a review queue.

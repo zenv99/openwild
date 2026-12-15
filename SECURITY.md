@@ -37,3 +37,14 @@ days. The phone never contacts any other server; the cloud check itself fetches 
 iNaturalist, never sending the user's photos there. "Turn off online check" withdraws the consent.
 
 Identify online also asks the Pl@ntNet identify API (plants only, not mushrooms), through the OpenWild relay. A photo is sent only when the person taps Identify online, and only if the phone has a connection; it can be turned off in settings. The relay holds the Pl@ntNet key as a Worker secret (the app has none), keeps no photos or logs, limits each install and stays under the free tier of about 500 identifications a day. Results are shown with the on-device answer and a Pl@ntNet credit. They are not a reason to eat anything. iNaturalist's computer-vision API is not public, so it is not used. No fungi identification service had terms that allow this app to call it.
+
+## Sending photos to improve OpenWild
+
+"Send these photos to improve OpenWild" goes to the private inbox through the same relay. Photo sharing under
+CC BY 4.0 and precise location are on by default, with a notice and a switch for each on the send screen and in
+About. Photos are re-encoded (no EXIF). The exact coordinates and their accuracy stay in the private inbox; public
+files show at most the 0.2-degree cell around a confirmed find, and nothing for rare, protected or traded taxa
+(iNaturalist practice). There is no account and no device ID: the sender is a SHA-256 hash of a random id the app
+made for itself, and the inbox keeps a per-hash record of how many reports a maintainer confirmed, used only to
+order the review queue and weight candidate labels. "How sure are you?" and the optional background are
+self-reported and count for little next to that record.
