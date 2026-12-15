@@ -5,7 +5,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | Plant | Photos now |
 |---|---|
 | *Cinnamomum polyadelphum* | 0 |
-| *Beilschmiedia roxburghiana* | 0 |
+| Thulo Tarshing (*Beilschmiedia roxburghiana*) | 0 |
 | *Fissidens ceylonensis* | 0 |
 | *Trachyphyllum inflexum* | 0 |
 | *Taxithelium nepalense* | 0 |
@@ -45,7 +45,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Diospyros schmidtii* | 0 |
 | *Fissidens crenulatus* | 0 |
 | *Cleistanthus tomentosus* | 0 |
-| *Willughbeia edulis* | 0 |
+| គុយ (*Willughbeia edulis*) | 0 |
 | *Radulina borbonica* | 0 |
 | Metiup (*Beilschmiedia penangiana*) | 0 |
 | *Pallavicinia levieri* | 0 |
@@ -174,7 +174,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Phyllanthus kampotensis* | 0 |
 | *Olax wightiana* | 0 |
 | *Euphorbia bokorensis* | 0 |
-| *Cinnamomum cambodianum* | 0 |
+| Cambodia cinnamom (*Cinnamomum cambodianum*) | 0 |
 | *Oryza ridleyi* | 0 |
 | *Tectaria gymnocarpa* | 0 |
 | *Cyperus pulcherrimus* | 0 |
@@ -201,7 +201,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Neckeropsis fimbriata* | 0 |
 | *Isopterygium bancanum* | 0 |
 | *Aglaonema brevispathum* | 0 |
-| *Quercus austrocochinchinensis* | 0 |
+| Cyclobalanopsis austrocochinchinensis (*Quercus austrocochinchinensis*) | 0 |
 | *Actephila nitidula* | 0 |
 | *Melastoma orientale* | 0 |
 | *Beilschmiedia argentata* | 0 |
@@ -284,7 +284,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Strongyleria pellipes* | 0 |
 | *Wurfbainia testacea* | 0 |
 | *Peliosanthes curviandra* | 0 |
-| *Globba newmanii* | 0 |
+| Globba albiflora var. aurea (*Globba newmanii*) | 0 |
 | *Calymperes schmidtii* | 0 |
 | *Trismegistia calderensis* | 0 |
 | *Agrostophyllum majus* | 0 |

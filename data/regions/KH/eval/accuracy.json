@@ -1,12 +1,12 @@
 {
- "photos_tested": 18274,
- "species_tested": 3495,
- "species_total": 3757,
+ "photos_tested": 20289,
+ "species_tested": 3977,
+ "species_total": 4310,
  "top_k": {
-  "top1": 0.4001,
-  "top3": 0.5225,
-  "top5": 0.5729,
-  "top10": 0.6404
+  "top1": 0.3912,
+  "top3": 0.5142,
+  "top5": 0.5653,
+  "top10": 0.6308
  },
  "median_rank": 3.0,
  "most_confused": [
@@ -21,8 +21,8 @@
    "times": 8
   },
   {
-   "true": "Rhododendron moulmainense",
-   "shown_first": "Rhododendron klossii",
+   "true": "Rhododendron klossii",
+   "shown_first": "Rhododendron moulmainense",
    "times": 6
   },
   {
@@ -46,6 +46,11 @@
    "times": 5
   },
   {
+   "true": "Rhododendron moulmainense",
+   "shown_first": "Rhododendron klossii",
+   "times": 5
+  },
+  {
    "true": "Pandanus tectorius",
    "shown_first": "Pandanus odorifer",
    "times": 5
@@ -61,14 +66,24 @@
    "times": 5
   },
   {
-   "true": "Rhododendron klossii",
-   "shown_first": "Rhododendron moulmainense",
+   "true": "Musa velutina",
+   "shown_first": "Musa rosea",
    "times": 5
   },
   {
    "true": "Desmodesmus opoliensis",
    "shown_first": "Desmodesmus intermedius",
    "times": 5
+  },
+  {
+   "true": "Leucas aspera",
+   "shown_first": "Leucas zeylanica",
+   "times": 4
+  },
+  {
+   "true": "Cymatoderma dendriticum",
+   "shown_first": "Cymatoderma elegans",
+   "times": 4
   },
   {
    "true": "Eurya chinensis",
@@ -91,18 +106,18 @@
    "times": 3
   },
   {
-   "true": "Polygala glomerata",
-   "shown_first": "Polygala chinensis",
-   "times": 3
-  },
-  {
    "true": "Adonidia merrillii",
    "shown_first": "Wodyetia bifurcata",
    "times": 3
   },
   {
-   "true": "Euphorbia atoto",
-   "shown_first": "Euphorbia serpens",
+   "true": "Daphne composita",
+   "shown_first": "Eriosolena composita",
+   "times": 3
+  },
+  {
+   "true": "Malpighia emarginata",
+   "shown_first": "Malpighia glabra",
    "times": 3
   },
   {
@@ -111,13 +126,8 @@
    "times": 3
   },
   {
-   "true": "Elsholtzia ciliata",
-   "shown_first": "Pogostemon auricularius",
-   "times": 3
-  },
-  {
-   "true": "Leucas aspera",
-   "shown_first": "Leucas zeylanica",
+   "true": "Bidens biternata",
+   "shown_first": "Bidens bipinnata",
    "times": 3
   },
   {
@@ -131,23 +141,13 @@
    "times": 3
   },
   {
+   "true": "Abrodictyum obscurum",
+   "shown_first": "Hymenophyllum badium",
+   "times": 3
+  },
+  {
    "true": "Coelogyne parishii",
    "shown_first": "Coelogyne brachyptera",
-   "times": 3
-  },
-  {
-   "true": "Ruellia simplex",
-   "shown_first": "Ruellia tuberosa",
-   "times": 3
-  },
-  {
-   "true": "Cyperus javanicus",
-   "shown_first": "Cyperus compactus",
-   "times": 3
-  },
-  {
-   "true": "Uraria crinita",
-   "shown_first": "Uraria picta",
    "times": 3
   },
   {
@@ -176,6 +176,11 @@
    "times": 3
   },
   {
+   "true": "Dioscorea pyrifolia",
+   "shown_first": "Dioscorea alata",
+   "times": 3
+  },
+  {
    "true": "Asplenium normale",
    "shown_first": "Bolbitis appendiculata",
    "times": 3
@@ -188,11 +193,6 @@
   {
    "true": "Sambucus canadensis",
    "shown_first": "Sambucus javanica",
-   "times": 3
-  },
-  {
-   "true": "Euphorbia ophthalmica",
-   "shown_first": "Euphorbia hirta",
    "times": 3
   },
   {
@@ -228,7 +228,7 @@
    "top1": 0.0
   },
   {
-   "species": "Citrus maxima",
+   "species": "Homonoia riparia",
    "photos": 9,
    "top1": 0.0
   },
@@ -268,6 +268,11 @@
    "top1": 0.0
   },
   {
+   "species": "Citrus \u00d7 aurantium",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Phoenix loureiroi",
    "photos": 9,
    "top1": 0.0
@@ -303,6 +308,11 @@
    "top1": 0.0
   },
   {
+   "species": "Celastrus paniculatus",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
    "species": "Pontederia vaginalis",
    "photos": 8,
    "top1": 0.0
@@ -329,6 +339,11 @@
   },
   {
    "species": "Harpullia arborea",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Ixora nigricans",
    "photos": 8,
    "top1": 0.0
   },
@@ -373,6 +388,11 @@
    "top1": 0.0
   },
   {
+   "species": "Carallia brachiata",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
    "species": "Heritiera littoralis",
    "photos": 8,
    "top1": 0.0
@@ -390,26 +410,6 @@
   {
    "species": "Indigofera hirsuta",
    "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Eucalyptus globulus",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Camphora officinarum",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Aristolochia acuminata",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Luffa acutangula",
-   "photos": 7,
    "top1": 0.0
   }
  ]
