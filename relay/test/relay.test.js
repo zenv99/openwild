@@ -112,13 +112,14 @@ test("online-ID report passes the sender's answers through: how sure, background
     kind: "online_id", verdict: "correct", suggested: "Hibiscus rosa-sinensis", high_confidence: true, credit: "OpenWild test",
     license: "CC BY 4.0", consent: true, how_sure: 4, background: "gardener", share_location: true,
     lat: 10.123457, lon: 20.987654, location_precision: "precise", location_accuracy_m: 6, submitter: "a".repeat(64),
+    observed_on: "2026-03-09", observed_hour: 14, observed_source: "photo", client_id: "c".repeat(32),
   };
   const r = await call("POST", "/v1/finish", { body: { ticket, app_version: "1.0.16", photos: [{ n: 1, tag: "flower" }], fields } });
   assert.equal(r.status, 200);
   const p = puts();
   assert.deepEqual(p.map(pathOf), [`reports/ID-BA/hibiscus_rosa_sinensis/${id}/1_flower.jpg`, `reports/ID-BA/hibiscus_rosa_sinensis/${id}/report.json`]);
   const saved = fileJson(p[1]);
-  for (const k of ["how_sure", "background", "lat", "lon", "location_accuracy_m", "location_precision", "submitter", "consent"]) assert.deepEqual(saved[k], fields[k], k);
+  for (const k of ["how_sure", "background", "lat", "lon", "location_accuracy_m", "location_precision", "submitter", "consent", "observed_on", "observed_hour", "observed_source", "client_id"]) assert.deepEqual(saved[k], fields[k], k);
   assert.equal(saved.region, "ID-BA");
 });
 

@@ -582,10 +582,13 @@
     <string name="bg_other">Other</string>
     <string name="sub_settings_title">Sending photos</string>
     <string name="sub_settings_body">Used when you tap Send these photos to improve OpenWild. Nothing is sent unless you tap Send.</string>
-    <string name="sub_privacy">Sent to the private OpenWild inbox: these photos as fresh JPEGs (no camera data), the answers, your verdict, how sure you are, your background, your note and, if on, your location. No account and no device ID. Checked by a person before anything is published.</string>
+    <string name="sub_privacy">Sent to the private OpenWild inbox: these photos as fresh JPEGs (no camera data), the answers, your verdict, how sure you are, your background, your note, the date you saw it and, if on, your location. No account and no device ID. Checked by a person before anything is published.</string>
     <string name="sub_never_eat">Sending this does not confirm the plant is safe. Never eat or touch a plant or mushroom based on an app alone.</string>
     <string name="sub_send">Send</string>
     <string name="sub_sent">Thank you. Your photos were sent.</string>
-    <string name="sub_queued">No connection. Your photos are saved and will be sent automatically later.</string>
+    <string name="sub_queued">No connection. Your photos are saved on this phone and will be sent automatically when you are back online, even if you close the app.</string>
+    <string name="sub_waiting">%1$d waiting to send (saved on this phone)</string>
+    <string name="sub_send_now">Send now</string>
+    <string name="sub_still_waiting">Still waiting for a connection. It will send by itself when you are online.</string>
 </resources>
 

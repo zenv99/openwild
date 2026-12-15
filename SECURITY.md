@@ -48,3 +48,5 @@ files show at most the 0.2-degree cell around a confirmed find, and nothing for 
 made for itself, and the inbox keeps a per-hash record of how many reports a maintainer confirmed, used only to
 order the review queue and weight candidate labels. "How sure are you?" and the optional background are
 self-reported and count for little next to that record.
+
+The send also carries the day the plant was seen (from the photo's own date, else the camera's clock, else the day of sending; the hour when known). The photos themselves still carry no EXIF. With no signal, a send is saved in the app's private storage and goes out by itself when the phone is online, even after the app is closed or the phone restarts. Each send has a random id so a retry is not filed twice, and the waiting count with a "Send now" button is in About.

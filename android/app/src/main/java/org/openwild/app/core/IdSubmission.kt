@@ -69,6 +69,10 @@ object IdSubmission {
         val sharePhotos: Boolean = true,
         /** [submitterHash] of this install's random id, or "" to send none. */
         val submitter: String = "",
+        /** When the plant was seen (see [ObservationDate]); null sends no date. */
+        val observed: ObservationDate.Seen? = null,
+        /** Random id made once per send, so a retry of the same send is never filed twice. */
+        val clientId: String = "",
     )
 
     /** About 11 km. Kept for older callers; the photo inbox now gets the precise fix. */
@@ -120,6 +124,12 @@ object IdSubmission {
             p.accuracyM?.takeIf { it.isFinite() && it >= 0 }?.let { out["location_accuracy_m"] = it.roundToInt() }
         }
         if (Regex("[0-9a-f]{64}").matches(p.submitter)) out["submitter"] = p.submitter
+        if (Regex("[0-9a-f]{32}").matches(p.clientId)) out["client_id"] = p.clientId
+        p.observed?.let {
+            out["observed_on"] = it.date.toString()
+            it.hour?.let { h -> out["observed_hour"] = h }
+            out["observed_source"] = it.source
+        }
         return out
     }
 }

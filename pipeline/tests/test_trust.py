@@ -85,3 +85,27 @@ def test_old_candidate_file_gets_new_columns(tmp_path, monkeypatch):
     rows = list(csv.DictReader(open(p)))
     assert [r["source"] for r in rows] == ["old", "new"]
     assert rows[0]["trust"] == "" and rows[1]["area"] == ""
+
+
+def test_observed_date_month_and_parts_reach_the_candidate(tmp_path, monkeypatch):
+    monkeypatch.setattr(ib, "COMMUNITY", tmp_path / "community")
+    rep = {"suggested": "Y", "observed_on": "2026-03-09", "observed_hour": 14, "photos": [{"file": "1.jpg", "part": "flower"}, {"file": "2.jpg", "part": "leaves"}, {"file": "3.jpg", "part": "flower"}]}
+    row = ib.candidate_from_report(rep, "ID-BA", None, "s", "2026-12-15")
+    assert (row["observed_on"], row["observed_month"], row["parts"]) == ("2026-03-09", "03", "flower;leaves")
+
+
+def test_bad_or_future_dates_are_dropped():
+    for bad in ["", "yesterday", "1999-12-31", "2027-01-05", "2026-13-40", None, 20260309]:
+        assert tr.observed_on({"observed_on": bad}, "2026-12-15") == ""
+    assert tr.observed_on({"observed_on": "2026-12-16"}, "2026-12-15") == "2026-12-16"   # a day of slack for time zones
+
+
+def test_a_retried_send_is_not_filed_twice():
+    led = {"submitters": {}}
+    tr.record(led, H, "r1", "pending", "", "d")
+    cid = "c" * 32
+    assert not tr.seen_client(led, H, cid, "r1")
+    tr.note_client(led, H, cid, "r1")
+    assert not tr.seen_client(led, H, cid, "r1")      # the same folder read again next week
+    assert tr.seen_client(led, H, cid, "r2")          # a second copy of the same send
+    assert not tr.seen_client(led, H, "short", "r2")  # no usable client id: nothing to compare

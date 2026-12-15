@@ -15,6 +15,7 @@ Only a maintainer's decision moves the score: approving a report (confirmed) or 
 
 from __future__ import annotations
 
+import datetime as _dt
 import hashlib
 import json
 import re
@@ -116,6 +117,46 @@ def how_sure(rep: dict) -> int | None:
     if isinstance(v, (int, float)) and float(v).is_integer() and 1 <= int(v) <= 5:
         return int(v)
     return None
+
+
+def observed_on(rep: dict, today: str) -> str:
+    """The day the plant was seen (YYYY-MM-DD) if the report carries a believable one, else "". Day precision only."""
+    v = str(rep.get("observed_on") or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+        return ""
+    try:
+        d = _dt.date.fromisoformat(v)
+        limit = _dt.date.fromisoformat(today) + _dt.timedelta(days=1)
+    except ValueError:
+        return ""
+    return v if _dt.date(2000, 1, 1) <= d <= limit else ""
+
+
+PART = re.compile(r"[a-z][a-z0-9_]{0,23}")
+
+
+def photo_parts(rep: dict) -> list[str]:
+    """Which parts the photos show (flower, fruit, leaves ...), in order, once each: useful for flowering seasons."""
+    out: list[str] = []
+    for p in rep.get("photos") or []:
+        part = str((p or {}).get("part") or "") if isinstance(p, dict) else ""
+        if PART.fullmatch(part) and part not in out:
+            out.append(part)
+    return out
+
+
+def seen_client(ledger: dict, key: str, client_id: str, folder: str) -> bool:
+    """True when this send (client_id) was already filed under a different folder: a retry that reached us twice."""
+    if not re.fullmatch(r"[0-9a-f]{32}", client_id or ""):
+        return False
+    entry = ledger.get("submitters", {}).get(key) or {}
+    first = entry.get("clients", {}).get(client_id)
+    return first is not None and first != folder
+
+
+def note_client(ledger: dict, key: str, client_id: str, folder: str) -> None:
+    if re.fullmatch(r"[0-9a-f]{32}", client_id or "") and key in ledger.get("submitters", {}):
+        ledger["submitters"][key].setdefault("clients", {}).setdefault(client_id, folder)
 
 
 def label_weight(trust: float | None, sure: int | None) -> float:

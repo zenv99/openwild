@@ -102,6 +102,9 @@ fun SubmitSettings() {
     var share by remember { mutableStateOf(SubmitPrefs.sharePhotos(context)) }
     var precise by remember { mutableStateOf(SubmitPrefs.preciseLocation(context)) }
     var bg by remember { mutableStateOf(SubmitPrefs.background(context)) }
+    var waiting by remember { mutableStateOf(0) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    androidx.compose.runtime.LaunchedEffect(Unit) { waiting = withContext(Dispatchers.IO) { ReportOutbox.pending(context) } }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(stringResource(R.string.sub_settings_body), style = MaterialTheme.typography.bodySmall)
         SwitchRow(stringResource(R.string.sub_share_photos), share) { share = it; SubmitPrefs.setSharePhotos(context, it) }
@@ -109,6 +112,17 @@ fun SubmitSettings() {
         SwitchRow(stringResource(R.string.sub_location), precise) { precise = it; SubmitPrefs.setPreciseLocation(context, it) }
         Text(stringResource(R.string.sub_location_notice), style = MaterialTheme.typography.bodySmall)
         BackgroundPicker(bg) { bg = it; SubmitPrefs.setBackground(context, it) }
+        if (waiting > 0) {
+            Text(stringResource(R.string.sub_waiting, waiting), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            TextButton(onClick = {
+                scope.launch {
+                    val r = withContext(Dispatchers.IO) { ReportOutbox.flush(context.applicationContext, manual = true) }
+                    waiting = withContext(Dispatchers.IO) { ReportOutbox.pending(context) }
+                    if (r.retryLater + r.parked > 0) runCatching { OutboxScheduler.schedule(context.applicationContext) }
+                    Toast.makeText(context, context.getString(if (r.sent > 0) R.string.sub_sent else R.string.sub_still_waiting), Toast.LENGTH_LONG).show()
+                }
+            }) { Text(stringResource(R.string.sub_send_now)) }
+        }
     }
 }
 
@@ -131,6 +145,7 @@ fun IdSubmitDialog(
     onDone: () -> Unit,
 ) {
     val context = LocalContext.current
+    val clientId = remember { java.util.UUID.randomUUID().toString().replace("-", "") }
     var credit by remember { mutableStateOf(SubmitPrefs.credit(context)) }
     var verdict by remember { mutableStateOf<IdSubmission.Verdict?>(null) }
     var sure by remember { mutableStateOf<Int?>(null) }
@@ -208,6 +223,8 @@ fun IdSubmitDialog(
                     credit = credit, lat = fix?.lat, lon = fix?.lon, accuracyM = fix?.accuracyM,
                     sure = sure, background = background, sharePhotos = share,
                     submitter = IdSubmission.submitterHash(InstallId.get(context)),
+                    observed = org.openwild.app.core.ObservationDate.pick(photos.map { it.seen }, java.time.LocalDateTime.now()),
+                    clientId = clientId,
                 )
                 val fields = JSONObject()
                 IdSubmission.fields(payload).forEach { (k, value) -> fields.put(k, value) }

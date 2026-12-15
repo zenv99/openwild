@@ -817,8 +817,13 @@ def main(argv=None):
             # Submitter trust (hashed install id only; private inbox only). Only a maintainer's call moves it.
             who = tr.submitter_key(rep)
             outcome = "confirmed" if approve else "declined" if decline else "pending"
+            cid = str(rep.get("client_id") or "")
+            if who and tr.seen_client(ledger, who, cid, folder.name):
+                print(f"REPORT duplicate {region} {rel}: same send as an earlier report; skipped", flush=True)
+                continue
             if who:
                 tr.record(ledger, who, folder.name, outcome, tr.background(rep), today)
+                tr.note_client(ledger, who, cid, folder.name)
             trust_score = tr.score(ledger["submitters"].get(who)) if who else None
             if decline:
                 print(f"REPORT declined {region} {rel}: marked a wrong ID; folder kept", flush=True)

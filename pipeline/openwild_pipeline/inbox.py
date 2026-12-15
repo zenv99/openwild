@@ -346,7 +346,7 @@ def load_aka(pack: Path) -> dict[str, str]:
 CANDIDATE_FIELDS = [
     "date", "region", "suggested", "matched", "predicted", "note", "top_matches", "model",
     "pack_version", "app_version", "has_photos", "has_embedding", "share_location", "status", "source",
-    "how_sure", "background", "trust", "weight", "area",
+    "how_sure", "background", "trust", "weight", "area", "observed_on", "observed_month", "parts",
 ]
 
 
@@ -366,6 +366,8 @@ def candidate_from_report(
     suggested = str(rep.get("suggested") or rep.get("guess") or rep.get("chosen") or "").strip()[:160]
     kept = "reviewed" if status == "reviewed" else "review"
     sure = trust.how_sure(rep)
+    observed = trust.observed_on(rep, today)
+    parts = trust.photo_parts(rep)
     return {
         "date": today,
         "region": region[:32],
@@ -387,6 +389,9 @@ def candidate_from_report(
         "trust": "" if trust_score is None else f"{trust_score:.3f}",
         "weight": f"{trust.label_weight(trust_score, sure):.3f}",
         "area": geoprivacy.public_area(rep.get("lat"), rep.get("lon"), _report_name(rep, matched)),
+        "observed_on": observed or "",
+        "observed_month": observed[5:7] if observed else "",
+        "parts": ";".join(parts),
     }
 
 

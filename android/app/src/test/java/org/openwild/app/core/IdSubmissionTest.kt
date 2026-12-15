@@ -89,4 +89,17 @@ class IdSubmissionTest {
         listOf("device", "device_id", "android_id", "imei", "serial", "ip", "gps", "exif", "install_id").forEach { assertFalse(keys.contains(it)) }
         assertTrue(keys.contains("consent"))
     }
+
+    @Test fun observationDateAndClientIdAreSent() {
+        val seen = ObservationDate.Seen(java.time.LocalDate.of(2026, 3, 9), 14, ObservationDate.FROM_PHOTO)
+        val f = IdSubmission.fields(base.copy(observed = seen, clientId = "c".repeat(32)))
+        assertEquals("2026-03-09", f["observed_on"])
+        assertEquals(14, f["observed_hour"])
+        assertEquals("photo", f["observed_source"])
+        assertEquals("c".repeat(32), f["client_id"])
+        val none = IdSubmission.fields(base.copy(observed = ObservationDate.Seen(java.time.LocalDate.of(2026, 3, 9), null, "submitted"), clientId = "bad"))
+        assertFalse(none.containsKey("observed_hour"))
+        assertFalse(none.containsKey("client_id"))
+        assertFalse(IdSubmission.fields(base).containsKey("observed_on"))
+    }
 }
