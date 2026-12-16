@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
     <uses-permission android:name="android.permission.CAMERA" />
-    <!-- Coarse location is enough to pick a region; it never leaves the phone. -->
+    <!-- Coarse location is enough to pick a region; for that it never leaves the phone. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Precise location, only if the person allows it: attached to photos they send to the private OpenWild
+         inbox (switch on the send screen and in About). Public data never shows the exact spot. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- INTERNET is used only when the person taps something:
          region downloads from GitHub, photos they agreed to send to the OpenWild inbox,
          and an optional Pl@ntNet check (my-api.plantnet.org) after they turn it on and tap it. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- WorkManager (offline send-later queue) declares this, but the queue never runs as a foreground service. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 
     <application
         android:name=".OpenWildApp"

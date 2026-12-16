@@ -35,7 +35,8 @@ concurrency:
 
 jobs:
   check:
-    if: github.event_name != 'issues' || (github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'inbox-review'))
+    # "approved": a maintainer confirmed the photos and the name. "wrong-id": the name was wrong (lowers the sender's trust only).
+    if: github.event_name != 'issues' || ((github.event.label.name == 'approved' || github.event.label.name == 'wrong-id') && contains(github.event.issue.labels.*.name, 'inbox-review'))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -72,7 +73,7 @@ jobs:
           git clone -q --depth 1 git@github.com:zenv99/openwild-inbox.git ../inbox
           ONLY=""
           if [ "${{ github.event_name }}" = "issues" ]; then
-            ONLY=$(printf '%s' "$ISSUE_BODY" | grep -o 'review/[A-Za-z0-9_-]*/[a-z0-9_]*/[A-Za-z0-9-]*' | head -1)
+            ONLY=$(printf '%s' "$ISSUE_BODY" | grep -oE 'review/(reports/)?[A-Za-z0-9_-]+/[a-z0-9_]+/[A-Za-z0-9-]+' | head -1)
             [ -n "$ONLY" ] || { echo "No inbox folder in the issue"; exit 1; }
           fi
           echo "only=$ONLY" >> "$GITHUB_OUTPUT"
@@ -106,7 +107,7 @@ jobs:
         run: |
           pip install -q numpy pyyaml pillow ai-edge-litert
           mkdir -p /tmp/packs
-          REGIONS=$( (cd ../inbox && ls inbox 2>/dev/null; ls reports 2>/dev/null; [ -n "${{ steps.inbox.outputs.only }}" ] && echo "${{ steps.inbox.outputs.only }}" | cut -d/ -f2) | sort -u)
+          REGIONS=$( (cd ../inbox && ls inbox 2>/dev/null; ls reports 2>/dev/null; [ -n "${{ steps.inbox.outputs.only }}" ] && echo "${{ steps.inbox.outputs.only }}" | sed 's#^review/##; s#^reports/##' | cut -d/ -f1) | sort -u)
           for R in $REGIONS; do
             if [ -f "android/app/src/main/assets/packs/$R.owpack" ]; then
               ln -sf "$PWD/android/app/src/main/assets/packs/$R.owpack" "/tmp/packs/$R.owpack"
@@ -121,7 +122,10 @@ jobs:
         run: |
           if [ -n "${{ steps.inbox.outputs.only }}" ]; then
             ONLY="${{ steps.inbox.outputs.only }}"
-            if [ -f "../../inbox/$ONLY/report.json" ]; then
+            if [ "${{ github.event.label.name }}" = "wrong-id" ]; then
+              python -m openwild_pipeline.cli inbox-reports --inbox ../../inbox --packs /tmp/packs --out /tmp/result.json \
+                --only "$ONLY" --decline
+            elif [ -f "../../inbox/$ONLY/report.json" ]; then
               python -m openwild_pipeline.cli inbox-reports --inbox ../../inbox --packs /tmp/packs --out /tmp/result.json \
                 --only "$ONLY" --approve
             else
@@ -161,11 +165,14 @@ jobs:
           for f in $(jq -r '.review[].folder' /tmp/result.json); do
             case "$f" in review/*) ;; *) mkdir -p "review/$(dirname "${f#inbox/}")"; git mv "$f" "review/${f#inbox/}";; esac
           done
+          # Submitter trust ledger (hashed install ids only) stays in the private inbox.
+          git add trust 2>/dev/null || true
           git commit -qm "Inbox bot: processed $(jq '.accept+.review+.reject|length' /tmp/result.json) submissions" && git push -q || echo "inbox unchanged"
           cd "$GITHUB_WORKSPACE"
           # 3. Review issues (photos stay private in the inbox; only the maintainer can open the link).
           gh label create inbox-review --color FBCA04 --description "Photos sent from the app, waiting for a person" --force >/dev/null
           gh label create approved --color 0E8A16 --force >/dev/null
+          gh label create wrong-id --color B60205 --description "The sender's name for this plant was wrong" --force >/dev/null
           jq -c '.review[] | select((.folder | startswith("inbox/")) or (.folder | startswith("reports/")))' /tmp/result.json | while read -r e; do
             F=$(echo "$e" | jq -r .folder); RF="review/${F#inbox/}"
             gh issue create --label inbox-review \
@@ -176,13 +183,17 @@ jobs:
           **Credit:** $(echo "$e" | jq -r .credit)
           **Why:** $(echo "$e" | jq -r .reason)
           **Photos:** $(echo "$e" | jq -r .photos)
+          **Sender trust:** $(echo "$e" | jq -r '.trust // "n/a"') (0.5 is a new sender)
           **Bot detail:** \`$(echo "$e" | jq -c .detail)\`
 
           Inbox folder: $RF
           Open (private): https://github.com/zenv99/openwild-inbox/tree/main/$RF
 
-          Add the label **approved** to put them in the library with the sender's name. Close the issue to leave them out."
+          Add the label **approved** to put them in the library with the sender's name, or **wrong-id** if the name is wrong. Close the issue to leave them out."
           done
+          if [ "${{ github.event.label.name }}" = "wrong-id" ]; then
+            gh issue close "${{ github.event.issue.number }}" --reason "not planned"
+          fi
           if [ "${{ github.event_name }}" = "issues" ] && [ "$ADDED" != "0" ]; then
             gh issue comment "${{ github.event.issue.number }}" --body "Added $ADDED photos to the library. They'll appear with the next pack update."
             gh issue close "${{ github.event.issue.number }}" --reason completed

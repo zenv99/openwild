@@ -33,6 +33,17 @@ object ImageUtils {
         return rotated
     }
 
+    /** When the photo says it was taken (EXIF), read before any re-save drops it. Null when it has none. */
+    fun exifTime(context: Context, uri: Uri): java.time.LocalDateTime? = runCatching {
+        context.contentResolver.openInputStream(uri)?.use { stampOf(ExifInterface(it)) }
+    }.getOrNull()
+
+    fun exifTimeFile(path: String): java.time.LocalDateTime? = runCatching { stampOf(ExifInterface(path)) }.getOrNull()
+
+    private fun stampOf(e: ExifInterface): java.time.LocalDateTime? = org.openwild.app.core.ObservationDate.parseExif(
+        e.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL) ?: e.getAttribute(ExifInterface.TAG_DATETIME),
+    )
+
     /** Decode a JPEG the camera just wrote. file:// Uris fail on some devices, so this reads the path. */
     fun loadFile(path: String, maxSide: Int = 640): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

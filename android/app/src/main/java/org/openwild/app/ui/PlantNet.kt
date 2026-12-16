@@ -80,12 +80,7 @@ class PlantNet(private val app: Context) {
     }
 
     /** A random id made once on this phone so the relay can rate-limit per install. Not a device ID. */
-    private fun installId(): String {
-        prefs.getString("install", null)?.takeIf { it.matches(Regex("[0-9a-f]{32}")) }?.let { return it }
-        val id = java.util.UUID.randomUUID().toString().replace("-", "")
-        prefs.edit().putString("install", id).apply()
-        return id
-    }
+    private fun installId(): String = InstallId.get(app)
 
     /** Whether this source takes part, or why not. */
     fun readiness(): OnlineFailure? = when {

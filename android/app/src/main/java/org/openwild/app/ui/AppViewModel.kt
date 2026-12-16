@@ -42,7 +42,8 @@ enum class PhotoPart(val label: Int, val forFungus: Boolean, val isUnderside: Bo
     STEM_BASE(R.string.part_stem_base, true),
 }
 
-data class Photo(val bitmap: Bitmap, val part: PhotoPart)
+/** [seen] is when it was taken (from the photo's own date, or the app camera's clock); never sent as EXIF. */
+data class Photo(val bitmap: Bitmap, val part: PhotoPart, val seen: org.openwild.app.core.ObservationDate.Stamp? = null)
 
 data class Candidate(val index: Int, val prob: Double, val isDeadly: Boolean)
 
@@ -223,7 +224,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             refreshInstalled()
             loadActivePack()
             _state.update { it.copy(bootstrapped = true) }
-            withContext(Dispatchers.IO) { runCatching { ReportOutbox.flush(getApplication()) } }
+            // Anything saved while offline is sent as soon as the phone is online (survives restarts).
+            withContext(Dispatchers.IO) { runCatching { if (ReportOutbox.pending(getApplication()) > 0) OutboxScheduler.schedule(getApplication()) } }
         }
     }
 
@@ -674,7 +676,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             _state.update { it.copy(message = getApplication<Application>().getString(R.string.photo_unreadable)) }
             return@launch
         }
-        addBitmap(bmp)
+        val taken = withContext(Dispatchers.IO) { ImageUtils.exifTime(getApplication<Application>(), uri) }
+        addBitmap(bmp, taken?.let { org.openwild.app.core.ObservationDate.Stamp(it, org.openwild.app.core.ObservationDate.FROM_PHOTO) })
     }
 
     /** A JPEG the camera wrote into app cache. Read from the path; file:// Uris are not reliable. */
@@ -685,13 +688,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             _state.update { it.copy(message = getApplication<Application>().getString(R.string.photo_unreadable)) }
             return@launch
         }
-        addBitmap(bmp)
+        val taken = withContext(Dispatchers.IO) { ImageUtils.exifTimeFile(file.absolutePath) }
+        val stamp = if (taken != null) org.openwild.app.core.ObservationDate.Stamp(taken, org.openwild.app.core.ObservationDate.FROM_PHOTO)
+        else org.openwild.app.core.ObservationDate.Stamp(java.time.LocalDateTime.now(), org.openwild.app.core.ObservationDate.FROM_CAMERA)
+        addBitmap(bmp, stamp)
     }
 
-    private fun addBitmap(bmp: android.graphics.Bitmap) {
+    private fun addBitmap(bmp: android.graphics.Bitmap, seen: org.openwild.app.core.ObservationDate.Stamp? = null) {
         _state.update { s ->
             val defaultPart = PhotoIdentifyOrder.defaultPart(s.filter, s.photos.size)
-            s.copy(photos = (s.photos + Photo(bmp, defaultPart)).take(MAX_PHOTOS))
+            s.copy(photos = (s.photos + Photo(bmp, defaultPart, seen)).take(MAX_PHOTOS))
         }
     }
 

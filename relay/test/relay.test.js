@@ -105,6 +105,24 @@ test("report keeps the person's fields but the relay owns region, photos and lic
   assert.deepEqual(fileJson(c), { kind: "wrong_id", note: "hi", embeddings: [[0.1, 0.2]], region: "TH", photos: [], license: "CC BY 4.0", own_photos: true, app_version: "1.0.6" });
 });
 
+test("online-ID report passes the sender's answers through: how sure, background, precise location, hashed sender", async () => {
+  const { id, ticket } = await begin({ type: "report", region: "ID-BA", name: "Hibiscus rosa-sinensis" });
+  await call("PUT", "/v1/photo?n=1&tag=flower", { body: jpeg(), headers: { "Content-Type": "image/jpeg", "X-Upload-Ticket": ticket } });
+  const fields = {
+    kind: "online_id", verdict: "correct", suggested: "Hibiscus rosa-sinensis", high_confidence: true, credit: "OpenWild test",
+    license: "CC BY 4.0", consent: true, how_sure: 4, background: "gardener", share_location: true,
+    lat: 10.123457, lon: 20.987654, location_precision: "precise", location_accuracy_m: 6, submitter: "a".repeat(64),
+    observed_on: "2026-03-09", observed_hour: 14, observed_source: "photo", client_id: "c".repeat(32),
+  };
+  const r = await call("POST", "/v1/finish", { body: { ticket, app_version: "1.0.16", photos: [{ n: 1, tag: "flower" }], fields } });
+  assert.equal(r.status, 200);
+  const p = puts();
+  assert.deepEqual(p.map(pathOf), [`reports/ID-BA/hibiscus_rosa_sinensis/${id}/1_flower.jpg`, `reports/ID-BA/hibiscus_rosa_sinensis/${id}/report.json`]);
+  const saved = fileJson(p[1]);
+  for (const k of ["how_sure", "background", "lat", "lon", "location_accuracy_m", "location_precision", "submitter", "consent", "observed_on", "observed_hour", "observed_source", "client_id"]) assert.deepEqual(saved[k], fields[k], k);
+  assert.equal(saved.region, "ID-BA");
+});
+
 test("scan upload, meta last, and result polling", async () => {
   const { id, ticket } = await begin({ type: "scan", region: "ID" });
   assert.match(id, /^[0-9a-f]{16}$/);
