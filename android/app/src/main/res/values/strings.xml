@@ -554,6 +554,8 @@
     <string name="sub_consent_check">These are my photos and I agree to publish them under CC BY 4.0</string>
     <string name="sub_consent_yes">I agree</string>
     <string name="sub_title">Improve OpenWild</string>
+    <string name="sub_help_title">Help improve OpenWild?</string>
+    <string name="sub_help_body">The online sources agree on this one. If you like, send it to us in one tap so we can add it to OpenWild. Photo sharing and location are on unless you switch them off. "Is it right?" is optional. Nothing is sent unless you tap Send.</string>
     <string name="sub_online_said">Online answer: %1$s</string>
     <string name="sub_question">Is it right?</string>
     <string name="sub_correct">Correct</string>

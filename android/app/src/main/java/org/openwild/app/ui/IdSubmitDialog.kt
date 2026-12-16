@@ -142,6 +142,8 @@ fun IdSubmitDialog(
     online: List<Triple<String, String, Double>>,
     onlineTop: String,
     highConfidence: Boolean,
+    /** True when shown by itself after a confident online result: one-tap Send, "Is it right?" optional. */
+    quick: Boolean = false,
     onDone: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -161,10 +163,11 @@ fun IdSubmitDialog(
 
     AlertDialog(
         onDismissRequest = onDone,
-        title = { Text(stringResource(R.string.sub_title)) },
+        title = { Text(stringResource(if (quick) R.string.sub_help_title else R.string.sub_title)) },
         text = {
             Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(R.string.sub_online_said, onlineTop), style = MaterialTheme.typography.bodySmall)
+                if (quick) Text(stringResource(R.string.sub_help_body), style = MaterialTheme.typography.bodySmall)
                 Text(stringResource(R.string.sub_question))
                 IdSubmission.Verdict.entries.forEach { v ->
                     Row(Modifier.fillMaxWidth().selectable(selected = verdict == v, onClick = { verdict = v }),
@@ -210,8 +213,8 @@ fun IdSubmitDialog(
             }
         },
         confirmButton = {
-            Button(enabled = verdict != null && photos.isNotEmpty(), onClick = {
-                val v = verdict ?: return@Button
+            Button(enabled = IdSubmission.verdictForSend(verdict, quick) != null && photos.isNotEmpty(), onClick = {
+                val v = IdSubmission.verdictForSend(verdict, quick) ?: return@Button
                 SubmitPrefs.setCredit(context, credit)
                 SubmitPrefs.setBackground(context, background)
                 SubmitPrefs.setSharePhotos(context, share)
@@ -228,7 +231,8 @@ fun IdSubmitDialog(
                 )
                 val fields = JSONObject()
                 IdSubmission.fields(payload).forEach { (k, value) -> fields.put(k, value) }
-                val plant = IdSubmission.plantFor(payload)
+                // Not confirmed by the person: file it under the online answer, not "unknown".
+                val plant = IdSubmission.plantFor(payload).ifBlank { if (quick && actual.isBlank()) onlineTop else "" }
                 val pairs = if (share) photos.map { it.bitmap to it.part.name.lowercase() } else emptyList()
                 val app = context.applicationContext
                 onDone()

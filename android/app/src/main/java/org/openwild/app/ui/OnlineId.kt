@@ -279,8 +279,22 @@ fun OnlineIdCard(state: UiState, vm: AppViewModel) {
                     }
                     // One tap: the photos, both answers and the person's verdict go to the OpenWild inbox.
                     var submitting by remember { mutableStateOf(false) }
+                    var quickPrompt by remember { mutableStateOf(false) }
+                    // Once per finished search: ask by itself when the sources agree (high confidence).
+                    var promptedFor by remember { mutableStateOf<Any?>(null) }
+                    val searchKey = s.plantNetAnswer to s.deepAnswer
+                    val finished = !s.running && answered
+                    LaunchedEffect(finished, outcome.highConfidence, searchKey) {
+                        if (org.openwild.app.core.IdSubmission.shouldPromptAfterOnline(
+                                finished, outcome.highConfidence, outcome.ranked.isNotEmpty(), PhotoInbox.enabled,
+                                promptedFor == searchKey)) {
+                            promptedFor = searchKey
+                            quickPrompt = true
+                            submitting = true
+                        }
+                    }
                     if (PhotoInbox.enabled && outcome.ranked.isNotEmpty()) {
-                        OutlinedButton(onClick = { submitting = true }, modifier = Modifier.fillMaxWidth()) {
+                        OutlinedButton(onClick = { quickPrompt = false; submitting = true }, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.sub_button))
                         }
                     }
@@ -296,6 +310,7 @@ fun OnlineIdCard(state: UiState, vm: AppViewModel) {
                             online = online,
                             onlineTop = outcome.ranked.first().scientific,
                             highConfidence = outcome.highConfidence,
+                            quick = quickPrompt,
                         ) { submitting = false }
                     }
                 } else if (!s.running) {

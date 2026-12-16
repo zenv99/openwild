@@ -75,6 +75,17 @@ object IdSubmission {
         val clientId: String = "",
     )
 
+    /**
+     * Ask "Help improve OpenWild?" by itself once an online identification has finished with the existing
+     * high-confidence flag (independent sources agree). Once per finished search; never while sources are
+     * still working, and never when the inbox is not available.
+     */
+    fun shouldPromptAfterOnline(finished: Boolean, highConfidence: Boolean, hasResult: Boolean, inboxEnabled: Boolean, alreadyPrompted: Boolean): Boolean =
+        finished && highConfidence && hasResult && inboxEnabled && !alreadyPrompted
+
+    /** The quick prompt does not require "Is it right?". No answer is sent as unsure, never as a confirmation. */
+    fun verdictForSend(chosen: Verdict?, quick: Boolean): Verdict? = chosen ?: if (quick) Verdict.UNSURE else null
+
     /** About 11 km. Kept for older callers; the photo inbox now gets the precise fix. */
     fun roundCoord(v: Double): Double = round(v * 10.0) / 10.0
 

@@ -102,4 +102,28 @@ class IdSubmissionTest {
         assertFalse(none.containsKey("client_id"))
         assertFalse(IdSubmission.fields(base).containsKey("observed_on"))
     }
+
+    @Test fun asksByItselfOnlyAfterAFinishedConfidentOnlineSearch() {
+        assertTrue(IdSubmission.shouldPromptAfterOnline(finished = true, highConfidence = true, hasResult = true, inboxEnabled = true, alreadyPrompted = false))
+        assertFalse(IdSubmission.shouldPromptAfterOnline(finished = false, highConfidence = true, hasResult = true, inboxEnabled = true, alreadyPrompted = false))
+        assertFalse(IdSubmission.shouldPromptAfterOnline(finished = true, highConfidence = false, hasResult = true, inboxEnabled = true, alreadyPrompted = false))
+        assertFalse(IdSubmission.shouldPromptAfterOnline(finished = true, highConfidence = true, hasResult = false, inboxEnabled = true, alreadyPrompted = false))
+        assertFalse(IdSubmission.shouldPromptAfterOnline(finished = true, highConfidence = true, hasResult = true, inboxEnabled = false, alreadyPrompted = false))
+        assertFalse(IdSubmission.shouldPromptAfterOnline(finished = true, highConfidence = true, hasResult = true, inboxEnabled = true, alreadyPrompted = true))
+    }
+
+    @Test fun quickSendWithoutAnAnswerIsUnsureNeverCorrect() {
+        assertEquals(IdSubmission.Verdict.UNSURE, IdSubmission.verdictForSend(null, quick = true))
+        assertEquals(IdSubmission.Verdict.WRONG, IdSubmission.verdictForSend(IdSubmission.Verdict.WRONG, quick = true))
+        assertEquals(IdSubmission.Verdict.CORRECT, IdSubmission.verdictForSend(IdSubmission.Verdict.CORRECT, quick = true))
+        assertEquals(null, IdSubmission.verdictForSend(null, quick = false))
+        val f = IdSubmission.fields(base.copy(verdict = IdSubmission.Verdict.UNSURE))
+        assertEquals("unsure", f["verdict"])
+        assertEquals("", f["chosen"])
+    }
+
+    @Test fun sharingAndLocationStayOnByDefault() {
+        assertTrue(base.sharePhotos)
+        assertEquals(true, IdSubmission.fields(base.copy(lat = -8.5, lon = 115.2))["share_location"])
+    }
 }
