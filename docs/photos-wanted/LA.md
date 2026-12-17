@@ -7,12 +7,12 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Lithocarpus garrettianus* | 0 |
 | *Rhapis laosensis* | 0 |
 | *Wurfbainia uliginosa* | 0 |
-| *Calamus inermis* | 0 |
-| *Amomum dealbatum* | 0 |
+| Rattan palm (*Calamus inermis*) | 0 |
+| longfruit amomum (*Amomum dealbatum*) | 0 |
 | *Phoebe grandis* | 0 |
 | *Plectocomia pierreana* | 0 |
 | *Cinnamomum curvifolium* | 0 |
-| *Beilschmiedia roxburghiana* | 0 |
+| Thulo Tarshing (*Beilschmiedia roxburghiana*) | 0 |
 | *Coniella hibisci* | 0 |
 | *Ectropothecium penzigianum* | 0 |
 | *Aidia chantonea* | 0 |
@@ -78,7 +78,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Wurfbainia tenella* | 0 |
 | *Mitragyna hirsuta* | 0 |
 | *Glochidion sphaerogynum* | 0 |
-| *Glochidion coccineum* | 0 |
 | *Amorphophallus laoticus* | 0 |
 | *Aeschynanthus mendumiae* | 0 |
 | *Lagerstroemia spireana* | 0 |
@@ -95,37 +94,31 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Amomum prionocarpum* | 0 |
 | *Calyptothecium phyllogonioides* | 0 |
 | *Meistera celsa* | 0 |
-| *Globba newmanii* | 0 |
+| Globba albiflora var. aurea (*Globba newmanii*) | 0 |
 | *Floribundaria walkeri* | 0 |
 | *Pinnatella alopecuroides* | 0 |
 | *Claopodium prionophyllum* | 0 |
 | *Trichosteleum boschii* | 0 |
 | *Isopterygium albescens* | 0 |
-| *Hedychium boloveniorum* | 0 |
 | *Quercus saravanensis* | 0 |
 | *Adina trichotoma* | 0 |
 | *Spatholobus harmandii* | 0 |
-| *Drypetes pendula* | 0 |
 | *Bridelia glauca* | 0 |
 | *Mischocarpus pentapetalus* | 0 |
-| *Melicope pahangensis* | 0 |
+| Evodia simplicifolia (*Melicope pahangensis*) | 0 |
 | *Gentiana khammouanensis* | 0 |
 | *Hymenopyramis siamensis* | 0 |
 | *Sphenodesme mekongensis* | 0 |
-| *Machilus salicina* | 0 |
 | Medang Batu (*Dehaasia cuneata*) | 0 |
 | *Castanopsis argyrophylla* | 0 |
-| *Castanopsis ceratacantha* | 0 |
 | *Wendlandia tonkiniana* | 0 |
 | *Aporosa serrata* | 0 |
 | *Ficus pubilimba* | 0 |
 | *Ardisia pubicalyx* | 0 |
 | *Dichapetalum longipetalum* | 0 |
-| *Pseudostreblus indicus* | 0 |
-| *Neckeropsis cyclophylla* | 0 |
+| Pseudostreblus indica (*Pseudostreblus indicus*) | 0 |
 | Pradong Lueng (*Dalbergia foliosa*) | 0 |
 | *Uncaria scandens* | 0 |
-| *Artemisia spec* | 0 |
 | *Pinnatella ambigua* | 0 |
 | *Neckeropsis exserta* | 0 |
 | *Thuidium pristocalyx* | 0 |
@@ -144,7 +137,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Garcinia mckeaniana* | 0 |
 | *Ziziphus attopensis* | 0 |
 | *Polygala tricholopha* | 0 |
-| *Capillipedium assimile* | 0 |
 | *Cryptocarya chanthaburiensis* | 0 |
 | *Cinnamomum polyadelphum* | 0 |
 | *Trachyphyllum jeyporense* | 0 |
@@ -163,7 +155,7 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Clausena wallichii* | 0 |
 | Kayu Budeng (*Diospyros venosa*) | 0 |
 | *Ficus prostrata* | 0 |
-| *Capparis pyrifolia* | 0 |
+| Pea-leaved caper (*Capparis pyrifolia*) | 0 |
 | *Racopilum orthocarpum* | 0 |
 | *Amorphophallus ferruginosus* | 0 |
 | *Craterellus luteus* | 0 |
@@ -200,7 +192,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Sonerila vatphouensis* | 0 |
 | *Sphenodesme ferruginea* | 0 |
 | *Diospyros bejaudii* | 0 |
-| *Scyphellandra virgata* | 0 |
 | *Capillipedium leucotrichum* | 0 |
 | *Kerriochloa siamensis* | 0 |
 | *Polytoca digitata* | 0 |
@@ -208,8 +199,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Duthiella flaccida* | 0 |
 | *Podocarpus pilgeri* | 0 |
 | *Calamus rudentum* | 0 |
-| *Lithocarpus rhabdostachyus* | 0 |
-| *Lithocarpus thomsonii* | 0 |
 | *Castanopsis cerebrina* | 0 |
 | *Castanopsis tessellata* | 0 |
 | *Ficus heterostyla* | 0 |
@@ -222,7 +211,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Mastixia pentandra* | 0 |
 | *Sterculia blumei* | 0 |
 | *Berrya mollis* | 0 |
-| *Phoebe attenuata* | 0 |
 | *Diospyros rufogemmata* | 0 |
 | *Amischotolype divaricata* | 0 |
 | *Ilex wallichii* | 0 |
@@ -282,7 +270,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Dendrolobium rugosum* | 0 |
 | *Cynometra glomerulata* | 0 |
 | *Vigna gracilicaulis* | 0 |
-| *Pourthiaea benthamiana* | 0 |
 | *Aralia thomsonii* | 0 |
 | *Croton joufra* | 0 |
 | *Strophioblachia fimbricalyx* | 0 |
@@ -302,5 +289,18 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Gluta laccifera* | 0 |
 | *Byttneria andamanensis* | 0 |
 | *Erycibe subspicata* | 0 |
-| *Erycibe elliptilimba* | 0 |
 | *Jasminum arborescens* | 0 |
+| *Embelia subcoriacea* | 0 |
+| *Rungia mina* | 0 |
+| yellow-fruit moonseed (*Arcangelisia flava*) | 0 |
+| *Paramignya scandens* | 0 |
+| *Clausena lenis* | 0 |
+| *Benkara armigera* | 0 |
+| *Melastoma orientale* | 0 |
+| *Allomorphia curtisii* | 0 |
+| *Memecylon fruticosum* | 0 |
+| *Sonerila tenera* | 0 |
+| *Ventilago malaccensis* | 0 |
+| *Clerodendrum adenocalyx* | 0 |
+| *Hibiscus glanduliferus* | 0 |
+| *Helixanthera pulchra* | 0 |

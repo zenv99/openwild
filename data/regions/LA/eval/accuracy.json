@@ -1,34 +1,99 @@
 {
- "photos_tested": 20309,
- "species_tested": 4112,
- "species_total": 4649,
+ "photos_tested": 33288,
+ "species_tested": 4249,
+ "species_total": 4709,
  "top_k": {
-  "top1": 0.3939,
-  "top3": 0.5125,
-  "top5": 0.5617,
-  "top10": 0.6278
+  "top1": 0.4621,
+  "top3": 0.5918,
+  "top5": 0.6431,
+  "top10": 0.7045
  },
- "median_rank": 3.0,
+ "median_rank": 2.0,
  "most_confused": [
+  {
+   "true": "Gymnema thorelii",
+   "shown_first": "Gymnema sylvestre",
+   "times": 13
+  },
+  {
+   "true": "Gymnema sylvestre",
+   "shown_first": "Gymnema thorelii",
+   "times": 13
+  },
+  {
+   "true": "Camphora parthenoxylon",
+   "shown_first": "Cinnamomum parthenoxylon",
+   "times": 10
+  },
+  {
+   "true": "Ayenia grandifolia",
+   "shown_first": "Byttneria grandifolia",
+   "times": 10
+  },
+  {
+   "true": "Cinnamomum parthenoxylon",
+   "shown_first": "Camphora parthenoxylon",
+   "times": 9
+  },
+  {
+   "true": "Schima crenata",
+   "shown_first": "Schima wallichii",
+   "times": 9
+  },
   {
    "true": "Byttneria grandifolia",
    "shown_first": "Ayenia grandifolia",
    "times": 9
   },
   {
-   "true": "Ayenia grandifolia",
-   "shown_first": "Byttneria grandifolia",
-   "times": 9
+   "true": "Thunbergia laurifolia",
+   "shown_first": "Thunbergia grandiflora",
+   "times": 8
   },
   {
-   "true": "Gymnema thorelii",
-   "shown_first": "Gymnema sylvestre",
+   "true": "Schima wallichii",
+   "shown_first": "Schima crenata",
+   "times": 8
+  },
+  {
+   "true": "Huperzia phlegmaria",
+   "shown_first": "Phlegmariurus phlegmaria",
    "times": 7
   },
   {
-   "true": "Gymnema sylvestre",
-   "shown_first": "Gymnema thorelii",
+   "true": "Bauhinia purpurea",
+   "shown_first": "Bauhinia blakeana",
    "times": 7
+  },
+  {
+   "true": "Olax psittacorum",
+   "shown_first": "Olax scandens",
+   "times": 7
+  },
+  {
+   "true": "Adenia heterophylla",
+   "shown_first": "Adenia cardiophylla",
+   "times": 7
+  },
+  {
+   "true": "Olax scandens",
+   "shown_first": "Olax psittacorum",
+   "times": 7
+  },
+  {
+   "true": "Adenia cardiophylla",
+   "shown_first": "Adenia heterophylla",
+   "times": 6
+  },
+  {
+   "true": "Oxystelma esculentum",
+   "shown_first": "Oxystelma wallichii",
+   "times": 6
+  },
+  {
+   "true": "Helichrysum luteoalbum",
+   "shown_first": "Pseudognaphalium luteoalbum",
+   "times": 6
   },
   {
    "true": "Polygala chinensis",
@@ -38,6 +103,11 @@
   {
    "true": "Polygala glomerata",
    "shown_first": "Polygala chinensis",
+   "times": 6
+  },
+  {
+   "true": "Rhododendron moulmainense",
+   "shown_first": "Rhododendron klossii",
    "times": 6
   },
   {
@@ -51,23 +121,58 @@
    "times": 6
   },
   {
-   "true": "Huperzia phlegmaria",
-   "shown_first": "Phlegmariurus phlegmaria",
-   "times": 5
-  },
-  {
-   "true": "Thunbergia laurifolia",
-   "shown_first": "Thunbergia grandiflora",
-   "times": 5
-  },
-  {
-   "true": "Helichrysum luteoalbum",
-   "shown_first": "Pseudognaphalium luteoalbum",
-   "times": 5
-  },
-  {
    "true": "Phlegmariurus phlegmaria",
    "shown_first": "Huperzia phlegmaria",
+   "times": 6
+  },
+  {
+   "true": "Arenga westerhoutii",
+   "shown_first": "Arenga pinnata",
+   "times": 5
+  },
+  {
+   "true": "Camellia kissi",
+   "shown_first": "Camellia kissii",
+   "times": 5
+  },
+  {
+   "true": "Spathoglottis affinis",
+   "shown_first": "Spathoglottis pubescens",
+   "times": 5
+  },
+  {
+   "true": "Pontederia hastata",
+   "shown_first": "Pontederia vaginalis",
+   "times": 5
+  },
+  {
+   "true": "Solanum insanum",
+   "shown_first": "Solanum melongena",
+   "times": 5
+  },
+  {
+   "true": "Cymbopogon caesius",
+   "shown_first": "Cymbopogon nardus",
+   "times": 5
+  },
+  {
+   "true": "Camellia kissii",
+   "shown_first": "Camellia kissi",
+   "times": 5
+  },
+  {
+   "true": "Rhododendron klossii",
+   "shown_first": "Rhododendron moulmainense",
+   "times": 5
+  },
+  {
+   "true": "Dendrobium gratiosissimum",
+   "shown_first": "Dendrobium crystallinum",
+   "times": 5
+  },
+  {
+   "true": "Marsilea minuta",
+   "shown_first": "Marsilea quadrifolia",
    "times": 5
   },
   {
@@ -76,340 +181,235 @@
    "times": 4
   },
   {
-   "true": "Adenia cardiophylla",
-   "shown_first": "Adenia heterophylla",
+   "true": "Cissus adnata",
+   "shown_first": "Cissus repanda",
    "times": 4
   },
   {
-   "true": "Aeschynanthus andersonii",
-   "shown_first": "Aeschynanthus humilis",
+   "true": "Morus indica",
+   "shown_first": "Morus alba",
    "times": 4
   },
   {
-   "true": "Rhododendron klossii",
-   "shown_first": "Rhododendron moulmainense",
+   "true": "Nymphaea nouchali",
+   "shown_first": "Nymphaea pubescens",
    "times": 4
   },
   {
-   "true": "Adenia heterophylla",
-   "shown_first": "Adenia cardiophylla",
+   "true": "Beaumontia murtonii",
+   "shown_first": "Beaumontia grandiflora",
    "times": 4
   },
   {
-   "true": "Phyllanthus lanceolarius",
-   "shown_first": "Glochidion lanceolarium",
+   "true": "Plantago asiatica",
+   "shown_first": "Plantago major",
    "times": 4
   },
   {
-   "true": "Glochidion lanceolarium",
-   "shown_first": "Phyllanthus lanceolarius",
+   "true": "Rickenella fibula",
+   "shown_first": "Hygrocybe cantharellus",
    "times": 4
-  },
-  {
-   "true": "Shorea wangtianshuea",
-   "shown_first": "Parashorea chinensis",
-   "times": 4
-  },
-  {
-   "true": "Hydrocotyle sibthorpioides",
-   "shown_first": "Hydrocotyle heteromeria",
-   "times": 4
-  },
-  {
-   "true": "Solanum lasiocarpum",
-   "shown_first": "Solanum viarum",
-   "times": 3
-  },
-  {
-   "true": "Cucumis sativus",
-   "shown_first": "Luffa aegyptiaca",
-   "times": 3
-  },
-  {
-   "true": "Pontederia crassipes",
-   "shown_first": "Pontederia vaginalis",
-   "times": 3
-  },
-  {
-   "true": "Tacca chantrieri",
-   "shown_first": "Tacca integrifolia",
-   "times": 3
-  },
-  {
-   "true": "Curculigo orchioides",
-   "shown_first": "Hypoxis aurea",
-   "times": 3
-  },
-  {
-   "true": "Cyperus alternifolius",
-   "shown_first": "Cyperus paniceus",
-   "times": 3
-  },
-  {
-   "true": "Ranunculus cantoniensis",
-   "shown_first": "Potentilla anemonifolia",
-   "times": 3
-  },
-  {
-   "true": "Callicarpa pedunculata",
-   "shown_first": "Callicarpa rubella",
-   "times": 3
-  },
-  {
-   "true": "Cleome gynandra",
-   "shown_first": "Tarenaya houtteana",
-   "times": 3
-  },
-  {
-   "true": "Prunus mume",
-   "shown_first": "Prunus armeniaca",
-   "times": 3
-  },
-  {
-   "true": "Monoon simiarum",
-   "shown_first": "Polyalthia simiarum",
-   "times": 3
-  },
-  {
-   "true": "Alsophila spinulosa",
-   "shown_first": "Sphaeropteris brunoniana",
-   "times": 3
-  },
-  {
-   "true": "Jaegeria hirta",
-   "shown_first": "Sigesbeckia orientalis",
-   "times": 3
-  },
-  {
-   "true": "Pseuderanthemum graciliflorum",
-   "shown_first": "Pseuderanthemum acuminatissimum",
-   "times": 3
-  },
-  {
-   "true": "Aerides falcata",
-   "shown_first": "Aerides houlletiana",
-   "times": 3
-  },
-  {
-   "true": "Aglaonema simplex",
-   "shown_first": "Aglaonema costatum",
-   "times": 3
-  },
-  {
-   "true": "Corypha utan",
-   "shown_first": "Borassus flabellifer",
-   "times": 3
-  },
-  {
-   "true": "Drosera burmanni",
-   "shown_first": "Drosera burmannii",
-   "times": 3
-  },
-  {
-   "true": "Oxystelma esculentum",
-   "shown_first": "Oxystelma wallichii",
-   "times": 3
   }
  ],
  "hardest_species": [
   {
-   "species": "Polystachya concreta",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Paspalum scrobiculatum",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Ficus thonningii",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Coulteria platyloba",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Celastrus paniculatus",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Leuenbergeria bleo",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Scleria levis",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Albizia chinensis",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Hevea brasiliensis",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Byttneria grandifolia",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Terminalia chebula",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Diplospora dubia",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Helicteres angustifolia",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Ayenia grandifolia",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Trichosanthes costata",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Acer oblongum",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Cryptocarya concinna",
-   "photos": 8,
+   "species": "Gynochthodes umbellata",
+   "photos": 16,
    "top1": 0.0
   },
   {
    "species": "Gymnema thorelii",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Senna siamea",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Vachellia leucophloea",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Indigofera hirsuta",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Euonymus japonicus",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Hopea odorata",
-   "photos": 8,
+   "photos": 14,
    "top1": 0.0
   },
   {
    "species": "Gymnema sylvestre",
-   "photos": 8,
+   "photos": 14,
    "top1": 0.0
   },
   {
    "species": "Mallotus peltatus",
-   "photos": 8,
+   "photos": 14,
    "top1": 0.0
   },
   {
-   "species": "Ficus callosa",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Sapindus saponaria",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Cymbopogon nardus",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Ixora nigricans",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Terminalia bellirica",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Miscanthus floridulus",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Persea americana",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Breynia androgyna",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Falconeria insignis",
-   "photos": 7,
+   "species": "Ficus benjamina",
+   "photos": 14,
    "top1": 0.0
   },
   {
    "species": "Celtis philippensis",
-   "photos": 7,
+   "photos": 13,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus religiosa",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Litsea monopetala",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Chlorophyllum molybdites",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Bischofia javanica",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Heynea trijuga",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Artocarpus lacucha",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Canavalia cathartica",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Cynometra ramiflora",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Camphora parthenoxylon",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Stenochlaena palustris",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Melia azedarach",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Megathyrsus maximus",
+   "photos": 11,
    "top1": 0.0
   },
   {
    "species": "Persicaria posumbu",
-   "photos": 7,
+   "photos": 11,
    "top1": 0.0
   },
   {
    "species": "Garuga floribunda",
-   "photos": 7,
+   "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Quercus aliena",
-   "photos": 7,
+   "species": "Cymbopogon caesius",
+   "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Ficus variegata",
-   "photos": 7,
+   "species": "Dendrolobium triangulare",
+   "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Cerbera manghas",
-   "photos": 7,
+   "species": "Calystegia sepium",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Eragrostis pilosa",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Heteropanax fragrans",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Meliosma rigida",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Irvingia malayana",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Cayratia pedata",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus auriculata",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Cinnamomum parthenoxylon",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Mikania micrantha",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Indigofera suffruticosa",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Cinnamomum iners",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Sapindus mukorossi",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Dioscorea collettii",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Clausena lansium",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Olax scandens",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Meliosma pinnata",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Keteleeria davidiana",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Putranjiva roxburghii",
+   "photos": 9,
    "top1": 0.0
   }
  ]
