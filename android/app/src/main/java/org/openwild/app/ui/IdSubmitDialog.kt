@@ -2,6 +2,7 @@ package org.openwild.app.ui
 
 import android.Manifest
 import android.content.Context
+import android.net.Uri
 import android.content.pm.PackageManager
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,7 +17,24 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.AlertDialog
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +45,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -144,15 +163,40 @@ fun IdSubmitDialog(
     highConfidence: Boolean,
     /** True when shown by itself after a confident online result: one-tap Send, "Is it right?" optional. */
     quick: Boolean = false,
+    /** Set when opened from a plant page's invitation: the plant is already known, so photos can be added here. */
+    forPlant: String? = null,
+    /** Called after Send, once the send went through (true) or was saved to send later (false). */
+    onSent: ((Boolean, String) -> Unit)? = null,
     onDone: () -> Unit,
 ) {
+    val plantMode = forPlant != null
     val context = LocalContext.current
     val clientId = remember { java.util.UUID.randomUUID().toString().replace("-", "") }
     var credit by remember { mutableStateOf(SubmitPrefs.credit(context)) }
     var verdict by remember { mutableStateOf<IdSubmission.Verdict?>(null) }
     var sure by remember { mutableStateOf<Int?>(null) }
     var background by remember { mutableStateOf(SubmitPrefs.background(context)) }
-    var actual by remember { mutableStateOf("") }
+    // Photos added on the send screen itself (plant-page invitation).
+    var actual by remember { mutableStateOf(forPlant ?: "") }
+    val picked = remember { mutableStateListOf<Photo>() }
+    val allPhotos = if (plantMode) photos + picked else photos
+    var pendingCamera by remember { mutableStateOf<Uri?>(null) }
+    val pickPhotos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(6)) { uris ->
+        uris.take(6 - picked.size).forEach { u ->
+            Contribute.decodeUpright(context, u, 1600)?.let { picked += Photo(it, PhotoPart.WHOLE) }
+        }
+    }
+    val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        val u = pendingCamera
+        if (ok && u != null && picked.size < 6) Contribute.decodeUpright(context, u, 1600)?.let { picked += Photo(it, PhotoPart.WHOLE) }
+        pendingCamera = null
+    }
+    fun shoot() {
+        val u = Contribute.newCameraFile(context)
+        pendingCamera = u
+        takePhoto.launch(u)
+    }
+    val askCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) shoot() }
     var note by remember { mutableStateOf("") }
     var share by remember { mutableStateOf(SubmitPrefs.sharePhotos(context)) }
     var withLocation by remember { mutableStateOf(SubmitPrefs.preciseLocation(context)) }
@@ -163,13 +207,44 @@ fun IdSubmitDialog(
 
     AlertDialog(
         onDismissRequest = onDone,
-        title = { Text(stringResource(if (quick) R.string.sub_help_title else R.string.sub_title)) },
+        title = { Text(stringResource(if (plantMode) R.string.invite_send_title else if (quick) R.string.sub_help_title else R.string.sub_title)) },
         text = {
             Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(stringResource(R.string.sub_online_said, onlineTop), style = MaterialTheme.typography.bodySmall)
+                if (plantMode) {
+                    Text(stringResource(R.string.invite_send_for, forPlant ?: ""), fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.invite_send_body), style = MaterialTheme.typography.bodySmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(enabled = picked.size < 6, onClick = {
+                            if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) shoot()
+                            else askCamera.launch(Manifest.permission.CAMERA)
+                        }) { Text(stringResource(R.string.contrib_take)) }
+                        OutlinedButton(enabled = picked.size < 6, onClick = {
+                            pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        }) { Text(stringResource(R.string.contrib_gallery)) }
+                    }
+                    if (picked.isNotEmpty()) {
+                        Text(stringResource(R.string.invite_photos_added, picked.size), style = MaterialTheme.typography.bodySmall)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            picked.forEachIndexed { k, p ->
+                                Box {
+                                    Image(
+                                        p.bitmap.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop,
+                                        modifier = Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)),
+                                    )
+                                    IconButton(onClick = { picked.removeAt(k) }, modifier = Modifier.align(Alignment.TopEnd).size(24.dp)) {
+                                        Icon(Icons.Filled.Close, stringResource(R.string.contrib_remove), tint = Color.White,
+                                            modifier = Modifier.background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(50)))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    Text(stringResource(R.string.sub_online_said, onlineTop), style = MaterialTheme.typography.bodySmall)
+                }
                 if (quick) Text(stringResource(R.string.sub_help_body), style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.sub_question))
-                IdSubmission.Verdict.entries.forEach { v ->
+                if (!plantMode) Text(stringResource(R.string.sub_question))
+                if (!plantMode) IdSubmission.Verdict.entries.forEach { v ->
                     Row(Modifier.fillMaxWidth().selectable(selected = verdict == v, onClick = { verdict = v }),
                         verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(selected = verdict == v, onClick = { verdict = v })
@@ -213,8 +288,10 @@ fun IdSubmitDialog(
             }
         },
         confirmButton = {
-            Button(enabled = IdSubmission.verdictForSend(verdict, quick) != null && photos.isNotEmpty(), onClick = {
-                val v = IdSubmission.verdictForSend(verdict, quick) ?: return@Button
+            val canSend = if (plantMode) (share && allPhotos.isNotEmpty()) || withLocation
+            else IdSubmission.verdictForSend(verdict, quick) != null && photos.isNotEmpty()
+            Button(enabled = canSend, onClick = {
+                val v = if (plantMode) IdSubmission.Verdict.UNSURE else IdSubmission.verdictForSend(verdict, quick) ?: return@Button
                 SubmitPrefs.setCredit(context, credit)
                 SubmitPrefs.setBackground(context, background)
                 SubmitPrefs.setSharePhotos(context, share)
@@ -233,7 +310,8 @@ fun IdSubmitDialog(
                 IdSubmission.fields(payload).forEach { (k, value) -> fields.put(k, value) }
                 // Not confirmed by the person: file it under the online answer, not "unknown".
                 val plant = IdSubmission.plantFor(payload).ifBlank { if (quick && actual.isBlank()) onlineTop else "" }
-                val pairs = if (share) photos.map { it.bitmap to it.part.name.lowercase() } else emptyList()
+                val pairs = if (share) allPhotos.map { it.bitmap to it.part.name.lowercase() } else emptyList()
+                val creditUsed = credit
                 val app = context.applicationContext
                 onDone()
                 CoroutineScope(Dispatchers.Main).launch {
@@ -242,6 +320,7 @@ fun IdSubmitDialog(
                         if (!ok) ReportOutbox.enqueue(app, regionId, plant, fields, pairs)
                         ok
                     }
+                    onSent?.invoke(sent, creditUsed)
                     Toast.makeText(app, app.getString(if (sent) R.string.sub_sent else R.string.sub_queued), Toast.LENGTH_LONG).show()
                 }
             }) { Text(stringResource(R.string.sub_send)) }
