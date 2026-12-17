@@ -15,6 +15,9 @@ import org.openwild.app.ui.motionAllowed
 import org.openwild.app.core.Tier
 import org.openwild.app.ui.SpeciesTile
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyRow
@@ -215,11 +218,11 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
             // ---------- Photo rows: food and deadly species of this region ----------
             val pack = vm.pack
             if (pack != null && state.activeRegionName != null) {
-                val guide = remember(pack.regionId, pack.version) {
-                    val (food, deadly) = pack.survivalGuide()
-                    val photoFirst = compareByDescending<Int> { it in pack.withPhoto }
-                    food.sortedWith(photoFirst).take(15) to deadly.sortedWith(photoFirst).take(15)
+                // Built on a background thread: these scan the pack database.
+                val guideState by produceState(pack.homeGuide, pack.regionId, pack.version) {
+                    if (value == null) value = withContext(Dispatchers.IO) { pack.buildHomeGuide() }
                 }
+                val guide = guideState ?: (emptyList<Int>() to emptyList<Int>())
                 PhotoRow(stringResource(R.string.home_food_row), guide.first, pack, vm) {
                     vm.setExploreFilter(RegionPack.ExploreFilter.SURVIVAL); vm.tab(Screen.Explore)
                 }
@@ -230,7 +233,10 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
 
             // ---------- Be a plant photographer: the community builds the library ----------
             if (pack != null && state.activeRegionName != null) {
-                val wanted = remember(pack.regionId, pack.version) { pack.mostWanted(limit = pack.species.size) }
+                val wantedState by produceState(pack.homeWanted, pack.regionId, pack.version) {
+                    if (value == null) value = withContext(Dispatchers.IO) { pack.mostWanted(limit = pack.species.size).also { pack.homeWanted = it } }
+                }
+                val wanted = wantedState ?: emptyList()
                 if (wanted.isNotEmpty()) {
                     Card(
                         Modifier.fillMaxWidth().clickable {
