@@ -208,7 +208,14 @@ class RegionPack(file: File) : Closeable {
     }
 
     /** Compact per-species safety flags, parsed once on first use (for lists, filters and badges). */
-    data class SafetyFlags(val toxicity: String, val edibility: String, val psychoactive: Boolean, val survival: String) {
+    data class SafetyFlags(
+        val toxicity: String,
+        val edibility: String,
+        val psychoactive: Boolean,
+        val survival: String,
+        /** survival.uses from the pack content: food | water | fire | shelter | cordage | medicinal. */
+        val survivalUses: List<String> = emptyList(),
+    ) {
         val isDeadly get() = toxicity == "deadly" || edibility == "deadly"
         val isDangerous get() = isDeadly || toxicity == "serious"
     }
@@ -222,7 +229,10 @@ class RegionPack(file: File) : Closeable {
                     val content = ContentParser.parse(c.getString(1)) ?: continue
                     contentCache.getOrPut(i) { content }
                     if (content.hasSafetyData) {
-                        out[i] = SafetyFlags(content.toxicity, content.edibility, content.psychoactive, content.survivalPriority)
+                        out[i] = SafetyFlags(
+                            content.toxicity, content.edibility, content.psychoactive, content.survivalPriority,
+                            content.survivalUses,
+                        )
                     }
                 }
             }
