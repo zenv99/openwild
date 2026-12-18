@@ -149,19 +149,23 @@ private fun MushroomSplash(motion: Boolean) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val frame = SplashLayout.fit(maxWidth.value, maxHeight.value)
         val (ox, oy) = SplashLayout.capOrigin(frame, maxWidth.value, maxHeight.value)
-        Image(
-            painterResource(R.drawable.landing_forest),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().blur(28.dp).graphicsLayer { alpha = 0.55f },
-        )
+        // Pre-blurred, tiny backdrop: no full-size decode and no GPU blur on the opening frame.
+        rememberArt(R.drawable.landing_forest_blur)?.let { bg ->
+            Image(
+                bg,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.55f },
+            )
+        }
         Box(
             Modifier.fillMaxSize().background(
                 Brush.verticalGradient(listOf(Night.copy(alpha = 0.62f), Night.copy(alpha = 0.28f), Night.copy(alpha = 0.66f))),
             ),
         )
+        rememberArt(R.drawable.landing_forest_splash)?.let { art ->
         Image(
-            painterResource(R.drawable.landing_forest),
+            art,
             contentDescription = stringResource(R.string.landing_forest_cd),
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxSize().graphicsLayer {
@@ -171,6 +175,7 @@ private fun MushroomSplash(motion: Boolean) {
                 transformOrigin = TransformOrigin(ox, oy)
             },
         )
+        }
         Canvas(Modifier.fillMaxSize()) {
             drawSplashSparkles(sparkles, drift, animate = motion)
         }

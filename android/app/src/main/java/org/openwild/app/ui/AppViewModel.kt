@@ -188,7 +188,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            val missing = withContext(Dispatchers.Default) { ow.embedder == null }
+            // Only check that the model file is present. Loading it (and its warm-up inference) is slow and is
+            // not needed to show the opening or home screen; identification loads it on first use.
+            val missing = withContext(Dispatchers.IO) { ow.packs.brainAssetBytes() <= 0L }
             val regions = withContext(Dispatchers.IO) { Location.bundledRegions(getApplication<Application>()) }
             val bundled = withContext(Dispatchers.IO) { ow.packs.bundledCatalog() }
             val brainBytes = withContext(Dispatchers.IO) { ow.packs.brainAssetBytes() }
@@ -353,7 +355,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         val loaded = withContext(Dispatchers.IO) {
             enabled.mapNotNull { id ->
-                runCatching { RegionPack(ow.packs.fileFor(id)) }.getOrNull()?.also { runCatching { it.safety.size } }
+                runCatching { RegionPack(ow.packs.fileFor(id)) }.getOrNull()?.also { p ->
+                    // Warm the lists the home screen shows, here on the IO thread, so Continue does not
+                    // wait for database scans and JSON parsing on the main thread.
+                    runCatching { p.safety.size }
+                    runCatching { p.withPhoto.size }
+                    runCatching { p.mostWanted(limit = p.species.size).also { p.homeWanted = it } }
+                    runCatching { p.buildHomeGuide() }
+                }
             }
         }
         openPacks.forEach { runCatching { it.close() } }
@@ -712,7 +721,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun identify() = viewModelScope.launch {
         onlineId.reset()
         val s = _state.value
-        val emb = activeEmbedder ?: ow.embedder
+        // First use loads the model and runs its warm-up; keep that off the main thread.
+        val emb = activeEmbedder ?: withContext(Dispatchers.Default) { ow.embedder }
         val id = identifier
         val p = pack
         val app = getApplication<Application>()

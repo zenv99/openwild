@@ -240,6 +240,17 @@ class RegionPack(file: File) : Closeable {
         }
     }
 
+    /** Home-screen rows, filled once off the main thread (see buildHomeGuide). */
+    @Volatile var homeGuide: Pair<List<Int>, List<Int>>? = null
+    @Volatile var homeWanted: List<Int>? = null
+
+    /** Food and deadly rows for home: photo-first, 15 each. */
+    fun buildHomeGuide(): Pair<List<Int>, List<Int>> {
+        val (food, deadly) = survivalGuide()
+        val photoFirst = compareByDescending<Int> { it in withPhoto }
+        return (food.sortedWith(photoFirst).take(15) to deadly.sortedWith(photoFirst).take(15)).also { homeGuide = it }
+    }
+
     /** Survival guide: (high-value species, deadly species) for this region, each sorted by how common they are. */
     fun survivalGuide(): Pair<List<Int>, List<Int>> {
         val flags = safety

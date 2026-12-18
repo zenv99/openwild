@@ -47,6 +47,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -94,12 +96,16 @@ private fun RootBody(state: UiState, vm: AppViewModel) {
         state.message?.let { snackbar.showSnackbar(it); vm.clearMessage() }
     }
 
-    if (!state.bootstrapped) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-        return
-    }
+    // The opening image shows straight away; loading the region packs happens behind it.
     if (!opened) {
         MushroomOpening(onContinue = { opened = true })
+        return
+    }
+    if (!state.bootstrapped) {
+        // Continue was tapped before the packs were ready: a light loading state, never a frozen screen.
+        Box(Modifier.fillMaxSize().background(Color(0xFF04140F)), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
         return
     }
     if (state.activeRegionName == null) {
