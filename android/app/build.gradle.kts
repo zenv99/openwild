@@ -12,7 +12,7 @@ val feedbackEmail: String = (findProperty("feedbackEmail") as String?) ?: ""
 // Google Play restricts in-app donation links; build Play releases with -PshowDonations=false.
 val showDonations: Boolean = ((findProperty("showDonations") as String?) ?: "true").toBoolean()
 // Online search beta paywall ($4.99 one-time). Empty until live Stripe checkout URL is configured.
-val onlineSearchCheckoutUrl: String = (findProperty("onlineSearchCheckoutUrl") as String?) ?: ""
+val onlineSearchCheckoutUrl: String = (findProperty("onlineSearchCheckoutUrl") as String?) ?: "https://buy.stripe.com/eVq8wPbS440z3mW0YZe3e0m"
 // Google Play requires Play Billing for in-app digital unlocks; build Play releases with -PuseExternalCheckout=false.
 val useExternalCheckout: Boolean = ((findProperty("useExternalCheckout") as String?) ?: "true").toBoolean()
 
