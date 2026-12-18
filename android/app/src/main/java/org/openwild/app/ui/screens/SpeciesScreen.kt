@@ -60,6 +60,7 @@ import org.openwild.app.core.Tier
 import org.openwild.app.ui.AppViewModel
 import org.openwild.app.ui.Field
 import org.openwild.app.ui.Footer
+import org.openwild.app.ui.PhotoInviteCard
 import org.openwild.app.ui.Pill
 import org.openwild.app.ui.Screen
 import org.openwild.app.ui.ScrollColumn
@@ -236,6 +237,8 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
         if (content != null && !sp.isFungus[index] && (content.parts.isNotEmpty() || content.hasSafetyData)) {
             PartsCard(content, showFood = vis.showBenefits)
         }
+        // No photo of its own, or rare/protected: a kind invitation to share a photo and where it was found.
+        PhotoInviteCard(pack, index)
         ReviewCard(pack.regionId, sp.scientificNames[index], vm)
         Footer()
     }

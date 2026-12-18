@@ -601,5 +601,24 @@
     <string name="sub_waiting">%1$d waiting to send (saved on this phone)</string>
     <string name="sub_send_now">Send now</string>
     <string name="sub_still_waiting">Still waiting for a connection. It will send by itself when you are online.</string>
+
+    <!-- Plant page invitation: no photo of its own, or rare/protected. Kind, optional, never pushy. -->
+    <string name="invite_title_photo">We\'d be so grateful for a photo</string>
+    <string name="invite_title_rare">We\'d be so grateful for your help</string>
+    <string name="invite_body_photo">We don\'t have a photo of %1$s yet. If you come across it, would you share a photo and where you found it? It would help everyone who uses OpenWild, and we\'d be truly thankful.</string>
+    <string name="invite_body_rare">%1$s is rare or protected. If you come across it, a photo and where you found it would help us look after it in the guide, and we\'d be truly thankful.</string>
+    <string name="invite_body_photo_rare">We don\'t have a photo of %1$s yet, and it is rare or protected. If you come across it, would you share a photo and where you found it? We\'d be truly thankful.</string>
+    <string name="invite_rare_private">Your exact location stays private. It goes only to the private OpenWild inbox and is never shown publicly for rare or protected plants.</string>
+    <string name="invite_rare_gentle">Please photograph it without picking or disturbing it.</string>
+    <string name="invite_optional">Photos and location are both optional, and nothing is sent unless you tap Send.</string>
+    <string name="invite_share">Share a photo</string>
+    <string name="invite_dismiss">No thanks</string>
+    <string name="invite_thanks_title">Thank you, %1$s!</string>
+    <string name="invite_thanks_body">We\'re so grateful for your help. Your contribution helps everyone who uses OpenWild, and we hope you\'ll keep exploring with us.</string>
+    <string name="invite_thanks_queued">It\'s saved on this phone and will be sent by itself when you\'re back online.</string>
+    <string name="invite_send_title">Share with OpenWild</string>
+    <string name="invite_send_for">For: %1$s</string>
+    <string name="invite_send_body">Thank you for helping! Add a photo if you have one, and choose what to include below. Everything is optional.</string>
+    <string name="invite_photos_added">Photos added: %1$d</string>
 </resources>
 
