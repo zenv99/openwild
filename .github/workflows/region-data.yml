@@ -37,7 +37,21 @@ jobs:
         run: python -m openwild_pipeline.cli species "${{ inputs.region }}" --workers 8
       - name: Every plant species Kew lists for the region (WCVP)
         run: python -m openwild_pipeline.cli wcvp "${{ inputs.region }}"
+      - name: Save species list before descriptions
+        # Large countries (Indonesia: ~36,000 species) can need more than the job limit for
+        # Wikipedia descriptions. Commit the species list first so a slow description step
+        # never throws away hours of GBIF work.
+        working-directory: .
+        run: |
+          git config user.name "openwild-data-bot"
+          git config user.email "openwild-data-bot@users.noreply.github.com"
+          git add data/regions/${{ inputs.region }}
+          git commit -m "Region data: ${{ inputs.region }} species list" || echo "No changes"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
       - name: One-line descriptions (Wikipedia)
+        timeout-minutes: 120
+        continue-on-error: true
         run: python -m openwild_pipeline.cli describe "${{ inputs.region }}" --workers 8
       - name: Coverage summary
         run: python -m openwild_pipeline.cli summary "${{ inputs.region }}"
@@ -48,8 +62,8 @@ jobs:
           git config user.email "openwild-data-bot@users.noreply.github.com"
           git add data/regions/${{ inputs.region }}
           git commit -m "Region data: ${{ inputs.region }} ($(python3 -c "import json;print(json.load(open('data/regions/${{ inputs.region }}/summary.json'))['species'])") species)" || echo "No changes"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
       - name: Build the downloadable photo pack for this region
         working-directory: .
         env:
