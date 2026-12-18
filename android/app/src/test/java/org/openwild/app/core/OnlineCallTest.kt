@@ -17,6 +17,7 @@ class OnlineCallTest {
     @Test fun httpCodesBecomeClearReasons() {
         assertEquals(null, OnlineFailure.fromHttp(200))
         assertEquals(OnlineFailure.NO_KEY, OnlineFailure.fromHttp(401))
+        assertEquals(OnlineFailure.PAYMENT_REQUIRED, OnlineFailure.fromHttp(402))
         assertEquals(OnlineFailure.NOT_RECOGNIZED, OnlineFailure.fromHttp(404))
         assertEquals(OnlineFailure.BUSY, OnlineFailure.fromHttp(429))
         assertEquals(OnlineFailure.BUSY, OnlineFailure.fromHttp(503))

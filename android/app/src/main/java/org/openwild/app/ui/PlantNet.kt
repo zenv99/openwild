@@ -66,7 +66,7 @@ import kotlin.math.roundToInt
  * leaves the phone only when the person taps Identify online and the switch is on. Plants only. Offline results stay on screen.
  * Every call has a hard time limit and can be cancelled; the connection is closed when it is.
  */
-class PlantNet(private val app: Context) {
+class PlantNet(private val app: Context, private val tokenProvider: () -> String? = { null }) {
     data class Hit(val scientific: String, val common: String?, val score: Double, val imageUrls: List<String> = emptyList(), val imageCredit: String? = null)
     data class Answer(val hits: List<Hit>, val remaining: Int?)
 
@@ -85,6 +85,7 @@ class PlantNet(private val app: Context) {
     /** Whether this source takes part, or why not. */
     fun readiness(): OnlineFailure? = when {
         !_enabled.value -> OnlineFailure.NOT_SET_UP
+        tokenProvider() == null -> OnlineFailure.PAYMENT_REQUIRED
         else -> null
     }
 
@@ -99,6 +100,7 @@ class PlantNet(private val app: Context) {
     }
 
     private fun post(parts: List<Pair<ByteArray, String>>, abort: Abort): Answer {
+        val unlockToken = tokenProvider() ?: throw OnlineException(OnlineFailure.PAYMENT_REQUIRED, "Unlock required")
         val boundary = "ow" + System.nanoTime().toString(16)
         val conn = (URL(ENDPOINT).openConnection() as HttpURLConnection)
         abort.register { conn.disconnect() }
@@ -118,6 +120,7 @@ class PlantNet(private val app: Context) {
             conn.setRequestProperty("Accept", "application/json")
             conn.setRequestProperty("User-Agent", "OpenWild/" + BuildConfig.VERSION_NAME)
             conn.setRequestProperty("X-Install-Id", installId())
+            conn.setRequestProperty(org.openwild.app.core.OnlineUnlock.HEADER_NAME, unlockToken)
             conn.setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
             conn.setFixedLengthStreamingMode(body.size)
             conn.outputStream.use { it.write(body) }

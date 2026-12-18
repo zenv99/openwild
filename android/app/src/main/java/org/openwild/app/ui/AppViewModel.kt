@@ -154,14 +154,31 @@ data class UpgradeState(
 )
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
+    /** Paid unlock ($4.99 beta) for online search. Offline packs and offline ID stay 100% free. */
+    val onlineUnlock = OnlineSearchUnlock(app)
+
     /** Opt-in online check (cloud identification); reset for every new identification. */
-    val online = OnlineCheck(app)
+    val online = OnlineCheck(app, onlineUnlock::token)
 
     /** Opt-in Pl@ntNet check. A photo is sent only when the person taps Identify online. */
-    val plantNet = PlantNet(app)
+    val plantNet = PlantNet(app, onlineUnlock::token)
 
     /** One "Identify online" button: every online source in parallel, merged with the on-device answer. */
-    val onlineId = OnlineId(viewModelScope, plantNet, online)
+    val onlineId = OnlineId(viewModelScope, plantNet, online, onlineUnlock::isUnlocked)
+
+    /** Handles an `openwild://unlock?token=...` deep link from Stripe Checkout success. */
+    fun handleUnlockLink(uri: String?) {
+        val token = org.openwild.app.core.OnlineUnlock.tokenFromDeepLink(uri) ?: return
+        viewModelScope.launch {
+            val ok = onlineUnlock.verifyAndSave(token)
+            val msg = if (ok) {
+                getApplication<Application>().getString(org.openwild.app.R.string.paywall_unlocked_toast)
+            } else {
+                onlineUnlock.state.value.error ?: getApplication<Application>().getString(org.openwild.app.R.string.paywall_invalid_toast)
+            }
+            _state.update { it.copy(message = msg) }
+        }
+    }
 
 
     private val ow = app as OpenWildApp

@@ -18,10 +18,11 @@ import org.openwild.app.core.blockingOnline
  * thousands of real, community-confirmed photos, and are deleted after the check unless the person chose to
  * share them. The upload and the wait each have a hard limit; the screen never waits on this source alone.
  */
-class OnlineCheck(private val app: Context) {
+class OnlineCheck(private val app: Context, private val tokenProvider: () -> String? = { null }) {
     private val prefs get() = app.getSharedPreferences("contribute", Context.MODE_PRIVATE)
 
     val available: Boolean get() = PhotoInbox.enabled
+    val unlocked: Boolean get() = tokenProvider() != null
     val optedIn: Boolean get() = prefs.getBoolean("online_ok", false)
     val share: Boolean get() = prefs.getBoolean("online_share", false)
 
@@ -30,10 +31,11 @@ class OnlineCheck(private val app: Context) {
 
     /** Uploads the photos; returns the scan id. Throws on failure or after [OnlineBudget.DEEP_UPLOAD_MS]. */
     suspend fun upload(regionId: String, photos: List<Photo>, offlineTop: String, progress: (Int, Int) -> Unit): String {
+        val unlockToken = tokenProvider() ?: throw OnlineException(OnlineFailure.PAYMENT_REQUIRED, "Unlock required")
         val pairs = photos.map { it.bitmap to it.part.name.lowercase() }
         val shareNow = share
         return blockingOnline(OnlineBudget.DEEP_UPLOAD_MS) { abort ->
-            PhotoInbox.sendScan(regionId, pairs, offlineTop, shareNow, abort, progress)
+            PhotoInbox.sendScan(regionId, pairs, offlineTop, shareNow, abort, unlockToken, progress)
         }
     }
 
@@ -47,7 +49,8 @@ class OnlineCheck(private val app: Context) {
         var failures = 0
         var last: OnlineFailure = OnlineFailure.TIMED_OUT
         while (System.currentTimeMillis() - since < OnlineBudget.DEEP_WAIT_MS) {
-            val r = runCatching { blockingOnline(OnlineBudget.DEEP_POLL_CALL_MS) { a: Abort -> PhotoInbox.scanResult(id, a) } }
+            val unlockToken = tokenProvider() ?: throw OnlineException(OnlineFailure.PAYMENT_REQUIRED, "Unlock required")
+            val r = runCatching { blockingOnline(OnlineBudget.DEEP_POLL_CALL_MS) { a: Abort -> PhotoInbox.scanResult(id, a, unlockToken) } }
             r.exceptionOrNull()?.let { e ->
                 if (e is kotlinx.coroutines.CancellationException && e !is kotlinx.coroutines.TimeoutCancellationException) throw e
                 failures++

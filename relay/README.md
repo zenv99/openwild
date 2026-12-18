@@ -37,3 +37,19 @@ Secrets, set with `npx wrangler secret put NAME`, never committed: `TICKET_KEY`,
 
     npm test              # node:test, no network
     npx wrangler deploy   # from relay/
+
+## Online Search Unlock ($4.99 beta)
+
+When `UNLOCK_KEY` is set as a Worker secret (unless `PAYWALL_ENABLED=false`), online search routes
+(`POST /v1/plantnet`, `POST /v1/begin` with `type: "scan"`, and `GET /v1/scan/<id>`) require a valid
+HMAC-signed `X-Unlock-Token` header and return `402 Payment Required` without one. Community photo
+submissions, reports, feedback, and health checks stay free and ungated.
+
+Unlock endpoints:
+- `POST /v1/unlock/checkout` — creates a Stripe Checkout Session for `STRIPE_PRICE_ID` ($4.99 one-time)
+- `POST /v1/unlock/webhook` — verifies `Stripe-Signature` and mints/revokes tokens in `SETUP_KV`
+- `GET /v1/unlock/success?session_id=...` — shows an `openwild://unlock?token=...` deep link and copyable unlock code
+- `GET /v1/unlock/cancel` — cancellation page
+- `POST /v1/unlock/verify` — verifies a token and returns `{ ok: true, tier }` or `402`
+
+Additional secrets for paid unlock (never committed): `UNLOCK_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`.

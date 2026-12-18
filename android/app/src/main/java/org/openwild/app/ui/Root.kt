@@ -64,8 +64,18 @@ import org.openwild.app.ui.screens.SurvivalScreen
 import org.openwild.app.ui.theme.OpenWildTheme
 
 @Composable
-fun OpenWildRoot(vm: AppViewModel = viewModel()) {
+fun OpenWildRoot(
+    vm: AppViewModel = viewModel(),
+    unlockUri: String? = null,
+    onUnlockUriConsumed: () -> Unit = {},
+) {
     val state by vm.state.collectAsState()
+    LaunchedEffect(unlockUri) {
+        if (!unlockUri.isNullOrBlank()) {
+            vm.handleUnlockLink(unlockUri)
+            onUnlockUriConsumed()
+        }
+    }
     val dark = when (state.themeMode) {
         ThemeMode.DARK -> true
         ThemeMode.LIGHT -> false

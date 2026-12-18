@@ -36,12 +36,13 @@ object OnlineBudget {
 
 /** Why an online source gave no answer, in words a person can act on. */
 enum class OnlineFailure {
-    NO_CONNECTION, TIMED_OUT, BUSY, NO_KEY, NOT_RECOGNIZED, NOT_SET_UP, FAILED;
+    NO_CONNECTION, TIMED_OUT, BUSY, NO_KEY, PAYMENT_REQUIRED, NOT_RECOGNIZED, NOT_SET_UP, FAILED;
 
     companion object {
         fun fromHttp(code: Int): OnlineFailure? = when (code) {
             in 200..299 -> null
             401, 403 -> NO_KEY
+            402 -> PAYMENT_REQUIRED
             404 -> NOT_RECOGNIZED
             408 -> TIMED_OUT
             429, 502, 503, 504 -> BUSY

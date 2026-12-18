@@ -4,6 +4,7 @@
 // and a daily total kept under Pl@ntNet's free tier (about 500 identifications a day).
 
 import { BadRequest, LIMITS } from "./validate.js";
+import { requireOnlineUnlock } from "./unlock.js";
 
 export const PLANTNET_ORIGIN = "https://my-api.plantnet.org";
 export const PN = {
@@ -39,6 +40,8 @@ async function take(kv, key, cap) {
 const isJpeg = (b) => b.length > 4 && b[0] === 0xff && b[1] === 0xd8 && b[b.length - 2] === 0xff && b[b.length - 1] === 0xd9;
 
 export async function plantnet(request, env) {
+  const blocked = await requireOnlineUnlock(request, env);
+  if (blocked) return blocked;
   if (!env.PLANTNET_API_KEY) return jsonReply({ error: "not set up" }, 503, { "Retry-After": "3600" });
   const install = request.headers.get("X-Install-Id") || "";
   if (!INSTALL.test(install)) throw new BadRequest("bad install id");
