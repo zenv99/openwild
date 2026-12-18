@@ -73,7 +73,7 @@ class ReviewStore(context: Context) {
     fun saveCorrection(c: Correction): Long {
         db.execSQL(
             "INSERT INTO correction (region_id, pack_version, model_id, predicted, chosen, chosen_rank, top_matches, photo_count, created_at, sent, brain, brain_requested, scan_detail) VALUES (?,?,?,?,?,?,?,?,?,0,?,?,?)",
-            arrayOf(c.regionId, c.packVersion.toLong(), c.modelId, c.predicted, c.chosen, c.chosenRank.toLong(), c.topMatches, c.photoCount.toLong(), c.createdAt, c.brain, c.brainRequested, c.scanDetail),
+            arrayOf<Any>(c.regionId, c.packVersion.toLong(), c.modelId, c.predicted, c.chosen, c.chosenRank.toLong(), c.topMatches, c.photoCount.toLong(), c.createdAt, c.brain, c.brainRequested, c.scanDetail),
         )
         return db.rawQuery("SELECT last_insert_rowid()", null).use { if (it.moveToFirst()) it.getLong(0) else -1L }
     }
@@ -106,7 +106,7 @@ class ReviewStore(context: Context) {
         val text = body.trim().take(4000)
         db.execSQL(
             "INSERT OR REPLACE INTO review (region_id, scientific_name, rating, body, updated_at) VALUES (?,?,?,?,?)",
-            arrayOf(regionId, scientificName, stars.toLong(), text, System.currentTimeMillis()),
+            arrayOf<Any>(regionId, scientificName, stars.toLong(), text, System.currentTimeMillis()),
         )
     }
 }

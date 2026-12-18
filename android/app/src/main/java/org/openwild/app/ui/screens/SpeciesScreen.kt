@@ -50,6 +50,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
 import org.openwild.app.R
 import org.openwild.app.ui.rememberFeedbackSender
 import androidx.compose.material3.OutlinedButton
@@ -255,13 +257,16 @@ private fun ReviewCard(regionId: String, scientificName: String, vm: AppViewMode
     }
     SectionCard(stringResource(R.string.review_title), Icons.Filled.Star, MaterialTheme.colorScheme.primary) {
         Text(stringResource(R.string.review_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row {
             for (star in 1..5) {
                 Icon(
                     Icons.Filled.Star,
                     contentDescription = stringResource(R.string.review_star, star),
                     tint = if (star <= rating) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.size(32.dp).clickable { rating = star },
+                    // 48dp touch target, 32dp star.
+                    modifier = Modifier.size(48.dp)
+                        .selectable(selected = star == rating, role = Role.RadioButton) { rating = star }
+                        .padding(8.dp),
                 )
             }
         }

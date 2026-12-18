@@ -1,12 +1,13 @@
 [versions]
-agp = "8.7.3"
-kotlin = "2.0.21"
+agp = "9.5.0"
+kotlin = "2.4.21"
 coreKtx = "1.15.0"
 lifecycle = "2.8.7"
 activityCompose = "1.9.3"
 composeBom = "2024.12.01"
 camerax = "1.4.1"
-litert = "1.0.1"
+# 1.4.x is the Interpreter-API line (org.tensorflow.lite). 2.x is the CompiledModel API.
+litert = "1.4.2"
 coroutines = "1.9.0"
 exifinterface = "1.3.7"
 junit = "4.13.2"
