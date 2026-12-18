@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.HealthAndSafety
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Restaurant
@@ -47,6 +46,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -300,7 +301,7 @@ private fun SurvivalCard(c: SpeciesContent) {
         "avoid" -> Danger
         else -> Caution
     }
-    SectionCard(stringResource(R.string.survival), Icons.Filled.HealthAndSafety, tint) {
+    SectionCard(stringResource(R.string.survival), ImageVector.vectorResource(R.drawable.ic_survival), tint) {
         Text(c.survivalPriority.replace('_', ' ').replaceFirstChar { it.uppercase() }, fontWeight = FontWeight.Bold)
         if (c.survivalUses.isNotEmpty()) Text(stringResource(R.string.survival_uses, c.survivalUses.joinToString(", ")))
     }

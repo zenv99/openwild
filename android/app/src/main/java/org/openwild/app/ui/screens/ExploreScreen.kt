@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -41,6 +42,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -121,7 +124,25 @@ fun ExploreScreen(state: UiState, vm: AppViewModel) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(filters) { (f, label) ->
-                    FilterChip(selected = state.exploreFilter == f, onClick = { vm.setExploreFilter(f) }, label = { Text(stringResource(label)) })
+                    val icon = when (f) {
+                        ExploreFilter.DEADLY -> R.drawable.ic_deadly
+                        ExploreFilter.SURVIVAL -> R.drawable.ic_survival
+                        else -> null
+                    }
+                    FilterChip(
+                        selected = state.exploreFilter == f,
+                        onClick = { vm.setExploreFilter(f) },
+                        label = { Text(stringResource(label)) },
+                        leadingIcon = icon?.let {
+                            {
+                                Icon(
+                                    ImageVector.vectorResource(it),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(FilterChipDefaults.IconSize),
+                                )
+                            }
+                        },
+                    )
                 }
             }
         }

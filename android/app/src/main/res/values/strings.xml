@@ -157,6 +157,15 @@
     <!-- Survival guide -->
     <string name="survival_valuable">High survival value</string>
     <string name="survival_deadly">Deadly — learn to recognise</string>
+    <string name="survival_genre_count">Showing %1$d of %2$d</string>
+    <string name="survival_genre_none">No survival plants in this genre.</string>
+    <string name="genre_food">Food</string>
+    <string name="genre_water">Water</string>
+    <string name="genre_fire">Fire</string>
+    <string name="genre_shelter">Shelter</string>
+    <string name="genre_cordage">Cordage</string>
+    <string name="genre_medicinal">Medicinal</string>
+    <string name="genre_other">Other uses</string>
     <string name="survival_empty">No survival information in this pack yet.</string>
 
     <!-- Packs -->

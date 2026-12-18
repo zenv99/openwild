@@ -37,7 +37,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.HealthAndSafety
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Delete
@@ -60,6 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -200,13 +200,13 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
             // ---------- Quick tiles ----------
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Tile(
-                    Modifier.weight(1f), Icons.Filled.Warning, Danger, stringResource(R.string.tile_deadly),
+                    Modifier.weight(1f), ImageVector.vectorResource(R.drawable.ic_deadly), Danger, stringResource(R.string.tile_deadly),
                     stringResource(R.string.tile_deadly_sub), enabled = state.activeRegionName != null,
                 ) {
                     vm.setExploreFilter(RegionPack.ExploreFilter.DEADLY); vm.tab(Screen.Explore)
                 }
                 Tile(
-                    Modifier.weight(1f), Icons.Filled.HealthAndSafety, Leaf, stringResource(R.string.survival_guide),
+                    Modifier.weight(1f), ImageVector.vectorResource(R.drawable.ic_survival), Leaf, stringResource(R.string.survival_guide),
                     stringResource(R.string.tile_survival_sub), enabled = state.activeRegionName != null,
                 ) { vm.go(Screen.Survival) }
             }
