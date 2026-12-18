@@ -14,6 +14,7 @@ import { configured, createFile, readFile } from "./github.js";
 import { sign, verify } from "./ticket.js";
 import { handleSetup } from "./setup.js";
 import { plantnet } from "./plantnet.js";
+import { handleCancel, handleCheckout, handleSuccess, handleVerify, handleWebhook, requireOnlineUnlock } from "./unlock.js";
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), {
@@ -87,6 +88,8 @@ async function begin(request, env) {
     id = hex(6);
     folder = `reports/${region}/${v.plantSlug(name)}/${id}`;
   } else {
+    const blocked = await requireOnlineUnlock(request, env);
+    if (blocked) return blocked;
     id = hex(8);
     folder = `scans/${id}`;
   }
@@ -189,12 +192,28 @@ export default {
       }
       if (m === "GET" && pathname === "/v1/health") return json({ ok: true, ready: configured(env) });
       if (!pathname.startsWith("/v1/")) return json({ error: "not found" }, 404);
+      if (m === "POST" && pathname === "/v1/unlock/webhook") return await handleWebhook(request, env);
+      if (m === "GET" && pathname === "/v1/unlock/success") {
+        if (await limited(env, "RL_READ", request, "unlock_success")) return json({ error: "slow down" }, 429, { "Retry-After": "60" });
+        return await handleSuccess(request, env, url);
+      }
+      if (m === "GET" && pathname === "/v1/unlock/cancel") return handleCancel();
+      if (m === "POST" && pathname === "/v1/unlock/verify") {
+        if (await limited(env, "RL_READ", request, "unlock_verify")) return json({ error: "slow down" }, 429, { "Retry-After": "60" });
+        return await handleVerify(request, env);
+      }
+      if (m === "POST" && pathname === "/v1/unlock/checkout") {
+        if (await limited(env, "RL_WRITE", request, "unlock_checkout")) return json({ error: "slow down" }, 429, { "Retry-After": "60" });
+        return await handleCheckout(request, env, url);
+      }
       if (!configured(env)) return json({ error: "relay not set up yet" }, 503, { "Retry-After": "3600" });
 
       if (m === "GET") {
         const s = pathname.match(/^\/v1\/scan\/([^/]+)$/);
         if (!s) return json({ error: "not found" }, 404);
         if (await limited(env, "RL_READ", request, "read")) return json({ error: "slow down" }, 429, { "Retry-After": "60" });
+        const blocked = await requireOnlineUnlock(request, env);
+        if (blocked) return blocked;
         return await scanResult(env, s[1]);
       }
       const route =

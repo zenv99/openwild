@@ -94,9 +94,9 @@ object PhotoInbox {
      */
     fun sendScan(
         regionId: String, photos: List<Pair<Bitmap, String>>, offlineTop: String, share: Boolean,
-        abort: Abort? = null, progress: (Int, Int) -> Unit,
+        abort: Abort? = null, unlockToken: String? = null, progress: (Int, Int) -> Unit,
     ): String {
-        val (id, ticket) = begin("scan", regionId, "", abort)
+        val (id, ticket) = begin("scan", regionId, "", abort, unlockToken)
         val sent = JSONArray()
         photos.take(6).forEachIndexed { k, (bmp, part) ->
             if (abort?.fired == true) throw java.io.InterruptedIOException("cancelled")
@@ -110,9 +110,9 @@ object PhotoInbox {
     }
 
     /** The answer for scan [id], or null while it is still being checked. */
-    fun scanResult(id: String, abort: Abort? = null): JSONObject? {
+    fun scanResult(id: String, abort: Abort? = null, unlockToken: String? = null): JSONObject? {
         require(Regex("[0-9a-f]{16}").matches(id))
-        val (code, text) = call("GET", "/v1/scan/$id", null, null, abort)
+        val (code, text) = call("GET", "/v1/scan/$id", null, null, abort, unlockToken)
         return when (code) {
             200 -> JSONObject(text)
             404 -> null
@@ -159,9 +159,9 @@ object PhotoInbox {
     }
 
     /** Starts an upload; the relay picks the folder. Returns (id, ticket). */
-    private fun begin(type: String, regionId: String, name: String, abort: Abort? = null): Pair<String, String> {
+    private fun begin(type: String, regionId: String, name: String, abort: Abort? = null, unlockToken: String? = null): Pair<String, String> {
         val body = JSONObject().put("type", type).put("region", regionId).put("name", name)
-        val r = JSONObject(request("POST", "/v1/begin", "application/json", body.toString().toByteArray(), abort = abort))
+        val r = JSONObject(request("POST", "/v1/begin", "application/json", body.toString().toByteArray(), abort = abort, unlockToken = unlockToken))
         return r.getString("id") to r.getString("ticket")
     }
 
@@ -176,15 +176,15 @@ object PhotoInbox {
     }
 
     /** One request that must succeed; returns the response body. */
-    private fun request(method: String, path: String, type: String, body: ByteArray, ticket: String? = null, abort: Abort? = null): String {
-        val (code, text) = call(method, path, type to body, ticket, abort)
+    private fun request(method: String, path: String, type: String, body: ByteArray, ticket: String? = null, abort: Abort? = null, unlockToken: String? = null): String {
+        val (code, text) = call(method, path, type to body, ticket, abort, unlockToken)
         if (code !in 200..299) throw org.openwild.app.core.OnlineException(
             org.openwild.app.core.OnlineFailure.fromHttp(code) ?: org.openwild.app.core.OnlineFailure.FAILED, "Upload failed ($code)",
         )
         return text
     }
 
-    private fun call(method: String, path: String, body: Pair<String, ByteArray>?, ticket: String?, abort: Abort? = null): Pair<Int, String> {
+    private fun call(method: String, path: String, body: Pair<String, ByteArray>?, ticket: String?, abort: Abort? = null, unlockToken: String? = null): Pair<Int, String> {
         val url = URL(RELAY + path)
         require(url.host == RELAY_HOST && url.protocol == "https")
         val conn = url.openConnection() as HttpURLConnection
@@ -197,6 +197,7 @@ object PhotoInbox {
             conn.setRequestProperty("Accept", "application/json")
             conn.setRequestProperty("User-Agent", "OpenWild/${BuildConfig.VERSION_NAME}")
             if (ticket != null) conn.setRequestProperty("X-Upload-Ticket", ticket)
+            if (unlockToken != null) conn.setRequestProperty(org.openwild.app.core.OnlineUnlock.HEADER_NAME, unlockToken)
             if (body != null) {
                 conn.doOutput = true
                 conn.setRequestProperty("Content-Type", body.first)

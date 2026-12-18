@@ -1,7 +1,8 @@
 {
   // OpenWild upload relay. Deploy: npx wrangler deploy (from relay/).
   // Secrets (never in this file): TICKET_KEY, and GH_APP_ID + GH_APP_PRIVATE_KEY (GitHub App, preferred)
-  // or GH_TOKEN (fine-grained token, contents:write on the inbox repo only), and PLANTNET_API_KEY (Pl@ntNet, for /v1/plantnet). Set with: npx wrangler secret put NAME
+  // or GH_TOKEN (fine-grained token, contents:write on the inbox repo only), PLANTNET_API_KEY (Pl@ntNet, for /v1/plantnet),
+  // and for the $4.99 online search unlock: UNLOCK_KEY, STRIPE_SECRET_KEY, STRIPE_PRICE_ID, STRIPE_WEBHOOK_SECRET. Set with: npx wrangler secret put NAME
   "name": "openwild-relay",
   "main": "src/index.js",
   "compatibility_date": "2025-12-01",

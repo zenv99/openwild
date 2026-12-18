@@ -52,7 +52,7 @@ import kotlin.math.roundToInt
  * One "Identify online" button. Every online source the app has runs at the same time, each with its own
  * time limit; one that fails or times out never hides the others. The on-device answer stays on screen.
  */
-class OnlineId(private val scope: CoroutineScope, val plantNet: PlantNet, val deep: OnlineCheck) {
+class OnlineId(private val scope: CoroutineScope, val plantNet: PlantNet, val deep: OnlineCheck, private val isUnlocked: () -> Boolean = { true }) {
     enum class Source { PLANTNET, DEEP }
 
     sealed interface Src {
@@ -80,6 +80,14 @@ class OnlineId(private val scope: CoroutineScope, val plantNet: PlantNet, val de
 
     fun start(regionId: String, photos: List<Photo>, offlineTop: String) {
         cancelJobs()
+        if (!isUnlocked()) {
+            _state.value = State(
+                started = false,
+                plantNet = Src.Unavailable(OnlineFailure.PAYMENT_REQUIRED),
+                deep = Src.Unavailable(OnlineFailure.PAYMENT_REQUIRED),
+            )
+            return
+        }
         last = Triple(regionId, photos, offlineTop)
         _state.value = State(started = true)
         Source.entries.forEach { launch(it) }
@@ -136,6 +144,7 @@ class OnlineId(private val scope: CoroutineScope, val plantNet: PlantNet, val de
             }
             Source.DEEP -> {
                 if (!deep.available) { set(source, Src.Unavailable(OnlineFailure.NOT_SET_UP)); return }
+                if (!deep.unlocked) { set(source, Src.Unavailable(OnlineFailure.PAYMENT_REQUIRED)); return }
                 set(source, Src.Working(now, 0, minOf(photos.size, 6), uploading = true))
                 jobs[source] = scope.launch {
                     try {
@@ -189,6 +198,7 @@ private fun failureText(f: OnlineFailure): Int = when (f) {
     OnlineFailure.TIMED_OUT -> R.string.oid_fail_timeout
     OnlineFailure.BUSY -> R.string.oid_fail_busy
     OnlineFailure.NO_KEY -> R.string.oid_fail_key
+    OnlineFailure.PAYMENT_REQUIRED -> R.string.oid_fail_paywall
     OnlineFailure.NOT_RECOGNIZED -> R.string.oid_fail_none
     OnlineFailure.NOT_SET_UP -> R.string.oid_fail_off
     OnlineFailure.FAILED -> R.string.oid_fail_other
@@ -197,6 +207,8 @@ private fun failureText(f: OnlineFailure): Int = when (f) {
 @Composable
 fun OnlineIdCard(state: UiState, vm: AppViewModel) {
     val oid = vm.onlineId
+    val unlock = vm.onlineUnlock
+    val unlockState by unlock.state.collectAsState()
     val res = state.result ?: return
     val pack = vm.pack ?: return
     val s by oid.state.collectAsState()
@@ -215,9 +227,14 @@ fun OnlineIdCard(state: UiState, vm: AppViewModel) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Cloud, null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.oid_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(if (unlockState.unlocked) R.string.oid_title else R.string.paywall_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
             }
-            if (!s.started) {
+            if (!unlockState.unlocked) {
+                OnlineSearchPaywallBlock(unlock)
+            } else if (!s.started) {
                 Text(stringResource(R.string.oid_pitch), style = MaterialTheme.typography.bodySmall)
                 if (fungi) {
                     Text(stringResource(R.string.plantnet_fungi_note), style = MaterialTheme.typography.bodySmall,
@@ -371,7 +388,7 @@ private fun SourceRow(id: String, src: OnlineId.Src, onRetry: () -> Unit) {
             }
         }
         val canRetry = (src is OnlineId.Src.Stopped) ||
-            (src is OnlineId.Src.Unavailable && src.why != OnlineFailure.NOT_SET_UP && src.why != OnlineFailure.NO_KEY)
+            (src is OnlineId.Src.Unavailable && src.why != OnlineFailure.NOT_SET_UP && src.why != OnlineFailure.NO_KEY && src.why != OnlineFailure.PAYMENT_REQUIRED)
         if (canRetry) TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
     }
 }

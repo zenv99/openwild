@@ -546,6 +546,7 @@
     <string name="oid_fail_timeout">timed out</string>
     <string name="oid_fail_busy">service busy or daily limit reached, try later</string>
     <string name="oid_fail_key">not set up yet</string>
+    <string name="oid_fail_paywall">requires $4.99 online search unlock</string>
     <string name="oid_fail_none">no plant recognised in these photos</string>
     <string name="oid_fail_off">not turned on in this app</string>
     <string name="oid_fail_other">the service did not answer</string>
@@ -620,5 +621,20 @@
     <string name="invite_send_for">For: %1$s</string>
     <string name="invite_send_body">Thank you for helping! Add a photo if you have one, and choose what to include below. Everything is optional.</string>
     <string name="invite_photos_added">Photos added: %1$d</string>
+    <string name="paywall_title">Online search — $4.99 (beta)</string>
+    <string name="paywall_free_note">Offline OpenWild is always free — all region packs, offline ID, survival guides, and safety info work without internet.</string>
+    <string name="paywall_beta_note">Unlock online search for a one-time $4.99 beta fee to help cover cloud search API costs. No account required.</string>
+    <string name="paywall_unlock_button">Unlock online search — $4.99</string>
+    <string name="paywall_restore_button">Enter unlock code / Restore</string>
+    <string name="paywall_checkout_pending">Beta checkout is staged and will open once live billing is enabled. Offline ID works right now.</string>
+    <string name="paywall_enter_code_title">Enter unlock code</string>
+    <string name="paywall_enter_code_body">Paste your OpenWild unlock code (starting with OW1.) or your openwild://unlock link from checkout.</string>
+    <string name="paywall_code_label">Unlock code</string>
+    <string name="paywall_verifying">Verifying unlock code…</string>
+    <string name="paywall_verify_button">Verify &amp; unlock</string>
+    <string name="paywall_unlocked_status">Online search unlocked</string>
+    <string name="paywall_unlocked_detail">Thank you for supporting OpenWild. Online search is active on this device, and offline packs remain free.</string>
+    <string name="paywall_unlocked_toast">Online search unlocked!</string>
+    <string name="paywall_invalid_toast">Could not verify unlock code.</string>
 </resources>
 

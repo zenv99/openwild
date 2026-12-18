@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Button
@@ -52,6 +53,7 @@ import org.openwild.app.BuildConfig
 import org.openwild.app.R
 import org.openwild.app.ui.AppViewModel
 import org.openwild.app.ui.Contribute
+import org.openwild.app.ui.OnlineSearchAboutBlock
 import org.openwild.app.ui.Footer
 import org.openwild.app.ui.Screen
 import org.openwild.app.ui.ScrollColumn
@@ -87,6 +89,11 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
         SectionCard(stringResource(R.string.updates_title), Icons.Filled.Update, MaterialTheme.colorScheme.primary) {
             Text(stringResource(R.string.updates_body))
             Text(BuildConfig.REPO_URL, fontWeight = FontWeight.Bold)
+        }
+
+        // Online search unlock ($4.99 beta); offline OpenWild stays 100% free
+        SectionCard(stringResource(R.string.paywall_title), Icons.Filled.Cloud, MaterialTheme.colorScheme.primary) {
+            OnlineSearchAboutBlock(vm.onlineUnlock)
         }
 
         // Donate: Bitcoin and Monero, each with a QR code and a copy button
