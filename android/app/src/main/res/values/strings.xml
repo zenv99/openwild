@@ -424,7 +424,7 @@
     <string name="parts_title">Parts identified</string>
     <string name="also_called">Also called: %1$s</string>
     <string name="report_ask_title">Wrong identification</string>
-    <string name="report_optimize">Send data to Open Wild to optimize.</string>
+    <string name="report_optimize">Tell us the identification was wrong. Your report goes only to OpenWild.</string>
     <string name="report_ask_body">The app said %1$s.</string>
     <string name="report_unknown">not sure what it is</string>
     <string name="report_guess">What do you think it is?</string>
@@ -636,5 +636,26 @@
     <string name="paywall_unlocked_detail">Thank you for supporting OpenWild. Online search is active on this device, and offline packs remain free.</string>
     <string name="paywall_unlocked_toast">Online search unlocked!</string>
     <string name="paywall_invalid_toast">Could not verify unlock code.</string>
-</resources>
 
+    <!-- Report error: opened only by tapping "Report error" (Results screen, About). Never pops up by itself. -->
+    <string name="err_button">Report error</string>
+    <string name="err_title">Report error</string>
+    <string name="err_intro">Tell us what went wrong. Pick a reason, add a note if you like, then tap Send.</string>
+    <string name="err_reason_label">What went wrong?</string>
+    <string name="err_reason_wrong">Wrong plant match</string>
+    <string name="err_reason_photo">Missing reference photo</string>
+    <string name="err_reason_online">Online search failed</string>
+    <string name="err_reason_bug">App bug / crash</string>
+    <string name="err_reason_other">Other</string>
+    <string name="err_note">What happened? (optional)</string>
+    <string name="err_with_photos">Attach my %1$d photo(s) so we can see the problem (location and camera details removed)</string>
+    <string name="err_location_opt_in">Include approximate location. Off unless you tick this.</string>
+    <string name="err_diagnostics">Included to help fix it: %1$s</string>
+    <string name="err_privacy">No account, contacts, phone ID or location unless you tick it. Nothing is sent unless you tap Send.</string>
+    <string name="err_send">Send report</string>
+    <string name="err_copy">Copy report</string>
+    <string name="err_copied">Report copied. You can paste it into an email.</string>
+    <string name="err_sent">Error report sent. Thank you!</string>
+    <string name="err_queued">Saved on this phone. It will send by itself when you are back online.</string>
+    <string name="err_about_body">Something not working, a wrong match, or a missing photo? Send an error report straight from the app.</string>
+</resources>
