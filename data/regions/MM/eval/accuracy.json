@@ -1,12 +1,12 @@
 {
- "photos_tested": 29141,
- "species_tested": 5989,
- "species_total": 6678,
+ "photos_tested": 32262,
+ "species_tested": 6904,
+ "species_total": 7958,
  "top_k": {
-  "top1": 0.3836,
-  "top3": 0.497,
-  "top5": 0.5478,
-  "top10": 0.6123
+  "top1": 0.3706,
+  "top3": 0.4832,
+  "top5": 0.5324,
+  "top10": 0.5957
  },
  "median_rank": 4.0,
  "most_confused": [
@@ -26,13 +26,18 @@
    "times": 6
   },
   {
+   "true": "Camphora parthenoxylon",
+   "shown_first": "Cinnamomum parthenoxylon",
+   "times": 5
+  },
+  {
    "true": "Daphne composita",
    "shown_first": "Eriosolena involucrata",
    "times": 5
   },
   {
-   "true": "Eriosolena involucrata",
-   "shown_first": "Daphne composita",
+   "true": "Blinkworthia lycioides",
+   "shown_first": "Argyreia lycioides",
    "times": 5
   },
   {
@@ -41,8 +46,8 @@
    "times": 5
   },
   {
-   "true": "Camphora parthenoxylon",
-   "shown_first": "Cinnamomum parthenoxylon",
+   "true": "Leea alata",
+   "shown_first": "Leea rubra",
    "times": 4
   },
   {
@@ -53,6 +58,11 @@
   {
    "true": "Aleuritopteris rufa",
    "shown_first": "Hemionitis gmorgana",
+   "times": 4
+  },
+  {
+   "true": "Staurogyne spathulata",
+   "shown_first": "Staurogyne spatulata",
    "times": 4
   },
   {
@@ -68,6 +78,16 @@
   {
    "true": "Adenia cardiophylla",
    "shown_first": "Adenia heterophylla",
+   "times": 4
+  },
+  {
+   "true": "Koenigia nummularifolia",
+   "shown_first": "Koenigia nummulariifolia",
+   "times": 4
+  },
+  {
+   "true": "Monotropa uniflora",
+   "shown_first": "Monotropastrum humile",
    "times": 4
   },
   {
@@ -96,8 +116,13 @@
    "times": 4
   },
   {
-   "true": "Leea rubra",
-   "shown_first": "Leea alata",
+   "true": "Eriosolena involucrata",
+   "shown_first": "Daphne composita",
+   "times": 4
+  },
+  {
+   "true": "Argyreia lycioides",
+   "shown_first": "Blinkworthia lycioides",
    "times": 4
   },
   {
@@ -118,6 +143,11 @@
   {
    "true": "Rhododendron haematodes",
    "shown_first": "Rhododendron sanguineum",
+   "times": 3
+  },
+  {
+   "true": "Leontopodium jacotianum",
+   "shown_first": "Leontopodium himalayanum",
    "times": 3
   },
   {
@@ -146,6 +176,11 @@
    "times": 3
   },
   {
+   "true": "Psydrax dicoccos",
+   "shown_first": "Psydrax umbellatus",
+   "times": 3
+  },
+  {
    "true": "Cautleya spicata",
    "shown_first": "Cautleya gracilis",
    "times": 3
@@ -153,11 +188,6 @@
   {
    "true": "Argyreia capitiformis",
    "shown_first": "Erycibe peguensis",
-   "times": 3
-  },
-  {
-   "true": "Leea alata",
-   "shown_first": "Leea rubra",
    "times": 3
   },
   {
@@ -176,38 +206,8 @@
    "times": 3
   },
   {
-   "true": "Dryopteris hirtipes",
-   "shown_first": "Dryopteris scottii",
-   "times": 3
-  },
-  {
    "true": "Sphaeropteris chinensis",
-   "shown_first": "Alsophila spinulosa",
-   "times": 3
-  },
-  {
-   "true": "Cephalanthera damasonium",
-   "shown_first": "Cephalanthera longifolia",
-   "times": 3
-  },
-  {
-   "true": "Cibotium barometz",
-   "shown_first": "Diplazium polypodioides",
-   "times": 3
-  },
-  {
-   "true": "Dendrobium fimbriatum",
-   "shown_first": "Dendrobium gibsonii",
-   "times": 3
-  },
-  {
-   "true": "Pecteilis susannae",
-   "shown_first": "Pecteilis gigantea",
-   "times": 3
-  },
-  {
-   "true": "Adonidia merrillii",
-   "shown_first": "Areca catechu",
+   "shown_first": "Alsophila costularis",
    "times": 3
   }
  ],
@@ -323,6 +323,11 @@
    "top1": 0.0
   },
   {
+   "species": "Polypogon interruptus",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
    "species": "Embelia vestita",
    "photos": 8,
    "top1": 0.0
@@ -404,11 +409,6 @@
   },
   {
    "species": "Phaulopsis imbricata",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Momordica dioica",
    "photos": 7,
    "top1": 0.0
   }
