@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.ReportProblem
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -230,6 +231,13 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.report_wrong))
             }
+        }
+        // Report error: wrong match, missing reference photo, failed online search or a bug. Always shown, offline too.
+        val errors = org.openwild.app.ui.rememberErrorReporter(state, vm, org.openwild.app.core.ErrorReport.Screen.RESULTS)
+        OutlinedButton(onClick = { errors.open() }, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Filled.ReportProblem, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.err_button))
         }
         Footer()
     }

@@ -123,7 +123,12 @@ fun AboutScreen(state: UiState, vm: AppViewModel) {
         // 5. Feedback and support
         SectionCard(stringResource(R.string.feedback_title), Icons.Filled.Feedback, MaterialTheme.colorScheme.primary) {
             Text(stringResource(R.string.feedback_body))
-            Button(onClick = { Contribute.sendFeedback(context) }, modifier = Modifier.fillMaxWidth()) {
+            val errors = org.openwild.app.ui.rememberErrorReporter(state, vm, org.openwild.app.core.ErrorReport.Screen.ABOUT)
+            Button(onClick = { errors.open() }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.err_button))
+            }
+            Text(stringResource(R.string.err_about_body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedButton(onClick = { Contribute.sendFeedback(context) }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.feedback_send))
             }
         }
