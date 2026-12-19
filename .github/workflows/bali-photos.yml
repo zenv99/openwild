@@ -262,6 +262,14 @@ jobs:
           print("COVERAGE licences", collections.Counter(x["license"] for x in rows))
           print("COVERAGE stages", collections.Counter(x["stage"] for x in rows))
           PY
+      - name: Restore hidden donor photo stores (folded into the country pack)
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          df -h . | tail -1
+          python pipeline/scripts/restore_donor_photos.py "${{ inputs.region }}"
+          df -h . | tail -1
       - name: Build packs (fingerprints with the phone's model) + accuracy report
         if: inputs.publish == 'true' || inputs.max_species != ''
         run: |
