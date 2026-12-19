@@ -408,8 +408,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 if (pair != null) {
                     activeEmbedder = pair.first
+                    // Name matches (plants with no reference photo) keep the pack's text-prototype penalty.
+                    // The boost file's name-match offset is not added: lifting every name match onto the
+                    // photo-match scale let plants with no photo outrank plants matched by real photos.
                     val prm = org.openwild.app.core.ConfidenceParams.calibrated(focus.params, "bioclip2")
-                        .copy(textProtoPenalty = -focus.boostTextOffset)
+                        .copy(textProtoPenalty = focus.params.textProtoPenalty.coerceAtLeast(0.0))
                     identifier = Identifier(pair.second, focus.species, prm, null)
                     libraries = emptyList()
                     usingUpgrade = true
