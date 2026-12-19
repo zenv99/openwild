@@ -21,18 +21,18 @@
     <string name="credits">Photo credits</string>
 
     <!-- Capture -->
-    <string name="capture_title">Take 1–5 photos</string>
+    <string name="capture_title">Take a photo, then tap Identify</string>
     <string name="what_is_it">What is it?</string>
     <string name="kind_any">Not sure</string>
     <string name="kind_plant">Plant</string>
     <string name="kind_fungus">Mushroom</string>
-    <string name="hint_plant">Tip: photograph the whole plant, a leaf up close, and any flower or fruit.</string>
-    <string name="hint_fungus">Tip: photograph the cap, the underside (gills or pores), and the stem down to the base. Dig the base out gently.</string>
+    <string name="hint_plant">One photo is enough. Tip: fill the frame with the plant, and show a leaf, flower or fruit if you can.</string>
+    <string name="hint_fungus">One photo is enough. Tip: show the cap; more photos of the underside (gills or pores) and the stem base help. Dig the base out gently.</string>
     <string name="take_photo">Take photo</string>
     <string name="from_gallery">From gallery</string>
     <string name="photo_part">This photo shows:</string>
-    <string name="photo_order_plants">For a better match, start with a close-up of the flower or bud, then the leaves, then the whole plant.</string>
-    <string name="photo_order_fungi">For a better match, start with the cap, then the underside, then the stem base.</string>
+    <string name="photo_order_plants">Add more angles for better accuracy (optional), such as a close-up of a flower or bud, the leaves, or the whole plant.</string>
+    <string name="photo_order_fungi">Add more angles for better accuracy (optional), such as the cap, the underside, or the stem base.</string>
     <string name="part_whole">Whole</string>
     <string name="part_leaf">Leaf</string>
     <string name="part_flower_fruit">Flower / fruit</string>
@@ -42,6 +42,15 @@
     <string name="part_stem_base">Stem &amp; base</string>
     <string name="camera_permission">Camera permission is needed to take photos. You can still choose photos from your gallery.</string>
     <string name="identifying">Identifying…</string>
+    <plurals name="identify_n_photos">
+        <item quantity="one">Identify (%1$d photo)</item>
+        <item quantity="other">Identify (%1$d photos)</item>
+    </plurals>
+    <plurals name="capture_photo_count">
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <string name="capture_max_photos">%1$d photos (maximum)</string>
 
     <!-- Results -->
     <string name="results">Results</string>

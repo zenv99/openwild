@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -73,6 +74,7 @@ import androidx.core.view.doOnAttach
 import org.openwild.app.R
 import org.openwild.app.core.KingdomFilter
 import org.openwild.app.ui.AppViewModel
+import org.openwild.app.ui.CaptureIdentify
 import org.openwild.app.ui.Screen
 import org.openwild.app.ui.Photo
 import org.openwild.app.ui.PhotoPart
@@ -108,7 +110,8 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
     val providerHolder = remember { arrayOfNulls<ProcessCameraProvider>(1) }
     val previewHolder = remember { arrayOfNulls<PreviewView>(1) }
     val binding = remember { AtomicBoolean(false) }
-    val full = state.photos.size >= AppViewModel.MAX_PHOTOS
+    val photoCount = state.photos.size
+    val full = !CaptureIdentify.canAddPhoto(photoCount)
 
     DisposableEffect(bindAttempt) {
         onDispose {
@@ -206,7 +209,8 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
                     .padding(horizontal = 10.dp, vertical = 6.dp),
             )
             Text(
-                "${state.photos.size}/${AppViewModel.MAX_PHOTOS}",
+                if (full) stringResource(R.string.capture_max_photos, photoCount)
+                else pluralStringResource(R.plurals.capture_photo_count, photoCount, photoCount),
                 color = Color.White,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(14.dp)
@@ -262,27 +266,46 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
                     },
             )
 
+            // Balances the gallery button so the shutter stays centred. The Identify button is the
+            // full-width button below, shown as soon as there is one photo.
+            Spacer(Modifier.size(56.dp))
+        }
+
+        if (CaptureIdentify.showIdentifyButton(photoCount)) {
             Button(
                 onClick = { vm.identify() },
-                enabled = state.photos.isNotEmpty() && !state.busy,
-                modifier = Modifier.height(56.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = ForestDeep),
+                enabled = CaptureIdentify.canIdentify(photoCount, state.busy),
+                modifier = Modifier.fillMaxWidth().height(60.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Lime,
+                    contentColor = ForestDeep,
+                    disabledContainerColor = Lime.copy(alpha = 0.7f),
+                    disabledContentColor = ForestDeep,
+                ),
             ) {
                 if (state.busy) {
-                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = ForestDeep)
+                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = ForestDeep)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.identifying), fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleMedium)
                 } else {
-                    Text(stringResource(R.string.identify), fontWeight = FontWeight.ExtraBold)
+                    Text(
+                        pluralStringResource(R.plurals.identify_n_photos, photoCount, photoCount),
+                        fontWeight = FontWeight.ExtraBold,
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                 }
             }
         }
 
         if (state.photos.isNotEmpty()) {
             Text(stringResource(R.string.photo_part), style = MaterialTheme.typography.labelLarge)
-            Text(
-                stringResource(if (state.filter == KingdomFilter.FUNGI) R.string.photo_order_fungi else R.string.photo_order_plants),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (CaptureIdentify.showOptionalMoreHint(photoCount)) {
+                Text(
+                    stringResource(if (state.filter == KingdomFilter.FUNGI) R.string.photo_order_fungi else R.string.photo_order_plants),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 itemsIndexed(state.photos) { i, photo -> Thumb(i, photo, state.filter, vm) }
             }
