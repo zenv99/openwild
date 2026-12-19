@@ -56,7 +56,9 @@ class PrototypeIndex(
                 val sp = speciesOf[j]
                 if (allowed != null && !allowed[sp]) continue
                 val base = j * dim
-                val penalty = if (isText[j]) textPenalty else 0.0
+                // Text prototypes may be penalised, never boosted: a negative penalty would lift name-only
+                // plants above plants matched by real reference photos.
+                val penalty = if (isText[j]) textPenalty.coerceAtLeast(0.0) else 0.0
                 for (p in 0 until n) {
                     val sim = dot(embeddings[p], base) * scales[j] - penalty
                     if (sim > out[p][sp]) out[p][sp] = sim
