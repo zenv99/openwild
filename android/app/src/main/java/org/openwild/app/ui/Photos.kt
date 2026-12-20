@@ -119,6 +119,38 @@ fun SpeciesThumb(pack: RegionPack, i: Int, tint: Color, size: Dp = 52.dp) {
 }
 
 /**
+ * Wide cover photo of one species, cropped to fill, for the top match card on the results screen.
+ * Shows a leaf icon when the species has no displayable photo. A photo borrowed from a related species
+ * is labelled so it is never mistaken for this species.
+ */
+@Composable
+fun SpeciesCover(pack: RegionPack, i: Int, modifier: Modifier = Modifier) {
+    val key = "${pack.regionId}:${pack.version}:$i"
+    val bmp by produceState(CoverCache.cache.get(key), key) {
+        if (value == null && pack.hasPhotos) {
+            value = withContext(Dispatchers.IO) { decode(pack.coverImage(i)) }?.also { CoverCache.cache.put(key, it) }
+        }
+    }
+    val borrowed = remember(key) { pack.photoCount(i) == 0 }
+    Box(modifier.background(org.openwild.app.ui.theme.Leaf.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+        val b = bmp
+        if (b != null) {
+            Image(b, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            if (borrowed) {
+                Text(
+                    stringResource(R.string.related_tile), color = Color.White, style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.align(Alignment.BottomStart).padding(10.dp)
+                        .clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+            }
+        } else {
+            Icon(Icons.Filled.Eco, null, tint = org.openwild.app.ui.theme.Leaf, modifier = Modifier.size(48.dp))
+        }
+    }
+}
+
+/**
  * Photo card for grids and carousels: the cover photo fills the card, the name sits on a dark fade,
  * and a danger badge sits on top. Falls back to a leaf icon on a tinted card.
  */

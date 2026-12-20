@@ -22,8 +22,8 @@ object ErrorReport {
         OTHER("other"),
     }
 
-    /** The relay accepts at most 12 photos per report; a report never needs more than a few. */
-    const val MAX_PHOTOS = 5
+    /** The relay accepts at most this many photos per report. */
+    const val MAX_PHOTOS = 12
     const val MAX_NOTE = 1000
     const val KIND = "error_report"
 

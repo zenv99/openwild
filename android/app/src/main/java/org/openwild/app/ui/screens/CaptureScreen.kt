@@ -94,8 +94,9 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
     val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasCamera = it }
     LaunchedEffect(Unit) { if (!hasCamera) cameraPermission.launch(Manifest.permission.CAMERA) }
 
+    // No pick limit of our own: the system picker allows as many photos as it supports.
     val gallery = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(AppViewModel.MAX_PHOTOS),
+        ActivityResultContracts.PickMultipleVisualMedia(),
     ) { uris -> uris.forEach { vm.addPhoto(it) } }
 
     val imageCapture = remember {
@@ -209,8 +210,7 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
                     .padding(horizontal = 10.dp, vertical = 6.dp),
             )
             Text(
-                if (full) stringResource(R.string.capture_max_photos, photoCount)
-                else pluralStringResource(R.plurals.capture_photo_count, photoCount, photoCount),
+                pluralStringResource(R.plurals.capture_photo_count, photoCount, photoCount),
                 color = Color.White,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(14.dp)
@@ -271,11 +271,23 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
             Spacer(Modifier.size(56.dp))
         }
 
+        if (state.photos.isNotEmpty()) {
+            if (CaptureIdentify.showOptionalMoreHint(photoCount)) {
+                Text(
+                    stringResource(if (state.filter == KingdomFilter.FUNGI) R.string.photo_order_fungi else R.string.photo_order_plants),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                itemsIndexed(state.photos) { i, photo -> Thumb(i, photo, state.filter, vm) }
+            }
+        }
         if (CaptureIdentify.showIdentifyButton(photoCount)) {
             Button(
                 onClick = { vm.identify() },
                 enabled = CaptureIdentify.canIdentify(photoCount, state.busy),
-                modifier = Modifier.fillMaxWidth().height(60.dp),
+                modifier = Modifier.fillMaxWidth().height(64.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Lime,
                     contentColor = ForestDeep,
@@ -297,19 +309,6 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
             }
         }
 
-        if (state.photos.isNotEmpty()) {
-            Text(stringResource(R.string.photo_part), style = MaterialTheme.typography.labelLarge)
-            if (CaptureIdentify.showOptionalMoreHint(photoCount)) {
-                Text(
-                    stringResource(if (state.filter == KingdomFilter.FUNGI) R.string.photo_order_fungi else R.string.photo_order_plants),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                itemsIndexed(state.photos) { i, photo -> Thumb(i, photo, state.filter, vm) }
-            }
-        }
         Spacer(Modifier.height(4.dp))
     }
 }

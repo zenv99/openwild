@@ -23,13 +23,14 @@ class CaptureIdentifyTest {
     }
 
     @Test
-    fun morePhotosStayOptionalUpToTheMaximum() {
-        assertEquals(5, CaptureIdentify.MAX_PHOTOS)
-        for (n in 0 until CaptureIdentify.MAX_PHOTOS) assertTrue(CaptureIdentify.canAddPhoto(n))
-        assertFalse(CaptureIdentify.canAddPhoto(CaptureIdentify.MAX_PHOTOS))
+    fun anyNumberOfPhotosCanBeSubmitted() {
+        // No five-photo cap: well past five photos, more can still be added and identified.
+        assertTrue(CaptureIdentify.MAX_PHOTOS >= 20)
+        for (n in 1..20) {
+            assertTrue("count $n", CaptureIdentify.canAddPhoto(n))
+            assertTrue("count $n", CaptureIdentify.canIdentify(n))
+            assertTrue("count $n", CaptureIdentify.showOptionalMoreHint(n))
+        }
         assertFalse(CaptureIdentify.showOptionalMoreHint(0))
-        assertTrue(CaptureIdentify.showOptionalMoreHint(1))
-        assertTrue(CaptureIdentify.showOptionalMoreHint(CaptureIdentify.MAX_PHOTOS - 1))
-        assertFalse(CaptureIdentify.showOptionalMoreHint(CaptureIdentify.MAX_PHOTOS))
     }
 }
