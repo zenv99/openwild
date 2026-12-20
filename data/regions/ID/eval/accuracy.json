@@ -1,38 +1,28 @@
 {
- "photos_tested": 42614,
- "species_tested": 5214,
- "species_total": 5658,
+ "photos_tested": 53604,
+ "species_tested": 6497,
+ "species_total": 7300,
  "top_k": {
-  "top1": 0.3913,
-  "top3": 0.5093,
-  "top5": 0.5597,
-  "top10": 0.6217
+  "top1": 0.4308,
+  "top3": 0.5539,
+  "top5": 0.6036,
+  "top10": 0.6662
  },
- "median_rank": 3.0,
+ "median_rank": 2.0,
  "most_confused": [
-  {
-   "true": "Microsorum membranifolium",
-   "shown_first": "Phymatosorus membranifolius",
-   "times": 11
-  },
   {
    "true": "Phymatosorus membranifolius",
    "shown_first": "Microsorum membranifolium",
    "times": 10
   },
   {
-   "true": "Pneumatopteris callosa",
-   "shown_first": "Thelypteris callosa",
-   "times": 9
+   "true": "Microsorum membranifolium",
+   "shown_first": "Phymatosorus membranifolius",
+   "times": 10
   },
   {
-   "true": "Sphaerostephanos heterocarpos",
-   "shown_first": "Thelypteris heterocarpos",
-   "times": 9
-  },
-  {
-   "true": "Thelypteris callosa",
-   "shown_first": "Pneumatopteris callosa",
+   "true": "Eryngium moluccanum",
+   "shown_first": "Sanicula elata",
    "times": 9
   },
   {
@@ -41,13 +31,38 @@
    "times": 9
   },
   {
-   "true": "Alocasia macrorrhizos",
-   "shown_first": "Leucocasia gigantea",
+   "true": "Glochidion obscurum",
+   "shown_first": "Phyllanthus obscurus",
+   "times": 9
+  },
+  {
+   "true": "Thelypteris callosa",
+   "shown_first": "Pneumatopteris callosa",
+   "times": 9
+  },
+  {
+   "true": "Sanicula elata",
+   "shown_first": "Eryngium moluccanum",
+   "times": 9
+  },
+  {
+   "true": "Sphaerostephanos heterocarpos",
+   "shown_first": "Thelypteris heterocarpos",
+   "times": 9
+  },
+  {
+   "true": "Pneumatopteris callosa",
+   "shown_first": "Thelypteris callosa",
    "times": 8
   },
   {
-   "true": "Amblovenatum immersum",
-   "shown_first": "Thelypteris immersa",
+   "true": "Vanda perplexa",
+   "shown_first": "Vanda limbata",
+   "times": 7
+  },
+  {
+   "true": "Maesa haplobotrys",
+   "shown_first": "Maesa edulis",
    "times": 7
   },
   {
@@ -56,38 +71,58 @@
    "times": 7
   },
   {
-   "true": "Glochidion obscurum",
-   "shown_first": "Phyllanthus obscurus",
+   "true": "Marsilea minuta",
+   "shown_first": "Marsilea crenata",
    "times": 7
   },
   {
-   "true": "Solanum poka",
-   "shown_first": "Solanum pubescens",
+   "true": "Cleome rutidosperma",
+   "shown_first": "Sieruela rutidosperma",
    "times": 7
   },
   {
-   "true": "Breynia androgyna",
-   "shown_first": "Phyllanthus androgynus",
-   "times": 6
-  },
-  {
-   "true": "Stachytarpheta jamaicensis",
-   "shown_first": "Stachytarpheta urticifolia",
-   "times": 6
-  },
-  {
-   "true": "Hymenocallis littoralis",
-   "shown_first": "Hymenocallis caribaea",
-   "times": 6
-  },
-  {
-   "true": "Solanum pubescens",
-   "shown_first": "Solanum poka",
-   "times": 6
+   "true": "Thelypteris immersa",
+   "shown_first": "Amblovenatum immersum",
+   "times": 7
   },
   {
    "true": "Marsilea crenata",
    "shown_first": "Marsilea minuta",
+   "times": 7
+  },
+  {
+   "true": "Maesa edulis",
+   "shown_first": "Maesa haplobotrys",
+   "times": 7
+  },
+  {
+   "true": "Phyllanthus obscurus",
+   "shown_first": "Glochidion obscurum",
+   "times": 7
+  },
+  {
+   "true": "Hymenocallis caribaea",
+   "shown_first": "Hymenocallis littoralis",
+   "times": 7
+  },
+  {
+   "true": "Hoya inconspicua",
+   "shown_first": "Hoya halophila",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris parasitica",
+   "shown_first": "Christella parasitica",
+   "times": 6
+  },
+  {
+   "true": "Ageratum houstonianum",
+   "shown_first": "Ageratum conyzoides",
+   "times": 6
+  },
+  {
+   "true": "Nymphaea nouchali",
+   "shown_first": "Nymphaea rubra",
    "times": 6
   },
   {
@@ -96,135 +131,105 @@
    "times": 6
   },
   {
-   "true": "Sphagneticola calendulacea",
-   "shown_first": "Sphagneticola trilobata",
+   "true": "Voacanga gracilipes",
+   "shown_first": "Voacanga grandifolia",
    "times": 6
   },
   {
-   "true": "Boergesenia forbesii",
-   "shown_first": "Valonia utricularis",
+   "true": "Hoya halophila",
+   "shown_first": "Hoya inconspicua",
    "times": 6
   },
   {
-   "true": "Araucaria heterophylla",
-   "shown_first": "Araucaria columnaris",
+   "true": "Christella arida",
+   "shown_first": "Thelypteris arida",
    "times": 6
   },
   {
-   "true": "Phyllanthus vitis-idaea",
-   "shown_first": "Breynia vitis-idaea",
+   "true": "Christella parasitica",
+   "shown_first": "Thelypteris parasitica",
    "times": 6
-  },
-  {
-   "true": "Centrosema pubescens",
-   "shown_first": "Centrosema molle",
-   "times": 5
-  },
-  {
-   "true": "Medinilla speciosa",
-   "shown_first": "Medinilla cumingii",
-   "times": 5
   },
   {
    "true": "Acmella paniculata",
    "shown_first": "Acmella ciliata",
-   "times": 5
+   "times": 6
   },
   {
-   "true": "Ageratum houstonianum",
-   "shown_first": "Ageratum conyzoides",
-   "times": 5
+   "true": "Hemionitis tenuifolia",
+   "shown_first": "Cheilanthes tenuifolia",
+   "times": 6
   },
   {
-   "true": "Leucas aspera",
-   "shown_first": "Leucas lavandulifolia",
-   "times": 5
+   "true": "Thelypteris forsteri",
+   "shown_first": "Strophocaulon invisum",
+   "times": 6
   },
   {
-   "true": "Leucocasia gigantea",
-   "shown_first": "Alocasia macrorrhizos",
-   "times": 5
+   "true": "Amblovenatum immersum",
+   "shown_first": "Thelypteris immersa",
+   "times": 6
   },
   {
-   "true": "Breynia vitis-idaea",
-   "shown_first": "Phyllanthus vitis-idaea",
-   "times": 5
+   "true": "Adiantum raddianum",
+   "shown_first": "Adiantum capillus-veneris",
+   "times": 6
   },
   {
-   "true": "Cleome rutidosperma",
-   "shown_first": "Sieruela rutidosperma",
-   "times": 5
+   "true": "Thunbergia laurifolia",
+   "shown_first": "Thunbergia grandiflora",
+   "times": 6
   },
   {
-   "true": "Clematis javana",
-   "shown_first": "Clematis gouriana",
-   "times": 5
+   "true": "Myrica javanica",
+   "shown_first": "Morella javanica",
+   "times": 6
   },
   {
-   "true": "Marsilea minuta",
-   "shown_first": "Marsilea crenata",
-   "times": 5
+   "true": "Indorouchera griffithiana",
+   "shown_first": "Hugonia griffithiana",
+   "times": 6
   },
   {
-   "true": "Vanda suavis",
-   "shown_first": "Vanda tricolor",
-   "times": 5
+   "true": "Sieruela rutidosperma",
+   "shown_first": "Cleome rutidosperma",
+   "times": 6
   },
   {
-   "true": "Hymenocallis caribaea",
-   "shown_first": "Hymenocallis littoralis",
-   "times": 5
+   "true": "Artocarpus altilis",
+   "shown_first": "Artocarpus horridus",
+   "times": 6
   },
   {
-   "true": "Parmotrema cristiferum",
-   "shown_first": "Parmotrema tinctorum",
-   "times": 5
+   "true": "Ludwigia perennis",
+   "shown_first": "Ludwigia hyssopifolia",
+   "times": 6
   },
   {
-   "true": "Mycaranthes latifolia",
-   "shown_first": "Mycaranthes sonkaris",
-   "times": 5
-  },
-  {
-   "true": "Balanophora abbreviata",
-   "shown_first": "Balanophora fungosa",
-   "times": 5
-  },
-  {
-   "true": "Thelypteris immersa",
-   "shown_first": "Amblovenatum immersum",
-   "times": 5
-  },
-  {
-   "true": "Talipariti tiliaceum",
-   "shown_first": "Hibiscus tiliaceus",
-   "times": 4
-  },
-  {
-   "true": "Ipomoea cairica",
-   "shown_first": "Ipomoea aquatica",
-   "times": 4
-  },
-  {
-   "true": "Lygodium circinnatum",
-   "shown_first": "Lygodium longifolium",
-   "times": 4
+   "true": "Thelypteris arida",
+   "shown_first": "Christella arida",
+   "times": 6
   }
  ],
  "hardest_species": [
   {
-   "species": "Ceiba pentandra",
-   "photos": 19,
-   "top1": 0.0
-  },
-  {
-   "species": "Persea americana",
+   "species": "Panicum repens",
    "photos": 18,
    "top1": 0.0
   },
   {
-   "species": "Bischofia javanica",
-   "photos": 17,
+   "species": "Celtis paniculata",
+   "photos": 16,
+   "top1": 0.0
+  },
+  {
+   "species": "Syzygium cerasiforme",
+   "photos": 16,
+   "top1": 0.0
+  },
+  {
+   "species": "Fimbristylis dichotoma",
+   "photos": 15,
    "top1": 0.0
   },
   {
@@ -233,47 +238,77 @@
    "top1": 0.0
   },
   {
-   "species": "Cordia dichotoma",
+   "species": "Paspalum scrobiculatum",
+   "photos": 15,
+   "top1": 0.0
+  },
+  {
+   "species": "Lespedeza cuneata",
    "photos": 14,
    "top1": 0.0
   },
   {
-   "species": "Syzygium cerasiforme",
+   "species": "Diospyros malabarica",
    "photos": 14,
    "top1": 0.0
   },
   {
-   "species": "Mallotus paniculatus",
+   "species": "Syzygium paniculatum",
+   "photos": 14,
+   "top1": 0.0
+  },
+  {
+   "species": "Dillenia pentagyna",
    "photos": 13,
    "top1": 0.0
   },
   {
-   "species": "Schleichera oleosa",
+   "species": "Jasminum didymum",
    "photos": 13,
    "top1": 0.0
   },
   {
-   "species": "Syzygium nervosum",
+   "species": "Operculina turpethum",
    "photos": 13,
    "top1": 0.0
   },
   {
-   "species": "Bulbostylis barbata",
-   "photos": 13,
-   "top1": 0.0
-  },
-  {
-   "species": "Piper nigrum",
+   "species": "Ficus caulocarpa",
    "photos": 13,
    "top1": 0.0
   },
   {
    "species": "Cinnamomum iners",
+   "photos": 13,
+   "top1": 0.0
+  },
+  {
+   "species": "Vincetoxicum flexuosum",
+   "photos": 13,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus sinuata",
    "photos": 12,
    "top1": 0.0
   },
   {
-   "species": "Paspalum conjugatum",
+   "species": "Setaria pumila",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Neptunia oleracea",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Thelypteris parasitica",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Oplismenus hirtellus",
    "photos": 12,
    "top1": 0.0
   },
@@ -283,132 +318,97 @@
    "top1": 0.0
   },
   {
-   "species": "Helicteres angustifolia",
+   "species": "Thelypteris immersa",
    "photos": 12,
    "top1": 0.0
   },
   {
-   "species": "Ficus caulocarpa",
+   "species": "Cordia dichotoma",
    "photos": 12,
    "top1": 0.0
   },
   {
-   "species": "Pupalia lappacea",
+   "species": "Amydrium zippelianum",
    "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Phyllostachys nigra",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Tinospora crispa",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Glochidion zeylanicum",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Psychotria serpens",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
-   "species": "Pleocnemia irregularis",
-   "photos": 11,
-   "top1": 0.0
-  },
-  {
-   "species": "Achyranthes bidentata",
-   "photos": 11,
-   "top1": 0.0
-  },
-  {
-   "species": "Digitaria setigera",
-   "photos": 11,
-   "top1": 0.0
-  },
-  {
-   "species": "Pogostemon cablin",
-   "photos": 11,
-   "top1": 0.0
-  },
-  {
-   "species": "Ehretia acuminata",
-   "photos": 11,
    "top1": 0.0
   },
   {
    "species": "Diplazium dilatatum",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Ehretia acuminata",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Bolbitis quoyana",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Sphaerostephanos heterocarpos",
    "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Cyperus polystachyos",
+   "species": "Digitaria ciliaris",
    "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Amischotolype glabrata",
+   "species": "Rhaphidophora hongkongensis",
    "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Rhizophora apiculata",
+   "species": "Blechnum orientale",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Brucea javanica",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Piper cubeba",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Paspalum conjugatum",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Meliosma simplicifolia",
    "photos": 10,
    "top1": 0.0
   },
   {
-   "species": "Flueggea virosa",
+   "species": "Asparagus racemosus",
    "photos": 10,
    "top1": 0.0
   },
   {
-   "species": "Vigna radiata",
+   "species": "Reholttumia truncata",
    "photos": 10,
    "top1": 0.0
   },
   {
-   "species": "Derris trifoliata",
+   "species": "Semecarpus longifolius",
    "photos": 10,
    "top1": 0.0
   },
   {
-   "species": "Lepisanthes rubiginosa",
+   "species": "Calophyllum calaba",
    "photos": 10,
    "top1": 0.0
   },
   {
-   "species": "Ganophyllum falcatum",
-   "photos": 10,
-   "top1": 0.0
-  },
-  {
-   "species": "Scleria terrestris",
-   "photos": 10,
-   "top1": 0.0
-  },
-  {
-   "species": "Oplismenus compositus",
-   "photos": 10,
-   "top1": 0.0
-  },
-  {
-   "species": "Ipomoea pes-tigridis",
-   "photos": 10,
-   "top1": 0.0
-  },
-  {
-   "species": "Lepisanthes fruticosa",
-   "photos": 10,
-   "top1": 0.0
-  },
-  {
-   "species": "Pogonatherum crinitum",
+   "species": "Pachygone ovata",
    "photos": 10,
    "top1": 0.0
   }
