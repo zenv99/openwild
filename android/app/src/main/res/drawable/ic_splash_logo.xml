@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OpenWild leaf mark for the system splash screen (original artwork, no background tile). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#95D5B2"
+        android:pathData="M54,22C34,34 28,56 36,76C40,84 48,88 54,88C60,88 68,84 72,76C80,56 74,34 54,22Z" />
+    <path android:fillColor="#1B4332" android:pathData="M53,40h2v48h-2z" />
+</vector>

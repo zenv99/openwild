@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ system splash: same background as the in-app startup screen and the leaf mark only. -->
+    <style name="Theme.OpenWild" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#04140F</item>
+        <item name="android:statusBarColor">#04140F</item>
+        <item name="android:navigationBarColor">#04140F</item>
+        <item name="android:windowSplashScreenBackground">#04140F</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+    </style>
+</resources>

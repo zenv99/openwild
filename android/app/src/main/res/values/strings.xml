@@ -133,6 +133,8 @@
     <string name="legacy_pack_remove">%1$s replaces %2$s. You can remove %2$s.</string>
     <string name="landing_forest_cd">Night forest with a fly agaric, glowing mushrooms, and a distant elephant</string>
     <string name="enter_openwild">Tap to continue</string>
+    <string name="startup_tagline">OFFLINE FIELD GUIDE</string>
+    <string name="startup_loading">Loading field guide…</string>
 
     <!-- Species page -->
     <string name="lookalikes">Lookalikes</string>
