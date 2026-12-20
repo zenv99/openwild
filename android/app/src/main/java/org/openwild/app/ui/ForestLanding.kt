@@ -5,6 +5,7 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -46,9 +47,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.openwild.app.R
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -220,13 +218,17 @@ private fun StartupBrand(motion: Boolean, showStatus: Boolean, modifier: Modifie
         Spacer(Modifier.height(26.dp))
         StartupProgress(motion)
         Box(Modifier.height(30.dp).padding(top = 10.dp), contentAlignment = Alignment.Center) {
-            AnimatedVisibility(visible = showStatus, enter = fadeIn(tween(300)), exit = fadeOut(tween(200))) {
-                Text(
-                    stringResource(R.string.startup_loading),
-                    color = Color.White.copy(alpha = 0.72f),
-                    fontSize = 13.sp,
-                )
-            }
+            val statusAlpha by animateFloatAsState(
+                targetValue = if (showStatus) 1f else 0f,
+                animationSpec = tween(300),
+                label = "status",
+            )
+            Text(
+                stringResource(R.string.startup_loading),
+                color = Color.White.copy(alpha = 0.72f),
+                fontSize = 13.sp,
+                modifier = Modifier.graphicsLayer { alpha = statusAlpha },
+            )
         }
     }
 }
