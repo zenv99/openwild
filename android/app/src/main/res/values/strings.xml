@@ -50,7 +50,6 @@
         <item quantity="one">%1$d photo</item>
         <item quantity="other">%1$d photos</item>
     </plurals>
-    <string name="capture_max_photos">%1$d photos (maximum)</string>
 
     <!-- Results -->
     <string name="results">Results</string>
@@ -667,4 +666,5 @@
     <string name="err_sent">Error report sent. Thank you!</string>
     <string name="err_queued">Saved on this phone. It will send by itself when you are back online.</string>
     <string name="err_about_body">Something not working, a wrong match, or a missing photo? Send an error report straight from the app.</string>
+    <string name="borrowed_photo_chip">Photo of a related plant</string>
 </resources>

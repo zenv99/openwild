@@ -6,6 +6,11 @@ import org.openwild.app.ui.theme.Leaf
 import org.openwild.app.ui.SpeciesThumb
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.CircleShape
+import org.openwild.app.ui.SpeciesCover
+import org.openwild.app.ui.CaptureIdentify
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,6 +36,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -79,6 +85,7 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
 
         val leadOnline = org.openwild.app.ui.ResultsLayout.leadWithOnlineCheck(tier)
         if (leadOnline) {
+            YourPhotoStrip(state, tier)
             Text(
                 stringResource(R.string.check_online_first),
                 style = MaterialTheme.typography.bodySmall,
@@ -99,20 +106,35 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
         } else {
             Card(
                 Modifier.fillMaxWidth().clickable { vm.go(Screen.Species(top.index, tier)) },
+                shape = MaterialTheme.shapes.extraLarge,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             ) {
                 Column {
-                    state.photos.firstOrNull()?.let { p ->
-                        Box {
-                            Image(
-                                bitmap = p.bitmap.asImageBitmap(),
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxWidth().height(200.dp),
-                            )
-                            Box(Modifier.align(Alignment.TopStart).padding(12.dp)) {
-                                Pill(tierLabel(tier), Color.White, tierColor(tier))
+                    Box {
+                        SpeciesCover(pack, top.index, Modifier.fillMaxWidth().height(260.dp))
+                        Box(Modifier.align(Alignment.TopStart).padding(12.dp)) {
+                            Pill(tierLabel(tier), Color.White, tierColor(tier))
+                        }
+                        state.photos.firstOrNull()?.let { p ->
+                            Column(
+                                Modifier.align(Alignment.TopEnd).padding(12.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Image(
+                                    bitmap = p.bitmap.asImageBitmap(),
+                                    contentDescription = stringResource(R.string.your_photo),
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.size(64.dp).clip(MaterialTheme.shapes.medium)
+                                        .border(2.dp, Color.White, MaterialTheme.shapes.medium),
+                                )
+                                Text(
+                                    stringResource(R.string.your_photo),
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    modifier = Modifier.padding(top = 4.dp).clip(CircleShape)
+                                        .background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 8.dp, vertical = 2.dp),
+                                )
                             }
                         }
                     }
@@ -150,7 +172,7 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (tier != Tier.HIGH && state.photos.size < AppViewModel.MAX_PHOTOS) {
+            if (tier != Tier.HIGH && CaptureIdentify.canAddPhoto(state.photos.size)) {
                 OutlinedButton(onClick = vm::addMorePhotos, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Filled.AddAPhoto, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
@@ -260,11 +282,18 @@ private fun CandidateRow(vm: AppViewModel, c: Candidate, onClick: () -> Unit) {
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SpeciesThumb(pack, c.index, if (c.isDeadly) Danger else Leaf, size = 60.dp)
+        SpeciesThumb(pack, c.index, if (c.isDeadly) Danger else Leaf, size = 84.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(sp.commonNames[c.index] ?: sp.scientificNames[c.index], style = MaterialTheme.typography.titleSmall, color = ink)
             if (sp.commonNames[c.index] != null) Text(sp.scientificNames[c.index], fontStyle = FontStyle.Italic, style = MaterialTheme.typography.bodySmall, color = ink)
+            if (remember(pack, c.index) { pack.hasPhotos && c.index in pack.withPhoto && pack.photoCount(c.index) == 0 }) {
+                Text(
+                    stringResource(R.string.borrowed_photo_chip),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             LinearProgressIndicator(
                 progress = { c.prob.toFloat() },
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
@@ -275,6 +304,32 @@ private fun CandidateRow(vm: AppViewModel, c: Candidate, onClick: () -> Unit) {
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("${(c.prob * 100).roundToInt()}%", fontWeight = FontWeight.Bold, color = if (c.isDeadly) Danger else ink)
             DangerBadge(pack.safety[c.index], fungus = sp.isFungus[c.index])
+        }
+    }
+}
+
+/** Your photo with the confidence label, shown at the top when the on-device match is not sure. */
+@Composable
+private fun YourPhotoStrip(state: UiState, tier: Tier) {
+    val p = state.photos.firstOrNull() ?: return
+    Box(Modifier.fillMaxWidth().height(180.dp).clip(MaterialTheme.shapes.extraLarge)) {
+        Image(
+            bitmap = p.bitmap.asImageBitmap(),
+            contentDescription = stringResource(R.string.your_photo),
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+        Box(Modifier.align(Alignment.TopStart).padding(12.dp)) {
+            Pill(tierLabel(tier), Color.White, tierColor(tier))
+        }
+        if (state.photos.size > 1) {
+            Text(
+                "+" + (state.photos.size - 1),
+                color = Color.White,
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp).clip(CircleShape)
+                    .background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp),
+            )
         }
     }
 }

@@ -699,7 +699,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun addPhoto(uri: Uri) = viewModelScope.launch {
-        if (_state.value.photos.size >= MAX_PHOTOS) return@launch
+        if (!CaptureIdentify.canAddPhoto(_state.value.photos.size)) return@launch
         val bmp = withContext(Dispatchers.IO) { ImageUtils.load(getApplication<Application>(), uri) }
         if (bmp == null) {
             _state.update { it.copy(message = getApplication<Application>().getString(R.string.photo_unreadable)) }
@@ -711,7 +711,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A JPEG the camera wrote into app cache. Read from the path; file:// Uris are not reliable. */
     fun addCapturedFile(file: File) = viewModelScope.launch {
-        if (_state.value.photos.size >= MAX_PHOTOS) return@launch
+        if (!CaptureIdentify.canAddPhoto(_state.value.photos.size)) return@launch
         val bmp = withContext(Dispatchers.IO) { ImageUtils.loadFile(file.absolutePath) }
         if (bmp == null) {
             _state.update { it.copy(message = getApplication<Application>().getString(R.string.photo_unreadable)) }
@@ -726,7 +726,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun addBitmap(bmp: android.graphics.Bitmap, seen: org.openwild.app.core.ObservationDate.Stamp? = null) {
         _state.update { s ->
             val defaultPart = PhotoIdentifyOrder.defaultPart(s.filter, s.photos.size)
-            s.copy(photos = (s.photos + Photo(bmp, defaultPart, seen)).take(MAX_PHOTOS))
+            s.copy(photos = (s.photos + Photo(bmp, defaultPart, seen)).take(CaptureIdentify.MAX_PHOTOS))
         }
     }
 
@@ -782,13 +782,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val display = openPacks.firstOrNull { it.regionId == fused.displayRegionId } ?: p ?: return@withContext null
                 val r = fused.result
                 val deadly = SafetyPolicy.deadlyCandidates(r) { display.content(it)?.isDeadly == true }
-                val cands = r.order.take(MAX_MATCHES).map { Candidate(it, r.probs[it], display.content(it)?.isDeadly == true) }
+                val cands = photoFirstCandidates(r, display)
                 display to IdResult(r, cands, deadly, photos.size, photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
             } else {
                 val shown = p ?: return@withContext null
                 val r = id!!.identify(embeddings, s.filter, month)
                 val deadly = SafetyPolicy.deadlyCandidates(r) { shown.content(it)?.isDeadly == true }
-                val cands = r.order.take(MAX_MATCHES).map { Candidate(it, r.probs[it], shown.content(it)?.isDeadly == true) }
+                val cands = photoFirstCandidates(r, shown)
                 shown to IdResult(r, cands, deadly, photos.size, photos.any { it.part.isUnderside }, embeddings, ran, requested, scan)
             }
         }
@@ -810,6 +810,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
         if (_state.value.screen == Screen.Results) replaceTop(Screen.Results) else go(Screen.Results)
+    }
+
+    /**
+     * Shown matches, most likely first, with photographed species never buried behind name-only ones
+     * (see [org.openwild.app.core.PhotoFirstMatches]). Probabilities are unchanged.
+     */
+    private fun photoFirstCandidates(r: org.openwild.app.core.ConfidenceResult, pack: org.openwild.app.pack.RegionPack): List<Candidate> {
+        val withPhoto = if (pack.hasPhotos) pack.withPhoto else emptySet()
+        val all = r.order.map { Candidate(it, r.probs[it], pack.content(it)?.isDeadly == true) }
+        return org.openwild.app.core.PhotoFirstMatches.arrange(
+            all,
+            index = { it.index },
+            hasPhoto = { it in withPhoto },
+            keepVisible = { it.isDeadly },
+            shown = SHOWN_MATCHES,
+            limit = MAX_MATCHES,
+        )
     }
 
     /** Back from results to add another photo, keeping the existing ones. */
@@ -842,7 +859,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         const val MAX_MATCHES = 30
-        const val MAX_PHOTOS = 5
+        /** Matches shown on the results screen before "Browse likely matches". */
+        const val SHOWN_MATCHES = 5
 
         fun defaultPartFor(filter: KingdomFilter, n: Int): PhotoPart = PhotoIdentifyOrder.defaultPart(filter, n)
     }
