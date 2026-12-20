@@ -49,6 +49,8 @@ import kotlinx.coroutines.delay
 import org.openwild.app.R
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
@@ -167,7 +169,10 @@ fun MushroomOpening(ready: Boolean, onContinue: () -> Unit) {
         StartupBrand(
             motion = motion,
             showStatus = showStatus && !ready,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 56.dp),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = 32.dp),
         )
     }
 }
@@ -217,7 +222,9 @@ private fun StartupBrand(motion: Boolean, showStatus: Boolean, modifier: Modifie
         )
         Spacer(Modifier.height(26.dp))
         StartupProgress(motion)
-        Box(Modifier.height(30.dp).padding(top = 10.dp), contentAlignment = Alignment.Center) {
+        Spacer(Modifier.height(10.dp))
+        // Grows with the text (and large font scales) so the loading line is never clipped.
+        Box(Modifier.heightIn(min = 24.dp), contentAlignment = Alignment.Center) {
             val statusAlpha by animateFloatAsState(
                 targetValue = if (showStatus) 1f else 0f,
                 animationSpec = tween(300),
@@ -227,6 +234,7 @@ private fun StartupBrand(motion: Boolean, showStatus: Boolean, modifier: Modifie
                 stringResource(R.string.startup_loading),
                 color = Color.White.copy(alpha = 0.72f),
                 fontSize = 13.sp,
+                lineHeight = 18.sp,
                 modifier = Modifier.graphicsLayer { alpha = statusAlpha },
             )
         }
