@@ -9,6 +9,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -16,7 +19,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.Alignment
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -47,8 +49,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.background
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -106,18 +106,25 @@ private fun RootBody(state: UiState, vm: AppViewModel) {
         state.message?.let { snackbar.showSnackbar(it); vm.clearMessage() }
     }
 
-    // The opening image shows straight away; loading the region packs happens behind it.
-    if (!opened) {
-        MushroomOpening(onContinue = { opened = true })
-        return
-    }
-    if (!state.bootstrapped) {
-        // Continue was tapped before the packs were ready: a light loading state, never a frozen screen.
-        Box(Modifier.fillMaxSize().background(Color(0xFF04140F)), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
+    // The branded startup screen stays up while the region packs load, then fades into the app.
+    // It never hands over to a bare loading screen.
+    val starting = !opened || !state.bootstrapped
+    Box(Modifier.fillMaxSize()) {
+        if (!starting || state.bootstrapped) {
+            MainContent(state, vm, snackbar)
         }
-        return
+        AnimatedVisibility(
+            visible = starting,
+            enter = EnterTransition.None,
+            exit = fadeOut(tween(420)),
+        ) {
+            MushroomOpening(ready = state.bootstrapped, onContinue = { opened = true })
+        }
     }
+}
+
+@Composable
+private fun MainContent(state: UiState, vm: AppViewModel, snackbar: SnackbarHostState) {
     if (state.activeRegionName == null) {
         Box(Modifier.fillMaxSize()) {
             RegionChoiceScreen(state, vm)

@@ -2,6 +2,7 @@ package org.openwild.app.ui
 
 import android.content.Context
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.Settings
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -15,7 +16,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,6 +46,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.openwild.app.R
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import org.openwild.app.ui.theme.Lime
+import org.openwild.app.ui.theme.Mint
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.random.Random
@@ -103,27 +120,148 @@ object SplashLayout {
     }
 }
 
+/** When the branded startup screen may hand over to the app. */
+object StartupGate {
+    /** The startup artwork stays at least this long, so it never flickers past in under a second. */
+    const val MIN_VISIBLE_MS = 2200L
+
+    /** "Loading field guide…" appears only if loading is still going after this long. */
+    const val STATUS_AFTER_MS = 1200L
+
+    fun canFinish(elapsedMs: Long, ready: Boolean): Boolean = ready && elapsedMs >= MIN_VISIBLE_MS
+}
+
 /**
- * Opening screen. The forest artwork is shown whole first, then the view eases in toward the
- * mushroom. Glitter stays on unless the phone asks for reduced motion or is saving battery.
- * A tap skips it.
+ * Branded startup screen: the forest artwork with the OpenWild mark, wordmark and a slim progress
+ * bar. It stays until the region packs are loaded and it has been on screen for at least
+ * [StartupGate.MIN_VISIBLE_MS], so there is never a blank loading screen in between.
  */
 @Composable
-fun MushroomOpening(onContinue: () -> Unit) {
+fun MushroomOpening(ready: Boolean, onContinue: () -> Unit) {
     val context = LocalContext.current
     val motion = remember { motionAllowed(context) }
-    LaunchedEffect(motion) {
-        delay(if (motion) SPLASH_MS.toLong() else 700)
-        onContinue()
+    val shownAt = remember { SystemClock.uptimeMillis() }
+    var showStatus by remember { mutableStateOf(false) }
+    val latestReady by rememberUpdatedState(ready)
+    val latestContinue by rememberUpdatedState(onContinue)
+    LaunchedEffect(ready) {
+        if (!ready) return@LaunchedEffect
+        val left = StartupGate.MIN_VISIBLE_MS - (SystemClock.uptimeMillis() - shownAt)
+        if (left > 0) delay(left)
+        latestContinue()
     }
-    Box(Modifier.fillMaxSize().background(Night).clickable(onClick = onContinue)) {
+    LaunchedEffect(Unit) {
+        delay(StartupGate.STATUS_AFTER_MS)
+        if (!latestReady) showStatus = true
+    }
+    Box(Modifier.fillMaxSize().background(Night)) {
         MushroomSplash(motion)
-        Text(
-            stringResource(R.string.enter_openwild),
-            color = Color.White.copy(alpha = 0.85f),
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp),
+        // Soft scrim at the bottom so the brand block reads clearly over the artwork.
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.verticalGradient(
+                    0.55f to Color.Transparent,
+                    0.82f to Night.copy(alpha = 0.78f),
+                    1f to Night.copy(alpha = 0.94f),
+                ),
+            ),
         )
+        StartupBrand(
+            motion = motion,
+            showStatus = showStatus && !ready,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 56.dp),
+        )
+    }
+}
+
+@Composable
+private fun StartupBrand(motion: Boolean, showStatus: Boolean, modifier: Modifier = Modifier) {
+    val appear = remember { Animatable(if (motion) 0f else 1f) }
+    LaunchedEffect(Unit) {
+        if (motion) appear.animateTo(1f, tween(650, easing = FastOutSlowInEasing))
+    }
+    Column(
+        modifier.graphicsLayer {
+            alpha = appear.value
+            translationY = (1f - appear.value) * 18.dp.toPx()
+        },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier
+                .size(64.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(Brush.linearGradient(listOf(Color(0xFF1F5A40), Color(0xFF123A2A))))
+                .border(1.dp, Lime.copy(alpha = 0.35f), RoundedCornerShape(20.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painterResource(R.drawable.ic_splash_logo),
+                contentDescription = null,
+                modifier = Modifier.size(64.dp),
+            )
+        }
+        Spacer(Modifier.height(14.dp))
+        Text(
+            stringResource(R.string.app_name),
+            color = Color.White,
+            fontSize = 34.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.5.sp,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            stringResource(R.string.startup_tagline),
+            color = Mint.copy(alpha = 0.92f),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            letterSpacing = 2.4.sp,
+        )
+        Spacer(Modifier.height(26.dp))
+        StartupProgress(motion)
+        Box(Modifier.height(30.dp).padding(top = 10.dp), contentAlignment = Alignment.Center) {
+            AnimatedVisibility(visible = showStatus, enter = fadeIn(tween(300)), exit = fadeOut(tween(200))) {
+                Text(
+                    stringResource(R.string.startup_loading),
+                    color = Color.White.copy(alpha = 0.72f),
+                    fontSize = 13.sp,
+                )
+            }
+        }
+    }
+}
+
+/** Slim rounded track with a soft lime highlight gliding across it. Still a full bar when motion is off. */
+@Composable
+private fun StartupProgress(motion: Boolean) {
+    val t = if (motion) {
+        val loop = rememberInfiniteTransition(label = "startup-progress")
+        val v by loop.animateFloat(
+            0f, 1f,
+            infiniteRepeatable(tween(1500, easing = FastOutSlowInEasing), RepeatMode.Restart),
+            label = "glide",
+        )
+        v
+    } else {
+        0.5f
+    }
+    Canvas(Modifier.width(148.dp).height(4.dp)) {
+        val r = size.height / 2f
+        drawRoundRect(Color.White.copy(alpha = 0.16f), cornerRadius = CornerRadius(r, r))
+        val seg = size.width * 0.42f
+        val x = -seg + (size.width + seg) * t
+        clipRect {
+            drawRoundRect(
+                Brush.horizontalGradient(
+                    listOf(Lime.copy(alpha = 0f), Lime, Lime.copy(alpha = 0f)),
+                    startX = x,
+                    endX = x + seg,
+                ),
+                topLeft = Offset(x, 0f),
+                size = Size(seg, size.height),
+                cornerRadius = CornerRadius(r, r),
+            )
+        }
     }
 }
 
