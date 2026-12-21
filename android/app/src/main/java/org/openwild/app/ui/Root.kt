@@ -125,7 +125,10 @@ private fun RootBody(state: UiState, vm: AppViewModel) {
 
 @Composable
 private fun MainContent(state: UiState, vm: AppViewModel, snackbar: SnackbarHostState) {
-    if (state.activeRegionName == null) {
+    // With no pack installed, Home is the region picker. Other screens (such as Packs) stay reachable,
+    // so Back there returns to Home instead of closing the app.
+    if (state.activeRegionName == null && state.screen == Screen.Home) {
+        BackHandler(enabled = vm.canGoBack()) { vm.back() }
         Box(Modifier.fillMaxSize()) {
             RegionChoiceScreen(state, vm)
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
@@ -133,7 +136,7 @@ private fun MainContent(state: UiState, vm: AppViewModel, snackbar: SnackbarHost
         return
     }
 
-    BackHandler(enabled = state.stack.size > 1) { vm.back() }
+    BackHandler(enabled = vm.canGoBack()) { vm.back() }
 
     val screen = state.screen
     val isTopLevel = screen in TopLevel
