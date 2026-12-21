@@ -1,0 +1,2 @@
+date,region,suggested,matched,predicted,note,top_matches,model,pack_version,app_version,has_photos,has_embedding,share_location,status,source,how_sure,background,trust,weight,area,observed_on,observed_month,parts
+2026-12-21,ID-BA,Taraxacum officinale,taraxacum officinale,Taraxacum officinale,OpenWild test submission (relay live check). Not a real field record.,Taraxacum officinale 71%; Sonchus oleraceus 9%,,,1.0.15,yes,no,no,review,reports/ID-BA/taraxacum_officinale/12bd3038dd96,,,,0.450,,,,flower
