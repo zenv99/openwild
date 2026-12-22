@@ -135,7 +135,7 @@ data class UiState(
     val finerRegionId: String? = null,
     val finerRegionName: String? = null,
 ) {
-    val screen: Screen get() = stack.last()
+    val screen: Screen get() = stack.lastOrNull() ?: Screen.Home
 }
 
 data class UpgradeState(
@@ -305,16 +305,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // ---------- navigation ----------
     fun go(s: Screen) = _state.update { it.copy(stack = it.stack + s) }
     fun back(): Boolean {
-        val s = _state.value
-        val next = BackNav.after(s.stack, regionPicker = s.activeRegionName == null) ?: return false
+        val next = BackNav.after(_state.value.stack) ?: return false
         _state.update { it.copy(stack = next) }
         return true
     }
     /** True while system Back has somewhere in the app to go, so it must not close the app. */
-    fun canGoBack(): Boolean {
-        val s = _state.value
-        return BackNav.action(s.stack, regionPicker = s.activeRegionName == null) != BackAction.EXIT
-    }
+    fun canGoBack(): Boolean = BackNav.canGoBack(_state.value.stack)
     /** Switch bottom-nav tab: resets the back stack to that tab. */
     fun tab(s: Screen) = _state.update { it.copy(stack = if (s == Screen.Home) listOf(Screen.Home) else listOf(Screen.Home, s)) }
 

@@ -185,13 +185,15 @@ jobs:
             echo "FAIL: publish requires an APK signed with the private release key."
             exit 1
           fi
+          APK_NAME="OpenWild-${VER}.apk"
+          cp dist/app-release.apk "${APK_NAME}"
           cp dist/app-release.apk OpenWild.apk
           NOTES="OpenWild ${VER}. Goes online to download regions from GitHub, and to Pl@ntNet only if you turn on Online check and tap it. HTTPS only, not debuggable, no cloud backup (checked automatically on every build).
-          Install: download OpenWild.apk on your Android phone, open it, allow installing from this source.
+          Install: download ${APK_NAME} on your Android phone, open it, allow installing from this source.
           Automatic updates: install Obtainium (free, open source) and add https://github.com/zenv99/openwild
           Signed with the ${OW_SIGNED} key. Certificate SHA-256: ${OW_CERT_SHA256}"
-          # Versioned release: what updaters such as Obtainium follow.
-          gh release create "v${VER}" OpenWild.apk --title "OpenWild ${VER}" --notes "$NOTES" --latest
+          # Versioned release: single versioned APK asset so downloads show the version and Obtainium matches cleanly.
+          gh release create "v${VER}" "${APK_NAME}" --title "OpenWild ${VER}" --notes "$NOTES" --latest
           # Stable download link that always points at the newest build.
           gh release view app-latest >/dev/null 2>&1 || gh release create app-latest --prerelease --title "OpenWild (latest build)" --notes "$NOTES"
           gh release upload app-latest OpenWild.apk --clobber
