@@ -138,6 +138,9 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
             }
             if (state.activeRegionName == null) {
                 WarningBox(stringResource(R.string.no_pack), danger = false)
+                Button(onClick = { vm.tab(Screen.Packs) }) {
+                    Text(stringResource(R.string.choose_region_title))
+                }
             }
             val bundledUpdate = state.bundled.firstOrNull { it.regionId == state.activeRegionId && it.version > state.activePackVersion }
             if (bundledUpdate != null) {

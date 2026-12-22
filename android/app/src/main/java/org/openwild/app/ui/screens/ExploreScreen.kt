@@ -65,8 +65,15 @@ import org.openwild.app.ui.theme.Leaf
 fun ExploreScreen(state: UiState, vm: AppViewModel) {
     val pack = vm.pack
     if (pack == null) {
-        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Column(
+            Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Text(stringResource(R.string.no_pack))
+            androidx.compose.material3.Button(onClick = { vm.tab(Screen.Packs) }) {
+                Text(stringResource(R.string.choose_region_title))
+            }
         }
         return
     }

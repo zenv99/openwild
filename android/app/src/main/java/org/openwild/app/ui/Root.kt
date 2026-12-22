@@ -19,7 +19,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Alignment
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CloudDownload
@@ -54,7 +53,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.openwild.app.R
 import org.openwild.app.ui.screens.AboutScreen
-import org.openwild.app.ui.screens.RegionChoiceScreen
 import org.openwild.app.ui.screens.CaptureScreen
 import org.openwild.app.ui.screens.CreditsScreen
 import org.openwild.app.ui.screens.ExploreScreen
@@ -125,18 +123,7 @@ private fun RootBody(state: UiState, vm: AppViewModel) {
 
 @Composable
 private fun MainContent(state: UiState, vm: AppViewModel, snackbar: SnackbarHostState) {
-    // With no pack installed, Home is the region picker. Other screens (such as Packs) stay reachable,
-    // so Back there returns to Home instead of closing the app.
-    if (state.activeRegionName == null && state.screen == Screen.Home) {
-        BackHandler(enabled = vm.canGoBack()) { vm.back() }
-        Box(Modifier.fillMaxSize()) {
-            RegionChoiceScreen(state, vm)
-            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
-        }
-        return
-    }
-
-    BackHandler(enabled = vm.canGoBack()) { vm.back() }
+    BackHandler(enabled = BackNav.canGoBack(state.stack)) { vm.back() }
 
     val screen = state.screen
     val isTopLevel = screen in TopLevel
