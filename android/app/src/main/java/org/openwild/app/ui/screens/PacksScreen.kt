@@ -108,7 +108,12 @@ fun PacksScreen(state: UiState, vm: AppViewModel) {
     val regions = state.regions.filter { !it.hidden && (q.isEmpty() || it.name.lowercase().contains(q) || it.id.lowercase().contains(q)) }
     val grouped = regions.groupBy { it.continent.ifBlank { "Other" } }.toSortedMap()
     val totalBytes = state.installed.sumOf { it.file.length() }
-    val updates = state.installed.count { p -> remote[p.regionId]?.let { it.version > p.version } == true }
+    // Same kind only: an essentials install is not "out of date" just because the full set has a higher number.
+    val updates = state.installed.count { p ->
+        remote[p.regionId]?.let {
+            org.openwild.app.core.PackOffers.hasSameKindUpdate(p.version, p.light, it.version, it.essentials?.version)
+        } == true
+    }
 
     LazyColumn(
         Modifier.fillMaxSize().padding(horizontal = 16.dp),
@@ -210,6 +215,13 @@ private fun InstalledCard(state: UiState, vm: AppViewModel) {
                     onUpdate = upd?.let { u -> { vm.download(u) } },
                     onDelete = { confirm = p.name to { vm.deletePack(p.regionId) } },
                 )
+                // Essentials install: the full photo set is an optional extra the person picks here.
+                val full = remote[p.regionId]?.takeIf { p.light && it.essentials != null }
+                if (full != null && upd == null && state.downloading[p.regionId] == null) {
+                    TextButton(onClick = { vm.download(full) }) {
+                        Text(stringResource(R.string.full_photos_action, full.name, (full.size / 1_000_000).toInt()))
+                    }
+                }
             }
             val files = vm.upgradeFiles()
             if (files.isNotEmpty()) {
