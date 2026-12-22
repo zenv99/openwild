@@ -36,7 +36,14 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import org.openwild.app.ui.ZoomHintBadge
+import org.openwild.app.ui.ZoomablePhotoDialog
+import org.openwild.app.ui.rememberPackZoomItems
+import org.openwild.app.ui.rememberUserZoomItems
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,6 +84,7 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
     val tier = res.result.tier
     val top = res.candidates.first()
     val sp = pack.species
+    var zoomStartOnUser by remember { mutableStateOf<Boolean?>(null) }
 
     ScrollColumn {
         // Red banner for any plausible deadly candidate (SAFETY.md §3), above everything else.
@@ -85,7 +93,7 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
 
         val leadOnline = org.openwild.app.ui.ResultsLayout.leadWithOnlineCheck(tier)
         if (leadOnline) {
-            YourPhotoStrip(state, tier)
+            YourPhotoStrip(state, tier, onClick = { zoomStartOnUser = true })
             Text(
                 stringResource(R.string.check_online_first),
                 style = MaterialTheme.typography.bodySmall,
@@ -105,20 +113,20 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
             }
         } else {
             Card(
-                Modifier.fillMaxWidth().clickable { vm.go(Screen.Species(top.index, tier)) },
+                Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.extraLarge,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             ) {
                 Column {
-                    Box {
+                    Box(Modifier.fillMaxWidth().clickable { zoomStartOnUser = false }) {
                         SpeciesCover(pack, top.index, Modifier.fillMaxWidth().height(260.dp))
                         Box(Modifier.align(Alignment.TopStart).padding(12.dp)) {
                             Pill(tierLabel(tier), Color.White, tierColor(tier))
                         }
                         state.photos.firstOrNull()?.let { p ->
                             Column(
-                                Modifier.align(Alignment.TopEnd).padding(12.dp),
+                                Modifier.align(Alignment.TopEnd).padding(12.dp).clickable { zoomStartOnUser = true },
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Image(
@@ -137,8 +145,12 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
                                 )
                             }
                         }
+                        ZoomHintBadge(Modifier.align(Alignment.BottomEnd).padding(12.dp))
                     }
-                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        Modifier.fillMaxWidth().clickable { vm.go(Screen.Species(top.index, tier)) }.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(sp.commonNames[top.index] ?: sp.scientificNames[top.index], style = MaterialTheme.typography.headlineSmall)
                             if (sp.commonNames[top.index] != null) Text(sp.scientificNames[top.index], fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -263,6 +275,19 @@ fun ResultsScreen(state: UiState, vm: AppViewModel) {
         }
         Footer()
     }
+
+    zoomStartOnUser?.let { startUser ->
+        val topName = sp.commonNames[top.index] ?: sp.scientificNames[top.index]
+        val refItems = if (org.openwild.app.ui.ResultsLayout.leadWithOnlineCheck(tier)) emptyList()
+        else rememberPackZoomItems(pack, top.index, topName)
+        val userItems = rememberUserZoomItems(state.photos)
+        ZoomablePhotoDialog(
+            referencePhotos = refItems,
+            userPhotos = userItems,
+            startOnUserPhoto = startUser,
+            onClose = { zoomStartOnUser = null },
+        )
+    }
 }
 
 fun displayName(vm: AppViewModel, i: Int): String {
@@ -310,9 +335,9 @@ private fun CandidateRow(vm: AppViewModel, c: Candidate, onClick: () -> Unit) {
 
 /** Your photo with the confidence label, shown at the top when the on-device match is not sure. */
 @Composable
-private fun YourPhotoStrip(state: UiState, tier: Tier) {
+private fun YourPhotoStrip(state: UiState, tier: Tier, onClick: () -> Unit) {
     val p = state.photos.firstOrNull() ?: return
-    Box(Modifier.fillMaxWidth().height(180.dp).clip(MaterialTheme.shapes.extraLarge)) {
+    Box(Modifier.fillMaxWidth().height(180.dp).clip(MaterialTheme.shapes.extraLarge).clickable(onClick = onClick)) {
         Image(
             bitmap = p.bitmap.asImageBitmap(),
             contentDescription = stringResource(R.string.your_photo),
@@ -322,6 +347,7 @@ private fun YourPhotoStrip(state: UiState, tier: Tier) {
         Box(Modifier.align(Alignment.TopStart).padding(12.dp)) {
             Pill(tierLabel(tier), Color.White, tierColor(tier))
         }
+        ZoomHintBadge(Modifier.align(Alignment.BottomStart).padding(12.dp), compact = true)
         if (state.photos.size > 1) {
             Text(
                 "+" + (state.photos.size - 1),

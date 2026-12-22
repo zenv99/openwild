@@ -40,7 +40,12 @@ import androidx.compose.foundation.border
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.ZoomIn
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -308,6 +313,10 @@ fun SpeciesPhotoHeader(pack: RegionPack, i: Int, name: String, onAdd: ((String?)
                     DangerBadge(flags, fungus = pack.species.isFungus[i])
                 }
             }
+            ZoomHintBadge(
+                Modifier.align(Alignment.TopStart).padding(10.dp),
+                compact = photos[pager.currentPage].first.stage.isBorrowedStage(),
+            )
             if (onAdd != null) {
                 AddPhotoPill(Modifier.align(Alignment.BottomEnd).padding(10.dp)) { onAdd(null) }
             }
@@ -439,7 +448,13 @@ private fun AddPhotoPill(modifier: Modifier = Modifier, onClick: () -> Unit) {
  * large photo to open it full screen and zoom.
  */
 @Composable
-fun CandidatePhotos(pack: RegionPack, i: Int, name: String, modifier: Modifier = Modifier) {
+fun CandidatePhotos(
+    pack: RegionPack,
+    i: Int,
+    name: String,
+    modifier: Modifier = Modifier,
+    userPhotos: List<Photo> = emptyList(),
+) {
     val photos by produceState<List<Pair<RegionPack.Photo, ImageBitmap>>>(emptyList(), pack, i) {
         value = withContext(Dispatchers.IO) { pack.photos(i).mapNotNull { p -> decode(p.bytes)?.let { p to it } } }
     }
@@ -467,6 +482,7 @@ fun CandidatePhotos(pack: RegionPack, i: Int, name: String, modifier: Modifier =
                             .background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
+                ZoomHintBadge(Modifier.align(Alignment.TopEnd).padding(10.dp))
                 Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 10.dp, vertical = 4.dp)) {
                     PhotoCredit(cur, Color.White.copy(alpha = 0.9f))
                 }
@@ -494,7 +510,10 @@ fun CandidatePhotos(pack: RegionPack, i: Int, name: String, modifier: Modifier =
             }
         }
     }
-    viewerAt?.let { start -> PhotoViewer(photos, start, name) { viewerAt = null } }
+    viewerAt?.let { start ->
+        val userItems = rememberUserZoomItems(userPhotos)
+        PhotoViewer(photos, start, name, userPhotos = userItems) { viewerAt = null }
+    }
 }
 
 @Composable
@@ -566,25 +585,241 @@ private fun PhotoCredit(p: RegionPack.Photo, color: Color) {
     )
 }
 
+/** One photo displayed inside the full-screen zoomable photo viewer. */
+data class ZoomablePhotoItem(
+    val bitmap: ImageBitmap,
+    val title: String,
+    val credit: String? = null,
+    val regionPhoto: RegionPack.Photo? = null,
+)
+
 @Composable
-private fun PhotoViewer(photos: List<Pair<RegionPack.Photo, ImageBitmap>>, start: Int, name: String, onClose: () -> Unit) {
+fun rememberUserZoomItems(photos: List<Photo>): List<ZoomablePhotoItem> {
+    val yourLabel = stringResource(R.string.your_photo)
+    val parts = photos.map { stringResource(it.part.label) }
+    return remember(photos, yourLabel, parts) {
+        photos.mapIndexed { idx, p ->
+            ZoomablePhotoItem(
+                bitmap = p.bitmap.asImageBitmap(),
+                title = "$yourLabel · ${parts[idx]}",
+            )
+        }
+    }
+}
+
+/** Decode all reference photos for a species in a pack as ZoomablePhotoItems (IO thread). */
+@Composable
+fun rememberPackZoomItems(pack: RegionPack?, index: Int?, name: String): List<ZoomablePhotoItem> {
+    val items by produceState<List<ZoomablePhotoItem>>(emptyList(), pack, index, name) {
+        if (pack != null && index != null && pack.hasPhotos) {
+            value = withContext(Dispatchers.IO) {
+                pack.photos(index).mapNotNull { p ->
+                    decode(p.bytes)?.let { bmp ->
+                        ZoomablePhotoItem(bitmap = bmp, title = name, regionPhoto = p)
+                    }
+                }
+            }
+        } else {
+            value = emptyList()
+        }
+    }
+    return items
+}
+
+/** Subtle dark translucent badge indicating a photo can be tapped to zoom in. */
+@Composable
+fun ZoomHintBadge(modifier: Modifier = Modifier, compact: Boolean = false) {
+    Row(
+        modifier
+            .clip(RoundedCornerShape(50))
+            .background(Color.Black.copy(alpha = 0.55f))
+            .padding(horizontal = if (compact) 6.dp else 8.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Icon(
+            Icons.Filled.ZoomIn,
+            contentDescription = stringResource(R.string.photo_zoom_hint),
+            tint = Color.White,
+            modifier = Modifier.size(14.dp),
+        )
+        if (!compact) {
+            Text(
+                stringResource(R.string.photo_zoom_hint),
+                color = Color.White,
+                style = MaterialTheme.typography.labelSmall,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PhotoViewer(
+    photos: List<Pair<RegionPack.Photo, ImageBitmap>>,
+    start: Int,
+    name: String,
+    userPhotos: List<ZoomablePhotoItem> = emptyList(),
+    startOnUserPhoto: Boolean = false,
+    onClose: () -> Unit,
+) {
+    val refItems = remember(photos, name) {
+        photos.map { (p, bmp) -> ZoomablePhotoItem(bitmap = bmp, title = name, regionPhoto = p) }
+    }
+    ZoomablePhotoDialog(
+        referencePhotos = refItems,
+        initialReferenceIndex = start,
+        userPhotos = userPhotos,
+        startOnUserPhoto = startOnUserPhoto,
+        onClose = onClose,
+    )
+}
+
+/**
+ * Full-screen dark photo viewer with pinch-to-zoom (1x-5x), double-tap zoom (1x <-> 2.5x),
+ * clamped panning, zoom reset, open-license credit caption, and an optional
+ * Reference <-> Your photo switcher for direct comparison.
+ */
+@Composable
+fun ZoomablePhotoDialog(
+    referencePhotos: List<ZoomablePhotoItem>,
+    initialReferenceIndex: Int = 0,
+    userPhotos: List<ZoomablePhotoItem> = emptyList(),
+    initialUserIndex: Int = 0,
+    startOnUserPhoto: Boolean = false,
+    onClose: () -> Unit,
+) {
+    if (referencePhotos.isEmpty() && userPhotos.isEmpty()) {
+        onClose()
+        return
+    }
+    val canCompare = referencePhotos.isNotEmpty() && userPhotos.isNotEmpty()
+    var showingUser by remember(startOnUserPhoto, referencePhotos.size, userPhotos.size) {
+        mutableStateOf((startOnUserPhoto && userPhotos.isNotEmpty()) || referencePhotos.isEmpty())
+    }
+    val activeItems = if (showingUser && userPhotos.isNotEmpty()) userPhotos else referencePhotos
+    if (activeItems.isEmpty()) {
+        onClose()
+        return
+    }
+    var zoomState by remember { mutableStateOf(PhotoZoomMath.ZoomState()) }
+
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        val pager = rememberPagerState(initialPage = start) { photos.size }
+        BackHandler(onBack = onClose)
+        val startIdx = if (showingUser) initialUserIndex.coerceIn(0, activeItems.lastIndex)
+        else initialReferenceIndex.coerceIn(0, activeItems.lastIndex)
+        val pager = rememberPagerState(initialPage = startIdx) { activeItems.size }
+
+        LaunchedEffect(showingUser) {
+            zoomState = PhotoZoomMath.ZoomState()
+            val target = if (showingUser) initialUserIndex.coerceIn(0, activeItems.lastIndex)
+            else initialReferenceIndex.coerceIn(0, activeItems.lastIndex)
+            if (pager.currentPage != target) pager.scrollToPage(target)
+        }
+        LaunchedEffect(pager.currentPage) {
+            zoomState = PhotoZoomMath.ZoomState()
+        }
+
+        val current = activeItems[pager.currentPage.coerceIn(0, activeItems.lastIndex)]
+
         Box(Modifier.fillMaxSize().background(Color.Black)) {
-            HorizontalPager(pager, Modifier.fillMaxSize()) { page -> ZoomableImage(photos[page].second, name) }
-            if (photos[pager.currentPage].first.stage.isBorrowedStage()) {
-                RelatedBanner(photos[pager.currentPage].first, Modifier.align(Alignment.TopStart).padding(top = 56.dp))
+            HorizontalPager(
+                state = pager,
+                modifier = Modifier.fillMaxSize(),
+                userScrollEnabled = !zoomState.isZoomed,
+            ) { page ->
+                val item = activeItems[page.coerceIn(0, activeItems.lastIndex)]
+                ZoomableImageCanvas(
+                    bmp = item.bitmap,
+                    description = item.title,
+                    zoomState = if (page == pager.currentPage) zoomState else PhotoZoomMath.ZoomState(),
+                    onZoomChange = { if (page == pager.currentPage) zoomState = it },
+                )
             }
-            IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)) {
-                Icon(Icons.Filled.Close, stringResource(R.string.photo_close), tint = Color.White)
+
+            if (current.regionPhoto?.stage?.isBorrowedStage() == true) {
+                RelatedBanner(current.regionPhoto, Modifier.align(Alignment.TopStart).padding(top = 60.dp))
             }
-            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.55f)).padding(16.dp)) {
-                Column {
-                    Text(name, color = Color.White, style = MaterialTheme.typography.titleSmall)
-                    PhotoCredit(photos[pager.currentPage].first, Color.White.copy(alpha = 0.8f))
-                    if (photos.size > 1) {
-                        Text(stringResource(R.string.photo_counter, pager.currentPage + 1, photos.size),
-                            color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelSmall)
+
+            // Top bar: title, Reset zoom pill when zoomed, Close button.
+            Row(
+                Modifier.align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .background(Color.Black.copy(alpha = 0.55f))
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    current.title,
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                if (zoomState.isZoomed) {
+                    Text(
+                        stringResource(R.string.photo_zoom_reset),
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(Color.White.copy(alpha = 0.2f))
+                            .clickable { zoomState = PhotoZoomMath.ZoomState() }
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                    )
+                }
+                IconButton(onClick = onClose) {
+                    Icon(Icons.Filled.Close, stringResource(R.string.photo_close), tint = Color.White)
+                }
+            }
+
+            // Bottom bar: Reference <-> Your photo switcher + open-license credit & page counter.
+            Column(
+                Modifier.align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .background(Color.Black.copy(alpha = 0.65f))
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (canCompare) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        Row(
+                            Modifier.clip(RoundedCornerShape(50))
+                                .background(Color.White.copy(alpha = 0.16f))
+                                .padding(3.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            ComparePill(
+                                text = stringResource(R.string.photo_compare_reference),
+                                selected = !showingUser,
+                                onClick = { showingUser = false },
+                            )
+                            ComparePill(
+                                text = stringResource(R.string.photo_compare_yours),
+                                selected = showingUser,
+                                onClick = { showingUser = true },
+                            )
+                        }
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        current.regionPhoto?.let {
+                            PhotoCredit(it, Color.White.copy(alpha = 0.85f))
+                        } ?: current.credit?.takeIf { it.isNotBlank() }?.let { credit ->
+                            Text(credit, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                    if (activeItems.size > 1) {
+                        Text(
+                            stringResource(R.string.photo_counter, pager.currentPage + 1, activeItems.size),
+                            color = Color.White.copy(alpha = 0.75f),
+                            style = MaterialTheme.typography.labelSmall,
+                        )
                     }
                 }
             }
@@ -593,38 +828,79 @@ private fun PhotoViewer(photos: List<Pair<RegionPack.Photo, ImageBitmap>>, start
 }
 
 @Composable
-private fun ZoomableImage(bmp: ImageBitmap, name: String) {
-    var scale by remember { mutableFloatStateOf(1f) }
-    var offset by remember { mutableStateOf(Offset.Zero) }
-    Image(
-        bmp,
-        contentDescription = stringResource(R.string.photo_of, name),
-        contentScale = ContentScale.Fit,
-        modifier = Modifier.fillMaxSize()
-            .pointerInput(Unit) {
-                detectTapGestures(onDoubleTap = {
-                    if (scale > 1f) { scale = 1f; offset = Offset.Zero } else scale = 2.5f
-                })
-            }
-            .pointerInput(Unit) {
-                // Pinch always zooms; one-finger drags only pan when zoomed in, so swiping to the next photo still works.
-                awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false)
-                    do {
-                        val event = awaitPointerEvent()
-                        val fingers = event.changes.count { it.pressed }
-                        if (fingers >= 2 || scale > 1f) {
-                            scale = (scale * event.calculateZoom()).coerceIn(1f, 5f)
-                            offset = if (scale == 1f) Offset.Zero else offset + event.calculatePan()
-                            event.changes.forEach { if (it.positionChanged()) it.consume() }
-                        }
-                    } while (event.changes.any { it.pressed })
-                }
-            }
-            .graphicsLayer(scaleX = scale, scaleY = scale, translationX = offset.x, translationY = offset.y),
+private fun ComparePill(text: String, selected: Boolean, onClick: () -> Unit) {
+    Text(
+        text,
+        color = if (selected) Color.Black else Color.White,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) Color.White else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
     )
 }
 
+@Composable
+private fun ZoomableImageCanvas(
+    bmp: ImageBitmap,
+    description: String,
+    zoomState: PhotoZoomMath.ZoomState,
+    onZoomChange: (PhotoZoomMath.ZoomState) -> Unit,
+) {
+    var containerSize by remember { mutableStateOf(IntSize.Zero) }
+    val latestZoom = androidx.compose.runtime.rememberUpdatedState(zoomState)
+    val latestOnChange = androidx.compose.runtime.rememberUpdatedState(onZoomChange)
+
+    Box(
+        Modifier.fillMaxSize().onSizeChanged { containerSize = it },
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            bmp,
+            contentDescription = description,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize()
+                .pointerInput(Unit) {
+                    detectTapGestures(onDoubleTap = {
+                        latestOnChange.value(PhotoZoomMath.toggleDoubleTap(latestZoom.value))
+                    })
+                }
+                .pointerInput(Unit) {
+                    // Pinch always zooms; one-finger drag pans when zoomed in, leaving horizontal swipe free at 1x.
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false)
+                        do {
+                            val event = awaitPointerEvent()
+                            val fingers = event.changes.count { it.pressed }
+                            val current = latestZoom.value
+                            if (fingers >= 2 || current.isZoomed) {
+                                val zoomChange = event.calculateZoom()
+                                val pan = event.calculatePan()
+                                val next = PhotoZoomMath.applyGesture(
+                                    current = current,
+                                    zoomChange = zoomChange,
+                                    panX = pan.x,
+                                    panY = pan.y,
+                                    containerWidth = containerSize.width.toFloat(),
+                                    containerHeight = containerSize.height.toFloat(),
+                                )
+                                latestOnChange.value(next)
+                                event.changes.forEach { if (it.positionChanged()) it.consume() }
+                            }
+                        } while (event.changes.any { it.pressed })
+                    }
+                }
+                .graphicsLayer(
+                    scaleX = zoomState.scale,
+                    scaleY = zoomState.scale,
+                    translationX = zoomState.offsetX,
+                    translationY = zoomState.offsetY,
+                ),
+        )
+    }
+}
 
 /** Photos that are not a living photo of this plant: an example, a relative's, or a museum specimen. Never used for ID. */
 fun String.isBorrowedStage(): Boolean = this == "related" || this == "exact_specimen" || this == "example"

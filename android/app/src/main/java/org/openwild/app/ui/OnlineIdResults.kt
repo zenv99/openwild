@@ -34,7 +34,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -76,9 +79,15 @@ private object RemoteImageCache {
 
 /** The user's own photos, swipeable, so an online result never leads with a service image. */
 @Composable
-fun UserPhotoPager(photos: List<Photo>, modifier: Modifier = Modifier, height: Dp = 200.dp) {
+fun UserPhotoPager(
+    photos: List<Photo>,
+    modifier: Modifier = Modifier,
+    height: Dp = 200.dp,
+    onPhotoClick: ((Int) -> Unit)? = null,
+) {
     if (photos.isEmpty()) return
     val pager = rememberPagerState { photos.size }
+    var standaloneZoomAt by remember { mutableStateOf<Int?>(null) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(stringResource(R.string.your_photos), style = MaterialTheme.typography.titleSmall)
         HorizontalPager(
@@ -86,7 +95,11 @@ fun UserPhotoPager(photos: List<Photo>, modifier: Modifier = Modifier, height: D
             Modifier.fillMaxWidth().height(height).clip(MaterialTheme.shapes.large),
         ) { i ->
             val photo = photos[i]
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceVariant)) {
+            Box(
+                Modifier.fillMaxSize()
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .clickable { if (onPhotoClick != null) onPhotoClick(i) else standaloneZoomAt = i },
+            ) {
                 Image(
                     photo.bitmap.asImageBitmap(),
                     contentDescription = stringResource(R.string.your_photo),
@@ -102,9 +115,20 @@ fun UserPhotoPager(photos: List<Photo>, modifier: Modifier = Modifier, height: D
                         .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f))
                         .padding(horizontal = 10.dp, vertical = 4.dp),
                 )
+                ZoomHintBadge(Modifier.align(Alignment.BottomEnd).padding(8.dp), compact = true)
             }
         }
         if (photos.size > 1) PagerDots(pager.currentPage, photos.size)
+    }
+    standaloneZoomAt?.let { start ->
+        val userItems = rememberUserZoomItems(photos)
+        ZoomablePhotoDialog(
+            referencePhotos = emptyList(),
+            userPhotos = userItems,
+            initialUserIndex = start,
+            startOnUserPhoto = true,
+            onClose = { standaloneZoomAt = null },
+        )
     }
 }
 
@@ -222,6 +246,13 @@ fun OnlineCompareDialog(
     val name = suggestion.common?.takeIf { it.isNotBlank() }
         ?: suggestion.packIndex?.let { pack?.species?.commonNames?.get(it) }
         ?: suggestion.scientific
+    val creditLabel = suggestion.exampleCredit?.takeIf { it.isNotBlank() }?.let {
+        stringResource(if (suggestion.exampleIsGarden) R.string.online_example_garden else R.string.online_example, it)
+    }
+    val refItems = rememberReferenceZoomItems(suggestion, pack, name, creditLabel)
+    val userItems = rememberUserZoomItems(photos)
+    var zoomStart by remember { mutableStateOf<Pair<Boolean, Int>?>(null) }
+
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         BackHandler(onBack = onDismiss)
         Column(
@@ -256,11 +287,16 @@ fun OnlineCompareDialog(
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    UserPhotoPager(photos, height = 220.dp)
+                    UserPhotoPager(photos, height = 220.dp, onPhotoClick = { i -> zoomStart = true to i })
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.compare_reference), style = MaterialTheme.typography.titleSmall)
-                    ReferencePager(suggestion, pack, name)
+                    ReferencePager(
+                        items = refItems,
+                        name = name,
+                        creditLabel = creditLabel.takeIf { refItems.none { item -> item.regionPhoto != null } },
+                        onPhotoClick = { i -> zoomStart = false to i },
+                    )
                 }
             }
             val idx = suggestion.packIndex
@@ -272,22 +308,40 @@ fun OnlineCompareDialog(
             }
         }
     }
+
+    zoomStart?.let { (startUser, idx) ->
+        ZoomablePhotoDialog(
+            referencePhotos = refItems,
+            initialReferenceIndex = if (startUser) 0 else idx,
+            userPhotos = userItems,
+            initialUserIndex = if (startUser) idx else 0,
+            startOnUserPhoto = startUser,
+            onClose = { zoomStart = null },
+        )
+    }
 }
 
 @Composable
-private fun ReferencePager(suggestion: OnlineSuggestion, pack: RegionPack?, name: String) {
+private fun rememberReferenceZoomItems(
+    suggestion: OnlineSuggestion,
+    pack: RegionPack?,
+    name: String,
+    creditLabel: String?,
+): List<ZoomablePhotoItem> {
     val idx = suggestion.packIndex
-    val packBitmaps by produceState<List<ImageBitmap>>(emptyList(), pack, idx) {
+    val packItems by produceState<List<ZoomablePhotoItem>>(emptyList(), pack, idx, name) {
         if (idx != null && pack != null) {
             value = withContext(Dispatchers.IO) {
                 pack.photos(idx).mapNotNull { p ->
-                    runCatching { BitmapFactory.decodeByteArray(p.bytes, 0, p.bytes.size)?.asImageBitmap() }.getOrNull()
+                    runCatching { BitmapFactory.decodeByteArray(p.bytes, 0, p.bytes.size)?.asImageBitmap() }
+                        .getOrNull()
+                        ?.let { bmp -> ZoomablePhotoItem(bitmap = bmp, title = name, regionPhoto = p) }
                 }
             }
         }
     }
     val remote by produceState<List<ImageBitmap>>(emptyList(), suggestion.exampleUrls) {
-        if (packBitmaps.isEmpty() && suggestion.exampleUrls.isNotEmpty()) {
+        if (packItems.isEmpty() && suggestion.exampleUrls.isNotEmpty()) {
             value = withContext(Dispatchers.IO) {
                 suggestion.exampleUrls.take(6).mapNotNull { url ->
                     RemoteImageCache.cache.get(url) ?: fetchRemoteImage(url)?.also { RemoteImageCache.cache.put(url, it) }
@@ -295,13 +349,27 @@ private fun ReferencePager(suggestion: OnlineSuggestion, pack: RegionPack?, name
             }
         }
     }
-    val localExample = suggestion.exampleBitmap?.asImageBitmap()
-    val images = when {
-        packBitmaps.isNotEmpty() -> packBitmaps
-        localExample != null -> listOf(localExample) + remote.filter { it !== localExample }
-        else -> remote
+    val localExample = remember(suggestion.exampleBitmap) { suggestion.exampleBitmap?.asImageBitmap() }
+    return remember(packItems, localExample, remote, name, creditLabel) {
+        when {
+            packItems.isNotEmpty() -> packItems
+            localExample != null -> {
+                val imgs = listOf(localExample) + remote.filter { it !== localExample }
+                imgs.map { ZoomablePhotoItem(bitmap = it, title = name, credit = creditLabel) }
+            }
+            else -> remote.map { ZoomablePhotoItem(bitmap = it, title = name, credit = creditLabel) }
+        }
     }
-    if (images.isEmpty()) {
+}
+
+@Composable
+private fun ReferencePager(
+    items: List<ZoomablePhotoItem>,
+    name: String,
+    creditLabel: String?,
+    onPhotoClick: (Int) -> Unit,
+) {
+    if (items.isEmpty()) {
         Box(
             Modifier.fillMaxWidth().height(220.dp).clip(MaterialTheme.shapes.large)
                 .background(MaterialTheme.colorScheme.surfaceVariant),
@@ -309,27 +377,29 @@ private fun ReferencePager(suggestion: OnlineSuggestion, pack: RegionPack?, name
         ) { Icon(Icons.Filled.Eco, contentDescription = null, tint = Leaf, modifier = Modifier.size(40.dp)) }
         return
     }
-    val pager = rememberPagerState { images.size }
+    val pager = rememberPagerState { items.size }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         HorizontalPager(
             pager,
             Modifier.fillMaxWidth().height(220.dp).clip(MaterialTheme.shapes.large),
         ) { i ->
-            Image(
-                images[i],
-                contentDescription = stringResource(R.string.photo_of, name),
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
+            Box(Modifier.fillMaxSize().clickable { onPhotoClick(i) }) {
+                Image(
+                    items[i].bitmap,
+                    contentDescription = stringResource(R.string.photo_of, name),
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                ZoomHintBadge(Modifier.align(Alignment.BottomEnd).padding(8.dp), compact = true)
+            }
         }
-        if (images.size > 1) PagerDots(pager.currentPage, images.size)
-        suggestion.exampleCredit?.takeIf { it.isNotBlank() && packBitmaps.isEmpty() }?.let {
+        if (items.size > 1) PagerDots(pager.currentPage, items.size)
+        creditLabel?.takeIf { it.isNotBlank() }?.let {
             Text(
-                stringResource(if (suggestion.exampleIsGarden) R.string.online_example_garden else R.string.online_example, it),
+                it,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
 }
-

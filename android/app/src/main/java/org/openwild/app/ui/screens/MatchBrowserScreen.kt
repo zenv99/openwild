@@ -56,6 +56,9 @@ import org.openwild.app.core.Tier
 import org.openwild.app.data.ReviewStore
 import org.openwild.app.ui.AppViewModel
 import org.openwild.app.ui.CandidatePhotos
+import org.openwild.app.ui.ZoomablePhotoDialog
+import org.openwild.app.ui.rememberPackZoomItems
+import org.openwild.app.ui.rememberUserZoomItems
 import org.openwild.app.ui.DangerBadge
 import org.openwild.app.ui.Screen
 import org.openwild.app.ui.SpeciesThumb
@@ -82,6 +85,7 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
     val pages = cands.size + 1 // last page: "Not in the list? Search"
     val pager = rememberPagerState(initialPage = start.coerceIn(0, pages - 1)) { pages }
     var saved by remember { mutableStateOf<ReviewStore.Correction?>(null) }
+    var zoomUserPhoto by remember { mutableStateOf(false) }
     val sightings = rememberSightingSender()
     fun sendSighting() {
         sightings.send(
@@ -103,7 +107,8 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
             state.photos.firstOrNull()?.let { p ->
                 Image(
                     p.bitmap.asImageBitmap(), contentDescription = stringResource(R.string.your_photo),
-                    contentScale = ContentScale.Crop, modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)),
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)).clickable { zoomUserPhoto = true },
                 )
                 Spacer(Modifier.width(12.dp))
             }
@@ -173,7 +178,7 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
                 val c = cands[page]
                 val name = sp.commonNames[c.index] ?: sp.scientificNames[c.index]
                 Column(Modifier.fillMaxSize().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    CandidatePhotos(pack, c.index, name, Modifier.fillMaxWidth().weight(1f))
+                    CandidatePhotos(pack, c.index, name, Modifier.fillMaxWidth().weight(1f), userPhotos = state.photos)
                     if (c.isDeadly) WarningBox(stringResource(R.string.matches_deadly_hint))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -230,6 +235,19 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
             ) { Text(stringResource(R.string.sighting_none_match)) }
         }
+    }
+
+    if (zoomUserPhoto) {
+        val curCand = cands.getOrNull(pager.currentPage)
+        val curName = curCand?.let { sp.commonNames[it.index] ?: sp.scientificNames[it.index] } ?: ""
+        val refItems = rememberPackZoomItems(pack, curCand?.index, curName)
+        val userItems = rememberUserZoomItems(state.photos)
+        ZoomablePhotoDialog(
+            referencePhotos = refItems,
+            userPhotos = userItems,
+            startOnUserPhoto = true,
+            onClose = { zoomUserPhoto = false },
+        )
     }
 }
 

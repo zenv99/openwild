@@ -2,42 +2,41 @@ package org.openwild.app.ui
 
 import android.Manifest
 import android.content.Context
-import android.net.Uri
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.AlertDialog
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.unit.dp
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
@@ -51,6 +50,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -76,7 +79,7 @@ object SubmitPrefs {
     fun background(c: Context) = Background.of(prefs(c).getString(IdSubmission.BACKGROUND_PREF, null))
     fun setBackground(c: Context, b: Background) = prefs(c).edit().putString(IdSubmission.BACKGROUND_PREF, b.key).apply()
     fun credit(c: Context) = prefs(c).getString("credit", "") ?: ""
-    fun setCredit(c: Context, s: String) = prefs(c).edit().putString("credit", s.trim().take(60)).apply()
+    fun setCredit(c: Context, v: String) = prefs(c).edit().putString("credit", v.trim()).apply()
 
     fun hasLocationPermission(c: Context) =
         ContextCompat.checkSelfPermission(c, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
@@ -96,10 +99,84 @@ private fun backgroundLabel(b: Background) = when (b) {
 private val SURE_LABELS = listOf(R.string.sub_sure_1, R.string.sub_sure_2, R.string.sub_sure_3, R.string.sub_sure_4, R.string.sub_sure_5)
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+private fun SwitchRow(
+    label: String,
+    checked: Boolean,
+    subtitle: String? = null,
+    onChange: (Boolean) -> Unit,
+) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+
+@Composable
+private fun PrivacyDetailsRow(sharePhotos: Boolean, withLocation: Boolean) {
+    var expanded by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            Modifier.fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .clickable { expanded = !expanded }
+                .padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.sub_privacy_toggle),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Icon(
+                if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+        if (expanded) {
+            Column(
+                Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    stringResource(R.string.sub_privacy),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (withLocation) {
+                    Text(
+                        stringResource(R.string.sub_location_notice),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (sharePhotos) {
+                    Text(
+                        stringResource(R.string.sub_share_notice),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -124,14 +201,22 @@ fun SubmitSettings() {
     var waiting by remember { mutableStateOf(0) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     androidx.compose.runtime.LaunchedEffect(Unit) { waiting = withContext(Dispatchers.IO) { ReportOutbox.pending(context) } }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.sub_settings_body), style = MaterialTheme.typography.bodySmall)
-        SwitchRow(stringResource(R.string.sub_share_photos), share) { share = it; SubmitPrefs.setSharePhotos(context, it) }
-        Text(stringResource(if (share) R.string.sub_share_notice else R.string.sub_share_off_notice), style = MaterialTheme.typography.bodySmall)
-        SwitchRow(stringResource(R.string.sub_location), precise) { precise = it; SubmitPrefs.setPreciseLocation(context, it) }
-        Text(stringResource(R.string.sub_location_notice), style = MaterialTheme.typography.bodySmall)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SwitchRow(
+            label = stringResource(R.string.sub_share_photos),
+            checked = share,
+            subtitle = stringResource(if (share) R.string.sub_share_short else R.string.sub_share_off_notice),
+        ) { share = it; SubmitPrefs.setSharePhotos(context, it) }
+        SwitchRow(
+            label = stringResource(R.string.sub_location),
+            checked = precise,
+            subtitle = if (precise) stringResource(R.string.sub_location_short) else null,
+        ) { precise = it; SubmitPrefs.setPreciseLocation(context, it) }
+        HorizontalDivider()
         BackgroundPicker(bg) { bg = it; SubmitPrefs.setBackground(context, it) }
+        PrivacyDetailsRow(sharePhotos = share, withLocation = precise)
         if (waiting > 0) {
+            HorizontalDivider()
             Text(stringResource(R.string.sub_waiting, waiting), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             TextButton(onClick = {
                 scope.launch {
@@ -148,9 +233,9 @@ fun SubmitSettings() {
 /**
  * "Send these photos to improve OpenWild": the photos, the on-device top results, the online answer and the
  * person's verdict, how sure they are and their background, in one tap. Photo sharing (CC BY 4.0) and precise
- * location are on by default with a visible notice and a switch for each; the choices are remembered and also
- * in About. Goes through the OpenWild relay (the app holds no key); waits on the phone when offline. Photos are
- * re-encoded JPEG (no EXIF); no device ID, only a hash of the app's own random id.
+ * location are on by default with concise 1-line descriptions and expandable privacy details; the choices are
+ * remembered and also in About. Goes through the OpenWild relay (the app holds no key); waits on the phone when
+ * offline. Photos are re-encoded JPEG (no EXIF); no device ID, only a hash of the app's own random id.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -209,7 +294,7 @@ fun IdSubmitDialog(
         onDismissRequest = onDone,
         title = { Text(stringResource(if (plantMode) R.string.invite_send_title else if (quick) R.string.sub_help_title else R.string.sub_title)) },
         text = {
-            Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (plantMode) {
                     Text(stringResource(R.string.invite_send_for, forPlant ?: ""), fontWeight = FontWeight.SemiBold)
                     Text(stringResource(R.string.invite_send_body), style = MaterialTheme.typography.bodySmall)
@@ -271,20 +356,31 @@ fun IdSubmitDialog(
                     modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.report_note)) })
                 OutlinedTextField(value = credit, onValueChange = { credit = it.take(60) }, singleLine = true,
                     modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.report_credit)) })
-                SwitchRow(stringResource(R.string.sub_share_photos), share) { share = it }
-                SwitchRow(stringResource(R.string.sub_location), withLocation) { withLocation = it }
+                HorizontalDivider()
+                SwitchRow(
+                    label = stringResource(R.string.sub_share_photos),
+                    checked = share,
+                    subtitle = stringResource(if (share) R.string.sub_share_short else R.string.sub_share_off_notice),
+                ) { share = it }
+                SwitchRow(
+                    label = stringResource(R.string.sub_location),
+                    checked = withLocation,
+                    subtitle = if (withLocation) stringResource(R.string.sub_location_short) else null,
+                ) { withLocation = it }
                 if (withLocation && !hasPermission) {
-                    TextButton(onClick = {
-                        askLocation.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-                    }) { Text(stringResource(R.string.sub_location_allow)) }
+                    OutlinedButton(
+                        onClick = {
+                            askLocation.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.sub_location_allow)) }
                 }
-                if (withLocation) Text(stringResource(R.string.sub_location_notice), style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.sub_privacy), style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.sub_never_eat), style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                // The one-line licence notice sits right above Send, so it is the last thing read before sending.
-                Text(stringResource(if (share) R.string.sub_share_notice else R.string.sub_share_off_notice),
-                    style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                PrivacyDetailsRow(sharePhotos = share, withLocation = withLocation)
+                Text(
+                    stringResource(R.string.sub_never_eat),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         },
         confirmButton = {
