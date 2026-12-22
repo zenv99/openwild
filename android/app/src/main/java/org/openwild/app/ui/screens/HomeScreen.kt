@@ -149,21 +149,26 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
                     TextButton(onClick = { vm.installRegion(bundledUpdate.regionId) }) { Text(stringResource(R.string.pack_update_action)) }
                 }
             }
-            // The copy inside the app is cut down to fit; the full photo set (every stage of every plant) is one
-            // download away from GitHub. Offered here, not only in the Packs tab.
             LaunchedEffect(Unit) { if (org.openwild.app.BuildConfig.ALLOW_NETWORK && state.remote.isEmpty()) vm.refreshRemote() }
-            // Offer only what this phone doesn't have yet: the full photo set when the smaller "essentials"
-            // download is installed, or a newer version with what's new in it. "Not now" is remembered.
+            // Offer only a newer download of the same kind that is already on the phone. An essentials
+            // install is not asked for the full set here: that is chosen in the Packs tab.
             val active = vm.pack
             val remoteForActive = state.remote.firstOrNull { it.regionId == state.activeRegionId }
-            val offer = remoteForActive?.takeIf { r ->
-                r.version > state.activePackVersion &&
-                    (state.dismissedUpdates[r.regionId] ?: 0) < r.version &&
-                    (active?.isLight == true || state.updateReminders)
+            val updateVersion = remoteForActive?.let { r ->
+                org.openwild.app.core.PackOffers.homeUpdate(
+                    installedVersion = state.activePackVersion,
+                    light = active?.isLight == true,
+                    remoteVersion = r.version,
+                    remoteEssentialsVersion = r.essentials?.version,
+                    dismissedUpdate = state.dismissedUpdates[r.regionId] ?: 0,
+                    updateReminders = state.updateReminders,
+                )
+            }
+            val offer = remoteForActive?.takeIf { updateVersion != null }?.let { r ->
+                if (active?.isLight == true && r.essentials != null) r.essentials else r
             }
             if (offer != null && bundledUpdate == null && active != null) {
                 val pct = state.downloading[offer.regionId]
-                val light = active.isLight
                 val newPhotos = (offer.photoSpecies - active.photoSpeciesCount).coerceAtLeast(0)
                 Card(
                     Modifier.fillMaxWidth(),
@@ -171,13 +176,11 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
                 ) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            if (light) stringResource(R.string.full_photos_title, offer.name)
-                            else stringResource(R.string.update_ready_title, offer.name),
+                            stringResource(R.string.update_ready_title, offer.name),
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
-                            if (light) stringResource(R.string.full_photos_body)
-                            else if (newPhotos > 0) stringResource(R.string.update_ready_body, newPhotos)
+                            if (newPhotos > 0) stringResource(R.string.update_ready_body, newPhotos)
                             else stringResource(R.string.update_ready_body_small),
                             style = MaterialTheme.typography.bodyMedium,
                         )
@@ -187,11 +190,10 @@ fun HomeScreen(state: UiState, vm: AppViewModel) {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Button(onClick = { vm.download(offer) }) {
                                     Text(
-                                        if (light) stringResource(R.string.full_photos_action, offer.name, (offer.size / 1_000_000).toInt())
-                                        else stringResource(R.string.update_ready_action, (offer.size / 1_000_000).toInt())
+                                        stringResource(R.string.update_ready_action, (offer.size / 1_000_000).toInt())
                                     )
                                 }
-                                TextButton(onClick = { vm.dismissUpdate(offer.regionId, offer.version) }) {
+                                TextButton(onClick = { vm.dismissUpdate(offer.regionId, updateVersion ?: offer.version) }) {
                                     Text(stringResource(R.string.not_now))
                                 }
                             }
