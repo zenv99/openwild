@@ -669,4 +669,11 @@
     <string name="err_queued">Saved on this phone. It will send by itself when you are back online.</string>
     <string name="err_about_body">Something not working, a wrong match, or a missing photo? Send an error report straight from the app.</string>
     <string name="borrowed_photo_chip">Photo of a related plant</string>
+    <string name="sub_share_short">Published under CC BY 4.0 with your credit (or Anonymous), after review.</string>
+    <string name="sub_location_short">Private inbox only. Public map shows ~20 km max (hidden for rare plants).</string>
+    <string name="sub_privacy_toggle">What\'s sent &amp; privacy</string>
+    <string name="photo_zoom_hint">Tap to zoom</string>
+    <string name="photo_zoom_reset">Reset 1×</string>
+    <string name="photo_compare_reference">Reference</string>
+    <string name="photo_compare_yours">Your photo</string>
 </resources>
