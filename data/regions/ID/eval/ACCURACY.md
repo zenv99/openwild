@@ -3,38 +3,38 @@
 Leave-one-out on the pack's own reference photos: each photo is matched as if a user had just taken it,
 with its own fingerprint hidden. Good labelled photos, so treat this as an upper bound for real use.
 
-- Photos tested: 57971 across 7451 species (of 8553 with photos; a species needs 2+ photos to be tested)
-- Right plant shown first: 43.0%
-- In the top 3: 55.2% · top 5: 60.2% · top 10: 66.4%
+- Photos tested: 59279 across 7819 species (of 9136 with photos; a species needs 2+ photos to be tested)
+- Right plant shown first: 42.8%
+- In the top 3: 54.9% · top 5: 59.9% · top 10: 66.0%
 - Median position of the right plant: 2.0
 
 ## Most often confused (true plant -> shown first instead)
 
 - Phymatosorus membranifolius -> Microsorum membranifolium (11x)
 - Microsorum membranifolium -> Phymatosorus membranifolius (10x)
-- Eryngium moluccanum -> Sanicula elata (9x)
+- Pneumatopteris callosa -> Thelypteris callosa (10x)
 - Thelypteris heterocarpos -> Sphaerostephanos heterocarpos (9x)
-- Morella javanica -> Myrica javanica (9x)
+- Glochidion obscurum -> Phyllanthus obscurus (9x)
 - Thelypteris callosa -> Pneumatopteris callosa (9x)
-- Sanicula elata -> Eryngium moluccanum (9x)
+- Phyllanthus obscurus -> Glochidion obscurum (9x)
 - Sphaerostephanos heterocarpos -> Thelypteris heterocarpos (9x)
-- Glochidion obscurum -> Phyllanthus obscurus (8x)
+- Eryngium moluccanum -> Sanicula elata (8x)
+- Morella javanica -> Myrica javanica (8x)
+- Sanicula elata -> Eryngium moluccanum (8x)
 - Vanda perplexa -> Vanda limbata (7x)
 - Maesa haplobotrys -> Maesa edulis (7x)
 - Vanda tricolor -> Vanda suavis (7x)
 - Marsilea minuta -> Marsilea crenata (7x)
 - Cleome rutidosperma -> Sieruela rutidosperma (7x)
 - Thelypteris immersa -> Amblovenatum immersum (7x)
+- Hemionitis tenuifolia -> Cheilanthes tenuifolia (7x)
 - Musa × paradisiaca -> Musa acuminata (7x)
-- Amblovenatum immersum -> Thelypteris immersa (7x)
+- Voacanga grandifolia -> Voacanga gracilipes (7x)
 - Marsilea crenata -> Marsilea minuta (7x)
 - Maesa edulis -> Maesa haplobotrys (7x)
 - Artocarpus altilis -> Artocarpus horridus (7x)
-- Phyllanthus obscurus -> Glochidion obscurum (7x)
 - Hymenocallis caribaea -> Hymenocallis littoralis (7x)
 - Hoya inconspicua -> Hoya halophila (6x)
-- Thelypteris parasitica -> Christella parasitica (6x)
-- Ageratum houstonianum -> Ageratum conyzoides (6x)
 
 ## Hardest species (3+ test photos, lowest top-1)
 
@@ -60,6 +60,6 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Phymatosorus membranifolius: 0% top-1 over 12 photos
 - Oplismenus hirtellus: 0% top-1 over 12 photos
 - Phyllanthus reticulatus: 0% top-1 over 12 photos
-- Morella javanica: 0% top-1 over 12 photos
 - Thelypteris immersa: 0% top-1 over 12 photos
 - Cordia dichotoma: 0% top-1 over 12 photos
+- Amydrium zippelianum: 0% top-1 over 12 photos

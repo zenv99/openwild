@@ -1,12 +1,12 @@
 {
- "photos_tested": 57971,
- "species_tested": 7451,
- "species_total": 8553,
+ "photos_tested": 59279,
+ "species_tested": 7819,
+ "species_total": 9136,
  "top_k": {
-  "top1": 0.4302,
-  "top3": 0.5524,
-  "top5": 0.6023,
-  "top10": 0.6639
+  "top1": 0.4275,
+  "top3": 0.5493,
+  "top5": 0.5991,
+  "top10": 0.6603
  },
  "median_rank": 2.0,
  "most_confused": [
@@ -21,9 +21,9 @@
    "times": 10
   },
   {
-   "true": "Eryngium moluccanum",
-   "shown_first": "Sanicula elata",
-   "times": 9
+   "true": "Pneumatopteris callosa",
+   "shown_first": "Thelypteris callosa",
+   "times": 10
   },
   {
    "true": "Thelypteris heterocarpos",
@@ -31,8 +31,8 @@
    "times": 9
   },
   {
-   "true": "Morella javanica",
-   "shown_first": "Myrica javanica",
+   "true": "Glochidion obscurum",
+   "shown_first": "Phyllanthus obscurus",
    "times": 9
   },
   {
@@ -41,8 +41,8 @@
    "times": 9
   },
   {
-   "true": "Sanicula elata",
-   "shown_first": "Eryngium moluccanum",
+   "true": "Phyllanthus obscurus",
+   "shown_first": "Glochidion obscurum",
    "times": 9
   },
   {
@@ -51,8 +51,18 @@
    "times": 9
   },
   {
-   "true": "Glochidion obscurum",
-   "shown_first": "Phyllanthus obscurus",
+   "true": "Eryngium moluccanum",
+   "shown_first": "Sanicula elata",
+   "times": 8
+  },
+  {
+   "true": "Morella javanica",
+   "shown_first": "Myrica javanica",
+   "times": 8
+  },
+  {
+   "true": "Sanicula elata",
+   "shown_first": "Eryngium moluccanum",
    "times": 8
   },
   {
@@ -86,13 +96,18 @@
    "times": 7
   },
   {
+   "true": "Hemionitis tenuifolia",
+   "shown_first": "Cheilanthes tenuifolia",
+   "times": 7
+  },
+  {
    "true": "Musa \u00d7 paradisiaca",
    "shown_first": "Musa acuminata",
    "times": 7
   },
   {
-   "true": "Amblovenatum immersum",
-   "shown_first": "Thelypteris immersa",
+   "true": "Voacanga grandifolia",
+   "shown_first": "Voacanga gracilipes",
    "times": 7
   },
   {
@@ -108,11 +123,6 @@
   {
    "true": "Artocarpus altilis",
    "shown_first": "Artocarpus horridus",
-   "times": 7
-  },
-  {
-   "true": "Phyllanthus obscurus",
-   "shown_first": "Glochidion obscurum",
    "times": 7
   },
   {
@@ -136,13 +146,13 @@
    "times": 6
   },
   {
-   "true": "Nymphaea nouchali",
-   "shown_first": "Nymphaea rubra",
+   "true": "Citrus aurantium",
+   "shown_first": "Citrus \u00d7 aurantium",
    "times": 6
   },
   {
-   "true": "Phlegmariurus phlegmaria",
-   "shown_first": "Huperzia phlegmaria",
+   "true": "Nymphaea nouchali",
+   "shown_first": "Nymphaea rubra",
    "times": 6
   },
   {
@@ -181,11 +191,6 @@
    "times": 6
   },
   {
-   "true": "Hemionitis tenuifolia",
-   "shown_first": "Cheilanthes tenuifolia",
-   "times": 6
-  },
-  {
    "true": "Thelypteris forsteri",
    "shown_first": "Strophocaulon invisum",
    "times": 6
@@ -196,18 +201,13 @@
    "times": 6
   },
   {
+   "true": "Amblovenatum immersum",
+   "shown_first": "Thelypteris immersa",
+   "times": 6
+  },
+  {
    "true": "Adiantum raddianum",
    "shown_first": "Adiantum capillus-veneris",
-   "times": 6
-  },
-  {
-   "true": "Thunbergia laurifolia",
-   "shown_first": "Thunbergia grandiflora",
-   "times": 6
-  },
-  {
-   "true": "Myrica javanica",
-   "shown_first": "Morella javanica",
    "times": 6
   }
  ],
@@ -323,11 +323,6 @@
    "top1": 0.0
   },
   {
-   "species": "Morella javanica",
-   "photos": 12,
-   "top1": 0.0
-  },
-  {
    "species": "Thelypteris immersa",
    "photos": 12,
    "top1": 0.0
@@ -393,6 +388,16 @@
    "top1": 0.0
   },
   {
+   "species": "Phyllanthus obscurus",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Phyllostachys aurea",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
    "species": "Selliguea heterocarpa",
    "photos": 11,
    "top1": 0.0
@@ -404,11 +409,6 @@
   },
   {
    "species": "Meliosma simplicifolia",
-   "photos": 10,
-   "top1": 0.0
-  },
-  {
-   "species": "Asparagus racemosus",
    "photos": 10,
    "top1": 0.0
   }
