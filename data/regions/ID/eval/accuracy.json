@@ -1,23 +1,23 @@
 {
- "photos_tested": 60939,
- "species_tested": 8186,
- "species_total": 9686,
+ "photos_tested": 61986,
+ "species_tested": 8476,
+ "species_total": 10120,
  "top_k": {
-  "top1": 0.4263,
-  "top3": 0.5476,
-  "top5": 0.597,
-  "top10": 0.6576
+  "top1": 0.4235,
+  "top3": 0.5439,
+  "top5": 0.5931,
+  "top10": 0.6536
  },
  "median_rank": 2.0,
  "most_confused": [
   {
    "true": "Phymatosorus membranifolius",
    "shown_first": "Microsorum membranifolium",
-   "times": 10
+   "times": 11
   },
   {
-   "true": "Glochidion obscurum",
-   "shown_first": "Phyllanthus obscurus",
+   "true": "Sanicula elata",
+   "shown_first": "Eryngium moluccanum",
    "times": 10
   },
   {
@@ -31,23 +31,13 @@
    "times": 10
   },
   {
-   "true": "Sanicula elata",
-   "shown_first": "Eryngium moluccanum",
-   "times": 10
-  },
-  {
-   "true": "Eryngium moluccanum",
-   "shown_first": "Sanicula elata",
-   "times": 9
-  },
-  {
    "true": "Thelypteris heterocarpos",
    "shown_first": "Sphaerostephanos heterocarpos",
    "times": 9
   },
   {
-   "true": "Voacanga grandifolia",
-   "shown_first": "Voacanga gracilipes",
+   "true": "Glochidion obscurum",
+   "shown_first": "Phyllanthus obscurus",
    "times": 9
   },
   {
@@ -61,9 +51,9 @@
    "times": 9
   },
   {
-   "true": "Hugonia griffithiana",
-   "shown_first": "Indorouchera griffithiana",
-   "times": 7
+   "true": "Eryngium moluccanum",
+   "shown_first": "Sanicula elata",
+   "times": 8
   },
   {
    "true": "Vanda perplexa",
@@ -86,13 +76,28 @@
    "times": 7
   },
   {
+   "true": "Morella javanica",
+   "shown_first": "Myrica javanica",
+   "times": 7
+  },
+  {
    "true": "Cleome rutidosperma",
    "shown_first": "Sieruela rutidosperma",
    "times": 7
   },
   {
-   "true": "Amblovenatum immersum",
-   "shown_first": "Thelypteris immersa",
+   "true": "Thelypteris immersa",
+   "shown_first": "Amblovenatum immersum",
+   "times": 7
+  },
+  {
+   "true": "Hemionitis tenuifolia",
+   "shown_first": "Cheilanthes tenuifolia",
+   "times": 7
+  },
+  {
+   "true": "Voacanga grandifolia",
+   "shown_first": "Voacanga gracilipes",
    "times": 7
   },
   {
@@ -103,11 +108,6 @@
   {
    "true": "Maesa edulis",
    "shown_first": "Maesa haplobotrys",
-   "times": 7
-  },
-  {
-   "true": "Artocarpus altilis",
-   "shown_first": "Artocarpus horridus",
    "times": 7
   },
   {
@@ -146,11 +146,6 @@
    "times": 6
   },
   {
-   "true": "Phlegmariurus phlegmaria",
-   "shown_first": "Huperzia phlegmaria",
-   "times": 6
-  },
-  {
    "true": "Stachytarpheta cayennensis",
    "shown_first": "Stachytarpheta urticifolia",
    "times": 6
@@ -181,33 +176,38 @@
    "times": 6
   },
   {
-   "true": "Morella javanica",
-   "shown_first": "Myrica javanica",
-   "times": 6
-  },
-  {
-   "true": "Hemionitis tenuifolia",
-   "shown_first": "Cheilanthes tenuifolia",
-   "times": 6
-  },
-  {
-   "true": "Artocarpus horridus",
-   "shown_first": "Artocarpus altilis",
-   "times": 6
-  },
-  {
    "true": "Thelypteris forsteri",
    "shown_first": "Strophocaulon invisum",
    "times": 6
   },
   {
-   "true": "Drimys piperita",
-   "shown_first": "Tasmannia beccariana",
+   "true": "Tasmannia beccariana",
+   "shown_first": "Drimys piperita",
    "times": 6
   },
   {
    "true": "Musa \u00d7 paradisiaca",
    "shown_first": "Musa acuminata",
+   "times": 6
+  },
+  {
+   "true": "Amblovenatum immersum",
+   "shown_first": "Thelypteris immersa",
+   "times": 6
+  },
+  {
+   "true": "Adiantum raddianum",
+   "shown_first": "Adiantum capillus-veneris",
+   "times": 6
+  },
+  {
+   "true": "Thunbergia laurifolia",
+   "shown_first": "Thunbergia grandiflora",
+   "times": 6
+  },
+  {
+   "true": "Myrica javanica",
+   "shown_first": "Morella javanica",
    "times": 6
   }
  ],
@@ -283,6 +283,11 @@
    "top1": 0.0
   },
   {
+   "species": "Microlaena stipoides",
+   "photos": 13,
+   "top1": 0.0
+  },
+  {
    "species": "Cinnamomum iners",
    "photos": 13,
    "top1": 0.0
@@ -318,12 +323,22 @@
    "top1": 0.0
   },
   {
+   "species": "Phymatosorus membranifolius",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
    "species": "Oplismenus hirtellus",
    "photos": 12,
    "top1": 0.0
   },
   {
    "species": "Phyllanthus reticulatus",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Thelypteris immersa",
    "photos": 12,
    "top1": 0.0
   },
@@ -388,27 +403,12 @@
    "top1": 0.0
   },
   {
-   "species": "Glochidion obscurum",
+   "species": "Antrophyum callifolium",
    "photos": 11,
    "top1": 0.0
   },
   {
    "species": "Piper cubeba",
-   "photos": 11,
-   "top1": 0.0
-  },
-  {
-   "species": "Paspalum conjugatum",
-   "photos": 11,
-   "top1": 0.0
-  },
-  {
-   "species": "Phyllostachys aurea",
-   "photos": 11,
-   "top1": 0.0
-  },
-  {
-   "species": "Selliguea heterocarpa",
    "photos": 11,
    "top1": 0.0
   }
