@@ -1,12 +1,12 @@
 {
- "photos_tested": 61986,
- "species_tested": 8476,
- "species_total": 10120,
+ "photos_tested": 62781,
+ "species_tested": 8699,
+ "species_total": 10511,
  "top_k": {
-  "top1": 0.4235,
-  "top3": 0.5439,
-  "top5": 0.5931,
-  "top10": 0.6536
+  "top1": 0.4221,
+  "top3": 0.5421,
+  "top5": 0.5912,
+  "top10": 0.6517
  },
  "median_rank": 2.0,
  "most_confused": [
@@ -16,19 +16,19 @@
    "times": 11
   },
   {
-   "true": "Sanicula elata",
-   "shown_first": "Eryngium moluccanum",
-   "times": 10
-  },
-  {
    "true": "Microsorum membranifolium",
    "shown_first": "Phymatosorus membranifolius",
    "times": 10
   },
   {
-   "true": "Pneumatopteris callosa",
-   "shown_first": "Thelypteris callosa",
-   "times": 10
+   "true": "Eryngium moluccanum",
+   "shown_first": "Sanicula elata",
+   "times": 9
+  },
+  {
+   "true": "Sanicula elata",
+   "shown_first": "Eryngium moluccanum",
+   "times": 9
   },
   {
    "true": "Thelypteris heterocarpos",
@@ -38,6 +38,11 @@
   {
    "true": "Glochidion obscurum",
    "shown_first": "Phyllanthus obscurus",
+   "times": 9
+  },
+  {
+   "true": "Morella javanica",
+   "shown_first": "Myrica javanica",
    "times": 9
   },
   {
@@ -51,9 +56,19 @@
    "times": 9
   },
   {
-   "true": "Eryngium moluccanum",
-   "shown_first": "Sanicula elata",
+   "true": "Artocarpus altilis",
+   "shown_first": "Artocarpus horridus",
    "times": 8
+  },
+  {
+   "true": "Pneumatopteris callosa",
+   "shown_first": "Thelypteris callosa",
+   "times": 8
+  },
+  {
+   "true": "Hugonia griffithiana",
+   "shown_first": "Indorouchera griffithiana",
+   "times": 7
   },
   {
    "true": "Vanda perplexa",
@@ -76,11 +91,6 @@
    "times": 7
   },
   {
-   "true": "Morella javanica",
-   "shown_first": "Myrica javanica",
-   "times": 7
-  },
-  {
    "true": "Cleome rutidosperma",
    "shown_first": "Sieruela rutidosperma",
    "times": 7
@@ -96,8 +106,8 @@
    "times": 7
   },
   {
-   "true": "Voacanga grandifolia",
-   "shown_first": "Voacanga gracilipes",
+   "true": "Amblovenatum immersum",
+   "shown_first": "Thelypteris immersa",
    "times": 7
   },
   {
@@ -146,6 +156,11 @@
    "times": 6
   },
   {
+   "true": "Phlegmariurus phlegmaria",
+   "shown_first": "Huperzia phlegmaria",
+   "times": 6
+  },
+  {
    "true": "Stachytarpheta cayennensis",
    "shown_first": "Stachytarpheta urticifolia",
    "times": 6
@@ -176,6 +191,16 @@
    "times": 6
   },
   {
+   "true": "Chonemorpha fragrans",
+   "shown_first": "Chonemorpha mollis",
+   "times": 6
+  },
+  {
+   "true": "Artocarpus horridus",
+   "shown_first": "Artocarpus altilis",
+   "times": 6
+  },
+  {
    "true": "Thelypteris forsteri",
    "shown_first": "Strophocaulon invisum",
    "times": 6
@@ -183,31 +208,6 @@
   {
    "true": "Tasmannia beccariana",
    "shown_first": "Drimys piperita",
-   "times": 6
-  },
-  {
-   "true": "Musa \u00d7 paradisiaca",
-   "shown_first": "Musa acuminata",
-   "times": 6
-  },
-  {
-   "true": "Amblovenatum immersum",
-   "shown_first": "Thelypteris immersa",
-   "times": 6
-  },
-  {
-   "true": "Adiantum raddianum",
-   "shown_first": "Adiantum capillus-veneris",
-   "times": 6
-  },
-  {
-   "true": "Thunbergia laurifolia",
-   "shown_first": "Thunbergia grandiflora",
-   "times": 6
-  },
-  {
-   "true": "Myrica javanica",
-   "shown_first": "Morella javanica",
    "times": 6
   }
  ],
@@ -338,6 +338,11 @@
    "top1": 0.0
   },
   {
+   "species": "Morella javanica",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
    "species": "Thelypteris immersa",
    "photos": 12,
    "top1": 0.0
@@ -404,11 +409,6 @@
   },
   {
    "species": "Antrophyum callifolium",
-   "photos": 11,
-   "top1": 0.0
-  },
-  {
-   "species": "Piper cubeba",
    "photos": 11,
    "top1": 0.0
   }
