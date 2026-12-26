@@ -1625,7 +1625,6 @@ Corallorhiza maculata,medicinal,Used as a medicinal plant,,medicinal,Wikipedia c
 Corchorus capsularis,edible_cooked,"Listed as leaf vegetable, vegetable; fibres usable for cordage",,food;cordage,Wikipedia categories + Wikidata,Plantae,3152082
 Corchorus olitorius,edible_cooked,"Listed as leaf vegetable, vegetable; fibres usable for cordage",,food;cordage,Wikipedia categories + Wikidata,Plantae,3152084
 Cordana johnstonii,edible,Listed as edible fruit,,food,Wikipedia categories + Wikidata,Plantae,2590812
-Cordeauxia edulis,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,2981417
 Cordia africana,edible_cooked,Listed as crop,,food,Wikipedia categories + Wikidata,Plantae,5660325
 Cordia dichotoma,edible,"Listed as buah (edible fruit); also a medicinal plant, tumbuhan obat (medicinal plant), used in Chinese medicine",,food;medicinal,Wikipedia categories + Wikidata,Plantae,5341270
 Cordia sinensis,edible_cooked,Listed as crop,,food,Wikipedia categories + Wikidata,Plantae,5660676
@@ -1682,7 +1681,6 @@ Costus scaber,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categorie
 Costus spicatus,medicinal,Used as a tumbuhan obat (medicinal plant),,medicinal,Wikipedia categories + Wikidata,Plantae,2756925
 Cota tinctoria,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,5390618
 Couepia polyandra,edible,Listed as edible fruit,,food,Wikipedia categories + Wikidata,Plantae,2984785
-Coula edulis,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,7859707
 Couma utilis,edible_cooked,Listed as crop,,food,Wikipedia categories + Wikidata,Plantae,3614842
 Couroupita guianensis,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,3082562
 Crambe abyssinica,edible_cooked,Listed as vegetable,,food,Wikipedia categories + Wikidata,Plantae,5373484
@@ -3421,6 +3419,7 @@ Nymphaea ampla,psychoactive,,"Listed as a psychoactive plant. Can cause confusio
 Nymphaea macrosperma,edible_cooked,Listed as bush food,,food,Wikipedia categories + Wikidata,Plantae,3697304
 Nymphaea nouchali,psychoactive,,"Listed as a psychoactive plant. Can cause confusion, panic and poisoning; illegal in many countries.",,Wikipedia categories + Wikidata,Plantae,
 Nymphoides aquatica,edible_cooked,"Listed as root vegetable, vegetable",,food,Wikipedia categories + Wikidata,Plantae,5341508
+Nymphoides hydrophylla,edible_cooked,Listed as vegetable,,food,Wikipedia categories + Wikidata,Plantae,5592249
 Nypa fruticans,edible,"Listed as buah (edible fruit), buah tropis (tropical fruit), edible fruit",,food,Wikipedia categories + Wikidata,Plantae,2738422
 Ochradenus baccatus,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,7275957
 Ochrosia oppositifolia,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,3617566
@@ -3510,7 +3509,6 @@ Oxalis stricta,edible,Listed as culinary herb; also a medicinal plant,,food;medi
 Oxalis tuberosa,edible_cooked,"Listed as crop, root vegetable, vegetable",,food,Wikipedia categories + Wikidata,Plantae,2891751
 Oxalis violacea,edible_cooked,Listed as traditional food plant; also a medicinal plant,,food;medicinal,Wikipedia categories + Wikidata,Plantae,2891708
 Oxybasis rubra,edible_cooked,Listed as traditional food plant; also a medicinal plant,,food;medicinal,Wikipedia categories + Wikidata,Plantae,7725469
-Oxydendrum arboreum,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,2882708
 Oxyporus latemarginatus,edible,Listed as edible fruit,,food,Wikipedia categories + Wikidata,Plantae,5239306
 Ozonium texanum,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,
 Pabstiella fusca,edible,Listed as culinary herb,,food,Wikipedia categories + Wikidata,Plantae,6314839
@@ -3552,7 +3550,7 @@ Pandanus conoideus,edible,"Listed as buah (edible fruit), edible fruit, tropical
 Pandanus julianettii,edible,"Listed as Asian crop, edible fruit, edible nut or seed",,food,Wikipedia categories + Wikidata,Plantae,5327292
 Pandanus odorifer,edible,Listed as buah (edible fruit); also a tumbuhan obat (medicinal plant),,food;medicinal,Wikipedia categories + Wikidata,Plantae,5327293
 Pandanus tectorius,edible,"Listed as buah (edible fruit), edible fruit",,food,Wikipedia categories + Wikidata,Plantae,5534855
-Pangium edule,edible_cooked,Listed as edible nut or seed,"Also listed as a tumbuhan beracun (poisonous plant): some parts, or the raw plant, are poisonous. Eat only parts known to be edible, well cooked.",food,Wikipedia categories + Wikidata,Plantae,3879135
+Pangium edule,toxic,,Listed as a tumbuhan beracun (poisonous plant).,,Wikipedia categories + Wikidata,Plantae,3879135
 Panicum decompositum,edible_cooked,Listed as bush food,,food,Wikipedia categories + Wikidata,Plantae,4113402
 Panicum hirticaule,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,2705066
 Panicum miliaceum,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,2705090
@@ -3705,7 +3703,8 @@ Phaseolus ritensis,medicinal,Used as a medicinal plant,,medicinal,Wikipedia cate
 Phaseolus vulgaris,edible,"Listed as crop, edible nut or seed",,food,Wikipedia categories + Wikidata,Plantae,5350452
 Phedimus aizoon,medicinal,"Used as a medicinal plant, used in Chinese medicine",,medicinal,Wikipedia categories + Wikidata,Plantae,7172831
 Phedimus kamtschaticus,medicinal,"Used as a medicinal plant, used in Chinese medicine",,medicinal,Wikipedia categories + Wikidata,Plantae,4201688
-Phellodendron amurense,medicinal,"Used as a medicinal plant, used in Chinese medicine",,medicinal,Wikipedia categories + Wikidata,Plantae,3190154
+Phellodendron amurense,medicinal,"Used as a medicinal plant, tumbuhan obat (medicinal plant), used in Chinese medicine",,medicinal,Wikipedia categories + Wikidata,Plantae,3190154
+Phellodendron chinense,medicinal,Used as a tumbuhan obat (medicinal plant),,medicinal,Wikipedia categories + Wikidata,Plantae,3831897
 Philenoptera laxiflora,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,2969179
 Philodendron crassinervium,toxic,,Listed as a poisonous plant.,,Wikipedia categories + Wikidata,Plantae,
 Philodendron maximum,toxic,,Listed as a poisonous plant.,,Wikipedia categories + Wikidata,Plantae,
@@ -3742,6 +3741,7 @@ Phyllanthus amarus,medicinal,Used as a medicinal plant,,medicinal,Wikipedia cate
 Phyllanthus androgynus,edible_cooked,"Listed as leaf vegetable, vegetable",,food,Wikipedia categories + Wikidata,Plantae,
 Phyllanthus buxifolius,medicinal,Used as a tumbuhan obat (medicinal plant),,medicinal,Wikipedia categories + Wikidata,Plantae,5382163
 Phyllanthus emblica,edible,"Listed as buah (edible fruit), edible berry, edible fruit; also a tumbuhan obat (medicinal plant)",,food;medicinal,Wikipedia categories + Wikidata,Plantae,5381660
+Phyllanthus liebmannianus,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,5381858
 Phyllanthus niruri,medicinal,"Used as a medicinal plant, tumbuhan obat (medicinal plant)",,medicinal,Wikipedia categories + Wikidata,Plantae,5381945
 Phyllanthus urinaria,medicinal,Used as a tumbuhan obat (medicinal plant),,medicinal,Wikipedia categories + Wikidata,Plantae,5382780
 Phyllanthus vitis-idaea,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,
@@ -3809,7 +3809,7 @@ Pimpinella saxifraga,medicinal,Used as a medicinal plant,,medicinal,Wikipedia ca
 Pinaropappus roseus,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,3146563
 Pinellia ternata,medicinal,"Used as a medicinal plant, tumbuhan obat (medicinal plant), used in Chinese medicine",,medicinal,Wikipedia categories + Wikidata,Plantae,2870061
 Pinguicula vulgaris,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,
-Pinus armandii,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,5285203
+Pinus armandi,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,5285203
 Pinus bungeana,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,5285775
 Pinus cembra,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,5285134
 Pinus cembroides,edible,"Listed as edible nut or seed, traditional food plant",,food,Wikipedia categories + Wikidata,Plantae,5285172
@@ -3963,7 +3963,7 @@ Plantago ovata,medicinal,"Used as a medicinal plant, tumbuhan obat (medicinal pl
 Plasmopara viticola,edible,Listed as edible fruit,,food,Wikipedia categories + Wikidata,Plantae,3204123
 Platanus occidentalis,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,3152820
 Platycladus orientalis,medicinal,"Used as a medicinal plant, used in Chinese medicine",,medicinal,Wikipedia categories + Wikidata,Plantae,2684855
-Platycodon grandiflorus,medicinal,"Used as a medicinal plant, tumbuhan obat (medicinal plant)",,medicinal,Wikipedia categories + Wikidata,Plantae,3164340
+Platycodon grandiflorus,medicinal,Used as a tumbuhan obat (medicinal plant),,medicinal,Wikipedia categories + Wikidata,Plantae,3164340
 Platysace deflexa,edible_cooked,"Listed as bush food, root vegetable, vegetable",,food,Wikipedia categories + Wikidata,Plantae,3633622
 Plectocomia elongata,medicinal,Used as a tumbuhan obat (medicinal plant),,medicinal,Wikipedia categories + Wikidata,Plantae,2739260
 Plectranthus amboinicus,edible,"Listed as culinary herb, leaf vegetable, vegetable; also a medicinal plant, tumbuhan obat (medicinal plant)",,food;medicinal,Wikipedia categories + Wikidata,Plantae,2926636
@@ -4935,7 +4935,6 @@ Septoria lycopersici,edible,Listed as edible fruit,,food,Wikipedia categories + 
 Septoria ostryae,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,5264375
 Septoria pisi,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,5264262
 Septoria pistaciae,edible,"Listed as edible fruit, edible nut or seed",,food,Wikipedia categories + Wikidata,Plantae,5264277
-Serenoa repens,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,2735055
 Seriphidium herba-alba,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,
 Sersalisia sericea,edible_cooked,Listed as bush food,,food,Wikipedia categories + Wikidata,Plantae,2883636
 Sesamum indicum,edible,"Listed as crop, edible nut or seed, rempah (spice); also a medicinal plant, tumbuhan obat (medicinal plant)",,food;medicinal,Wikipedia categories + Wikidata,Plantae,3172622
@@ -5007,6 +5006,7 @@ Solanum erianthum,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categ
 Solanum galapagense,edible,Listed as edible fruit,,food,Wikipedia categories + Wikidata,Plantae,2931882
 Solanum gilo,edible,"Listed as edible fruit, vegetable",,food,Wikipedia categories + Wikidata,Plantae,2929852
 Solanum habrochaites,edible,Listed as edible fruit,,food,Wikipedia categories + Wikidata,Plantae,2929599
+Solanum hirtum,edible,Listed as edible fruit; also a medicinal plant,,food;medicinal,Wikipedia categories + Wikidata,Plantae,2929212
 Solanum huaylasense,edible,Listed as edible fruit,,food,Wikipedia categories + Wikidata,Plantae,2931735
 Solanum incanum,edible,Listed as edible fruit,,food,Wikipedia categories + Wikidata,Plantae,2929691
 Solanum jamesii,edible_cooked,Listed as traditional food plant,,food,Wikipedia categories + Wikidata,Plantae,2931084
@@ -5298,7 +5298,6 @@ Teucrium polium,edible,Listed as culinary herb; also a medicinal plant,,food;med
 Teucrium scorodonia,edible,Listed as culinary herb; also a medicinal plant,,food;medicinal,Wikipedia categories + Wikidata,Plantae,2926901
 Teucrium trifidum,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,3892653
 Thalictrum flavum,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,7509607
-Thamnolia vermicularis,medicinal,Used as a medicinal mushroom,,medicinal,Wikipedia categories + Wikidata,Fungi,2600378
 Thanatephorus theobromae,edible,Listed as edible nut or seed,,food,Wikipedia categories + Wikidata,Plantae,2555252
 Thapsia villosa,medicinal,Used as a medicinal plant,,medicinal,Wikipedia categories + Wikidata,Plantae,6026828
 Thelephora ganbajun,edible,Listed as edible mushroom,,food,Wikipedia categories + Wikidata,Fungi,2522870

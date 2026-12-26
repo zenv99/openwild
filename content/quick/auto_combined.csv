@@ -11108,7 +11108,7 @@ Corchorus tridens,edible_cooked,Used as food. Eat it cooked. Also used in tradit
 Corchorus trilocularis,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Corchorus urticifolius,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Cordana johnstonii,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,2590812,1
-Cordeauxia edulis,edible,"Edible: leaves and seed. Eaten raw or cooked. Also used in traditional medicine. Food use confirmed by 3 sources (PFAF, Kew and Wikipedia/Commons).",,food;medicinal;fire;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,2981417,3
+Cordeauxia edulis,edible,Edible: leaves and seed. Eaten raw or cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Kew).,,food;medicinal;fire;shelter,Kew; PFAF,Plantae,,2
 Cordia africana,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal;fire,Kew; Wikipedia/Commons,Plantae,5660325,2
 Cordia alliodora,edible_cooked,Edible: fruit and inner bark. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Kew).,,food;medicinal;fire;shelter,Kew; PFAF,Plantae,,2
 Cordia americana,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -11480,7 +11480,7 @@ Couepia polyandra,edible_cooked,Used as food. Eat it cooked. Also used in tradit
 Couepia rufa,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Kew); be extra careful.,,food,Kew,Plantae,,1
 Couepia subcordata,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Kew); be extra careful.,,food,Kew,Plantae,,1
 Coula cabrae,edible,Edible: oil and seed. Eaten raw or cooked. Food use recorded by one source (PFAF); be extra careful.,,food;fire;shelter,PFAF,Plantae,,1
-Coula edulis,edible,"Edible: oil and seed. Eaten raw or cooked. Also used in traditional medicine. Food use confirmed by 3 sources (PFAF, Kew and Wikipedia/Commons).",,food;medicinal;fire;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,7859707,3
+Coula edulis,edible,Edible: oil and seed. Eaten raw or cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Kew).,,food;medicinal;fire;shelter,Kew; PFAF,Plantae,,2
 Coulteria africana,toxic,,"Some parts are poisonous. A food use is recorded by PFAF, but it is not safe to rely on.",,PFAF,Plantae,,1
 Couma capiron,edible,"Edible: fruit, leaves and sap. Eaten raw. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.",Sap or hairs can irritate the skin.,food;medicinal;shelter,PFAF,Plantae,,1
 Couma caurensis,edible,"Edible: fruit, leaves and sap. Eaten raw. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.",Sap or hairs can irritate the skin.,food;medicinal;shelter,PFAF,Plantae,,1
@@ -26751,7 +26751,7 @@ Nymphoides aquatica,edible_cooked,Used as food. Eat it cooked. Food use recorded
 Nymphoides aurantiaca,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Nymphoides cordata,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Nymphoides humboldtiana,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Nymphoides hydrophylla,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Nymphoides hydrophylla,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food;medicinal,Kew; Wikipedia/Commons,Plantae,5592249,2
 Nymphoides indica,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Nymphoides parvifolia,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Nymphoides peltata,edible_cooked,"Edible: flowers, leaves and seed. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.",,food;medicinal,Kew; PFAF,Plantae,,2
@@ -27627,7 +27627,7 @@ Oxydectes palanostigma,medicinal,Used in traditional medicine (PFAF). Not a surv
 Oxydectes pavana,deadly,,"Some parts can kill, even in small amounts. Strongly poisonous.",,PFAF,Plantae,,1
 Oxydectes salutaris,medicinal,Used in traditional medicine (PFAF). Not a survival food.,,medicinal,PFAF,Plantae,,1
 Oxydectes tiglium,deadly,,"Some parts can kill, even in small amounts. Strongly poisonous.",,PFAF,Plantae,,1
-Oxydendrum arboreum,edible,Edible: leaves. Eaten raw. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,2882708,3
+Oxydendrum arboreum,edible,Edible: leaves. Eaten raw. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal;shelter,Kew; PFAF,Plantae,,2
 Oxygonum alatum,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Oxygonum atriplicifolium,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
 Oxygonum delagoense,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Kew); be extra careful.,,food;medicinal,Kew,Plantae,,1
@@ -27944,7 +27944,7 @@ Pandanus whitmeeanus,medicinal,Used in traditional medicine (Kew). Not a surviva
 Pandiaka angustifolia,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Pandiaka metallorum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Pandorea pandorana,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Pangium edule,toxic,,"Listed among poisonous plants on Wikipedia/Commons. Kew records it as a poison plant. A food use is recorded by Kew and Wikipedia/Commons, but it is not safe to rely on.",fire,Kew; Wikipedia/Commons,Plantae,3879135,2
+Pangium edule,toxic,,"Listed among poisonous plants on Wikipedia/Commons. Kew records it as a poison plant. A food use is recorded by Kew, but it is not safe to rely on.",fire,Kew; Wikipedia/Commons,Plantae,3879135,2
 Panicularia borealis,edible_cooked,Edible: seed. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.,,food,PFAF,Plantae,,1
 Panicularia fluitans,edible,Edible: seed. Eaten raw or cooked. Food use recorded by one source (PFAF); be extra careful.,,food,PFAF,Plantae,,1
 Panicularia nervata,edible_cooked,Edible: seed. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.,,food,PFAF,Plantae,,1
@@ -29062,7 +29062,7 @@ Phegopteris fijiensis,medicinal,Used in traditional medicine (Kew). Not a surviv
 Phellandrium aquaticum,toxic,,Strongly poisonous.,,PFAF,Plantae,,1
 Phelline comosa,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Phellodendron amurense,medicinal,Used in traditional medicine (Kew and Wikipedia/Commons). Not a survival food.,,medicinal;shelter,Kew; PFAF; Wikipedia/Commons,Plantae,3190154,2
-Phellodendron chinense,medicinal,Used in traditional medicine (PFAF and Kew). Not a survival food.,,medicinal,Kew; PFAF,Plantae,,2
+Phellodendron chinense,medicinal,"Used in traditional medicine (PFAF, Kew and Wikipedia/Commons). Not a survival food.",,medicinal,Kew; PFAF; Wikipedia/Commons,Plantae,3831897,3
 Phellodendron lavallei,edible_cooked,Edible: fruit and oil. Eat it cooked. Food use recorded by one source (PFAF); be extra careful.,,food;shelter,PFAF,Plantae,,1
 Phellopterus bulbosus,edible,Edible: leaves and root. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal,PFAF,Plantae,,1
 Phellopterus littoralis,edible_cooked,Edible: leaves and root. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal,PFAF,Plantae,,1
@@ -29317,7 +29317,7 @@ Phyllanthus lacunarius,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
 Phyllanthus lanceolarius,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Phyllanthus lanceolatus,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Phyllanthus leucanthus,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Phyllanthus liebmannianus,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Phyllanthus liebmannianus,medicinal,Used in traditional medicine (Kew and Wikipedia/Commons). Not a survival food.,,medicinal,Kew; Wikipedia/Commons,Plantae,5381858,2
 Phyllanthus limmuensis,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Kew); be extra careful.,,food,Kew,Plantae,,1
 Phyllanthus littoralis,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Phyllanthus lutescens,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal;fire,Kew,Plantae,,1
@@ -29751,7 +29751,8 @@ Pinus americana,edible,Edible: inner bark and shoots. Eaten raw or cooked. Also 
 Pinus arabica,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Sap or hairs can irritate the skin.,food;medicinal;shelter,PFAF,Plantae,,1
 Pinus araucana,edible,Edible: seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,,food;medicinal;shelter,PFAF,Plantae,,1
 Pinus aristata,edible,Edible: seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Sap or hairs can irritate the skin.,food;medicinal;shelter,Kew; PFAF,Plantae,,2
-Pinus armandii,edible,Edible: seed. Eaten raw or cooked. Also used in traditional medicine. Food use confirmed by 2 sources (PFAF and Wikipedia/Commons).,Sap or hairs can irritate the skin.,food;medicinal;shelter,PFAF; Wikipedia/Commons,Plantae,5285203,2
+Pinus armandi,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,5285203,1
+Pinus armandii,edible,Edible: seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Sap or hairs can irritate the skin.,food;medicinal;shelter,PFAF,Plantae,,1
 Pinus austriaca,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Sap or hairs can irritate the skin.,food;medicinal;shelter,PFAF,Plantae,,1
 Pinus ayacahuite,edible,Edible: seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Sap or hairs can irritate the skin.,food;medicinal;shelter,PFAF,Plantae,,1
 Pinus balfouriana,edible,Edible: seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Sap or hairs can irritate the skin.,food;medicinal;shelter,PFAF,Plantae,,1
@@ -35678,7 +35679,7 @@ Sequoiadendron giganteum,medicinal,Used in traditional medicine (Kew). Not a sur
 Sequoiadendron wellingtonia,inedible,No food use recorded.,,shelter,PFAF,Plantae,,0
 Sequoiadendron wellingtoniana,inedible,No food use recorded.,,shelter,PFAF,Plantae,,0
 Serapias vomeracea,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Serenoa repens,edible,Edible: fruit and seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Avoid during pregnancy.,food;medicinal;cordage,Kew; PFAF; Wikipedia/Commons,Plantae,2735055,3
+Serenoa repens,edible,Edible: fruit and seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Avoid during pregnancy.,food;medicinal;cordage,Kew; PFAF,Plantae,,2
 Serenoa serrulata,edible,Edible: fruit and seed. Eaten raw or cooked. Also used in traditional medicine. Food use recorded by one source (PFAF); be extra careful.,Avoid during pregnancy.,food;medicinal;cordage,PFAF,Plantae,,1
 Serianthes minahassae,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
 Sericocoma avolans,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
@@ -36435,7 +36436,7 @@ Solanum hazenii,toxic,,Kew records it as a poison plant.,,Kew,Plantae,,1
 Solanum hermannii,toxic,,"Some parts are poisonous. A food use is recorded by PFAF, but it is not safe to rely on.",,PFAF,Plantae,,1
 Solanum hieronymi,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Solanum hindsianum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
-Solanum hirtum,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
+Solanum hirtum,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food;medicinal,Kew; Wikipedia/Commons,Plantae,2929212,2
 Solanum huaylasense,edible_cooked,Used as food. Eat it cooked. Food use recorded by one source (Wikipedia/Commons); be extra careful.,,food,Wikipedia/Commons,Plantae,2931735,1
 Solanum humile,medicinal,Used in traditional medicine (Kew). Not a survival food.,,medicinal,Kew,Plantae,,1
 Solanum incanum,edible_cooked,Used as food. Eat it cooked. Also used in traditional medicine. Food use confirmed by 2 sources (Kew and Wikipedia/Commons).,,food;medicinal,Kew; Wikipedia/Commons,Plantae,2929691,2
