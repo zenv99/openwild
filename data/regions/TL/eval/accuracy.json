@@ -1,53 +1,43 @@
 {
- "photos_tested": 8207,
- "species_tested": 1327,
- "species_total": 1369,
+ "photos_tested": 8827,
+ "species_tested": 1351,
+ "species_total": 1379,
  "top_k": {
-  "top1": 0.4691,
-  "top3": 0.6068,
-  "top5": 0.6675,
-  "top10": 0.7329
+  "top1": 0.4995,
+  "top3": 0.6371,
+  "top5": 0.6922,
+  "top10": 0.7612
  },
  "median_rank": 2.0,
  "most_confused": [
   {
    "true": "Opuntia lasiacantha",
    "shown_first": "Opuntia elatior",
-   "times": 5
+   "times": 6
   },
   {
-   "true": "Abutilon australiense",
-   "shown_first": "Abutilon guineense",
-   "times": 5
-  },
-  {
-   "true": "Piper betle",
-   "shown_first": "Piper lanatum",
+   "true": "Cenchrus setosus",
+   "shown_first": "Cenchrus pedicellatus",
    "times": 4
   },
   {
-   "true": "Aloe officinalis",
-   "shown_first": "Aloe vera",
+   "true": "Sesamum indicum",
+   "shown_first": "Josephinia celebica",
    "times": 4
   },
   {
-   "true": "Abutilon guineense",
-   "shown_first": "Abutilon australiense",
+   "true": "Phaseolus vulgaris",
+   "shown_first": "Phaseolus lunatus",
    "times": 4
   },
   {
-   "true": "Lygodium auriculatum",
-   "shown_first": "Lygodium circinnatum",
+   "true": "Antrophyum semicostatum",
+   "shown_first": "Loxogramme scolopendrioides",
    "times": 4
   },
   {
-   "true": "Dicranopteris linearis",
-   "shown_first": "Nephrolepis cordifolia",
-   "times": 3
-  },
-  {
-   "true": "Strophocaulon unitum",
-   "shown_first": "Sphaerostephanos hirsutus",
+   "true": "Ageratum conyzoides",
+   "shown_first": "Chromolaena odorata",
    "times": 3
   },
   {
@@ -61,13 +51,13 @@
    "times": 3
   },
   {
-   "true": "Myrmecodia tuberosa",
-   "shown_first": "Myrmecodia platytyrea",
+   "true": "Crotalaria montana",
+   "shown_first": "Crotalaria albida",
    "times": 3
   },
   {
-   "true": "Ammannia baccifera",
-   "shown_first": "Ammannia auriculata",
+   "true": "Cenchrus echinatus",
+   "shown_first": "Cenchrus brownii",
    "times": 3
   },
   {
@@ -76,18 +66,43 @@
    "times": 3
   },
   {
-   "true": "Cenchrus setosus",
-   "shown_first": "Cenchrus pedicellatus",
+   "true": "Urena procumbens",
+   "shown_first": "Urena lobata",
    "times": 3
   },
   {
-   "true": "Vanda tricolor",
-   "shown_first": "Vanda insignis",
+   "true": "Lindsaea obtusa",
+   "shown_first": "Adiantum ciliatum",
    "times": 3
   },
   {
-   "true": "Phyllanthus urinaria",
-   "shown_first": "Phyllanthus amarus",
+   "true": "Ficus racemosa",
+   "shown_first": "Ficus fistulosa",
+   "times": 3
+  },
+  {
+   "true": "Datura metel",
+   "shown_first": "Datura innoxia",
+   "times": 3
+  },
+  {
+   "true": "Eriochloa procera",
+   "shown_first": "Digitaria violascens",
+   "times": 3
+  },
+  {
+   "true": "Canavalia rosea",
+   "shown_first": "Ipomoea pes-caprae",
+   "times": 3
+  },
+  {
+   "true": "Lemna aequinoctialis",
+   "shown_first": "Spirodela polyrhiza",
+   "times": 3
+  },
+  {
+   "true": "Piper betle",
+   "shown_first": "Piper lanatum",
    "times": 3
   },
   {
@@ -96,8 +111,18 @@
    "times": 3
   },
   {
-   "true": "Uraria crinita",
-   "shown_first": "Uraria picta",
+   "true": "Aloe officinalis",
+   "shown_first": "Aloe vera",
+   "times": 3
+  },
+  {
+   "true": "Ixora timorensis",
+   "shown_first": "Planchonella chartacea",
+   "times": 3
+  },
+  {
+   "true": "Commelina benghalensis",
+   "shown_first": "Commelina diffusa",
    "times": 3
   },
   {
@@ -116,38 +141,8 @@
    "times": 3
   },
   {
-   "true": "Cenchrus ciliaris",
-   "shown_first": "Setaria parviflora",
-   "times": 3
-  },
-  {
-   "true": "Sesbania bispinosa",
-   "shown_first": "Sesbania cannabina",
-   "times": 3
-  },
-  {
-   "true": "Microporus xanthopus",
-   "shown_first": "Stereum ostrea",
-   "times": 3
-  },
-  {
-   "true": "Lentinus sajor-caju",
-   "shown_first": "Lentinus squarrosulus",
-   "times": 3
-  },
-  {
-   "true": "Borassus flabellifer",
-   "shown_first": "Corypha utan",
-   "times": 3
-  },
-  {
-   "true": "Morinda citrifolia",
-   "shown_first": "Morinda bracteata",
-   "times": 3
-  },
-  {
-   "true": "Sonneratia alba",
-   "shown_first": "Psidium cattleianum",
+   "true": "Indigofera trifoliata",
+   "shown_first": "Indigofera glandulosa",
    "times": 3
   },
   {
@@ -156,13 +151,33 @@
    "times": 3
   },
   {
+   "true": "Capsicum frutescens",
+   "shown_first": "Capsicum annuum",
+   "times": 3
+  },
+  {
    "true": "Pontederia crassipes",
    "shown_first": "Pontederia vaginalis",
    "times": 3
   },
   {
-   "true": "Persicaria attenuata",
-   "shown_first": "Persicaria barbata",
+   "true": "Amaranthus spinosus",
+   "shown_first": "Basilicum polystachyon",
+   "times": 3
+  },
+  {
+   "true": "Vachellia leucophloea",
+   "shown_first": "Vachellia nilotica",
+   "times": 3
+  },
+  {
+   "true": "Euphorbia lacei",
+   "shown_first": "Euphorbia tirucalli",
+   "times": 3
+  },
+  {
+   "true": "Tectaria membranacea",
+   "shown_first": "Lastreopsis tenera",
    "times": 3
   },
   {
@@ -171,59 +186,49 @@
    "times": 3
   },
   {
-   "true": "Phaseolus lunatus",
-   "shown_first": "Phaseolus vulgaris",
+   "true": "Tephrosia noctiflora",
+   "shown_first": "Indigofera tinctoria",
    "times": 3
   },
   {
-   "true": "Leucas zeylanica",
-   "shown_first": "Leucas lavandulifolia",
+   "true": "Casuarina equisetifolia",
+   "shown_first": "Casuarina junghuhniana",
    "times": 3
   },
   {
-   "true": "Thunbergia fragrans",
-   "shown_first": "Thunbergia hastata",
+   "true": "Indigofera glandulosa",
+   "shown_first": "Indigofera trifoliata",
    "times": 3
   },
   {
-   "true": "Stachytarpheta indica",
-   "shown_first": "Stachytarpheta jamaicensis",
+   "true": "Opuntia monacantha",
+   "shown_first": "Opuntia elatior",
    "times": 3
   },
   {
-   "true": "Microporus affinis",
-   "shown_first": "Stereum ostrea",
-   "times": 3
-  },
-  {
-   "true": "Pyrrosia lanceolata",
-   "shown_first": "Pyrrosia longifolia",
-   "times": 3
-  },
-  {
-   "true": "Opuntia elatior",
-   "shown_first": "Opuntia lasiacantha",
-   "times": 3
-  },
-  {
-   "true": "Brucea javanica",
-   "shown_first": "Callicarpa pedunculata",
+   "true": "Chamaecrista nomame",
+   "shown_first": "Chamaecrista mimosoides",
    "times": 3
   }
  ],
  "hardest_species": [
   {
+   "species": "Ceodes umbellifera",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Alyxia spicata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Paspalum scrobiculatum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Crotalaria montana",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Ficus racemosa",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Heritiera littoralis",
    "photos": 9,
    "top1": 0.0
   },
@@ -238,7 +243,17 @@
    "top1": 0.0
   },
   {
+   "species": "Tribulus terrestris",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Malachra capitata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Pongamia pinnata",
    "photos": 9,
    "top1": 0.0
   },
@@ -258,32 +273,27 @@
    "top1": 0.0
   },
   {
-   "species": "Ficus benjamina",
+   "species": "Dendrophthoe curvata",
    "photos": 9,
    "top1": 0.0
   },
   {
-   "species": "Phyllanthus reticulatus",
+   "species": "Eriochloa procera",
    "photos": 8,
    "top1": 0.0
   },
   {
-   "species": "Erythrina variegata",
+   "species": "Heritiera littoralis",
    "photos": 8,
    "top1": 0.0
   },
   {
-   "species": "Delonix regia",
+   "species": "Fimbristylis ferruginea",
    "photos": 8,
    "top1": 0.0
   },
   {
-   "species": "Mammea odorata",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Mallotus peltatus",
+   "species": "Harpullia arborea",
    "photos": 8,
    "top1": 0.0
   },
@@ -293,7 +303,7 @@
    "top1": 0.0
   },
   {
-   "species": "Eragrostis japonica",
+   "species": "Ficus benjamina",
    "photos": 8,
    "top1": 0.0
   },
@@ -303,8 +313,8 @@
    "top1": 0.0
   },
   {
-   "species": "Phaseolus vulgaris",
-   "photos": 8,
+   "species": "Ficus variegata",
+   "photos": 7,
    "top1": 0.0
   },
   {
@@ -318,42 +328,22 @@
    "top1": 0.0
   },
   {
-   "species": "Tectona grandis",
+   "species": "Ficus hispida",
    "photos": 7,
    "top1": 0.0
   },
   {
-   "species": "Polystachya concreta",
+   "species": "Spigelia anthelmia",
    "photos": 7,
    "top1": 0.0
   },
   {
-   "species": "Alstonia scholaris",
+   "species": "Dendrolobium umbellatum",
    "photos": 7,
    "top1": 0.0
   },
   {
-   "species": "Alternanthera sessilis",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Nauclea orientalis",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Zornia gibbosa",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Bulbostylis barbata",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Camonea pilosa",
+   "species": "Casuarina equisetifolia",
    "photos": 7,
    "top1": 0.0
   },
@@ -363,8 +353,18 @@
    "top1": 0.0
   },
   {
-   "species": "Didymocheton gaudichaudianus",
+   "species": "Solanum americanum",
    "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Phaseolus vulgaris",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Strophocaulon unitum",
+   "photos": 6,
    "top1": 0.0
   },
   {
@@ -373,7 +373,7 @@
    "top1": 0.0
   },
   {
-   "species": "Strophocaulon unitum",
+   "species": "Phyllanthus reticulatus",
    "photos": 6,
    "top1": 0.0
   },
@@ -388,27 +388,27 @@
    "top1": 0.0
   },
   {
-   "species": "Gnetum gnemon",
+   "species": "Prosopis pallida",
    "photos": 6,
    "top1": 0.0
   },
   {
-   "species": "Oplismenus compositus",
+   "species": "Christella parasitica",
    "photos": 6,
    "top1": 0.0
   },
   {
-   "species": "Leea guineensis",
+   "species": "Celtis paniculata",
    "photos": 6,
    "top1": 0.0
   },
   {
-   "species": "Glochidion philippicum",
+   "species": "Hypolepis tenuifolia",
    "photos": 6,
    "top1": 0.0
   },
   {
-   "species": "Causonis maritima",
+   "species": "Urena procumbens",
    "photos": 6,
    "top1": 0.0
   }
