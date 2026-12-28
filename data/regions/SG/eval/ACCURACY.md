@@ -3,63 +3,63 @@
 Leave-one-out on the pack's own reference photos: each photo is matched as if a user had just taken it,
 with its own fingerprint hidden. Good labelled photos, so treat this as an upper bound for real use.
 
-- Photos tested: 22981 across 4875 species (of 5602 with photos; a species needs 2+ photos to be tested)
-- Right plant shown first: 37.0%
-- In the top 3: 49.0% · top 5: 53.9% · top 10: 60.3%
-- Median position of the right plant: 4.0
+- Photos tested: 36602 across 4663 species (of 5241 with photos; a species needs 2+ photos to be tested)
+- Right plant shown first: 46.4%
+- In the top 3: 59.3% · top 5: 64.4% · top 10: 70.5%
+- Median position of the right plant: 2.0
 
 ## Most often confused (true plant -> shown first instead)
 
-- Phyllanthus androgynus -> Breynia androgyna (7x)
-- Breynia androgyna -> Phyllanthus androgynus (7x)
-- Thelypteris heterocarpos -> Sphaerostephanos heterocarpos (6x)
+- Thelypteris heterocarpos -> Sphaerostephanos heterocarpos (12x)
+- Microsorum membranifolium -> Phymatosorus membranifolius (12x)
+- Phymatosorus membranifolius -> Microsorum membranifolium (12x)
+- Sphaerostephanos heterocarpos -> Thelypteris heterocarpos (12x)
+- Thunbergia laurifolia -> Thunbergia grandiflora (8x)
+- Hemionitis tenuifolia -> Cheilanthes tenuifolia (8x)
+- Ceropegia lucida -> Ceropegia trichantha (7x)
+- Bauhinia purpurea -> Bauhinia blakeana (6x)
+- Hugonia griffithiana -> Indorouchera griffithiana (6x)
 - Cheilanthes tenuifolia -> Hemionitis tenuifolia (6x)
-- Sphaerostephanos heterocarpos -> Thelypteris heterocarpos (6x)
-- Hemionitis tenuifolia -> Cheilanthes tenuifolia (6x)
-- Hydrocotyle verticillata -> Hydrocotyle vulgaris (5x)
-- Pandanus tectorius -> Pandanus odorifer (5x)
-- Glochidion obscurum -> Phyllanthus obscurus (5x)
-- Phyllanthus obscurus -> Glochidion obscurum (5x)
-- Allamanda schottii -> Allamanda cathartica (5x)
-- Cymbidium aloifolium -> Cymbidium bicolor (5x)
-- Indigofera hendecaphylla -> Indigofera spicata (4x)
-- Murraya koenigii -> Bergera koenigii (4x)
-- Amanita vestita -> Amanita fritillaria (4x)
-- Ceropegia trichantha -> Ceropegia lucida (4x)
-- Galinsoga parviflora -> Galinsoga quadriradiata (4x)
-- Kayea manii -> Kayea ferruginea (4x)
-- Pandanus odorifer -> Pandanus tectorius (4x)
-- Codonoboea crinita -> Codonoboea platypus (4x)
-- Kayea ferruginea -> Kayea manii (4x)
-- Manihot esculenta -> Manihot carthagenensis (4x)
-- Portulaca quadrifida -> Portulaca oleracea (4x)
-- Ageratum houstonianum -> Ageratum conyzoides (4x)
-- Asplenium musifolium -> Asplenium nidus (4x)
+- Indorouchera griffithiana -> Hugonia griffithiana (6x)
+- Allamanda schottii -> Allamanda cathartica (6x)
+- Scleromitrion diffusum -> Oldenlandia corymbosa (5x)
+- Ceropegia trichantha -> Ceropegia lucida (5x)
+- Rhododendron moulmainense -> Rhododendron klossii (5x)
+- Polyalthia sinclairiana -> Monoon borneense (5x)
+- Gnetum gnemonoides -> Gnetum cuspidatum (5x)
+- Lemna aequinoctialis -> Wolffia angusta (5x)
+- Phyllanthus littoralis -> Glochidion littorale (5x)
+- Biophytum sensitivum -> Biophytum reinwardtii (5x)
+- Glochidion littorale -> Phyllanthus littoralis (5x)
+- Stachytarpheta jamaicensis -> Stachytarpheta urticifolia (5x)
+- Centrosema pubescens -> Centrosema molle (5x)
+- Trametes versicolor -> Cubamyces menziesii (5x)
+- Hydrocotyle vulgaris -> Hydrocotyle verticillata (5x)
 
 ## Hardest species (3+ test photos, lowest top-1)
 
-- Ximenia americana: 0% top-1 over 9 photos
-- Capparis sepiaria: 0% top-1 over 9 photos
-- Dalbergia latifolia: 0% top-1 over 9 photos
-- Citrus maxima: 0% top-1 over 9 photos
-- Ceiba pentandra: 0% top-1 over 9 photos
-- Citharexylum spinosum: 0% top-1 over 9 photos
-- Aristolochia acuminata: 0% top-1 over 9 photos
-- Argyreia nervosa: 0% top-1 over 9 photos
-- Gynochthodes umbellata: 0% top-1 over 9 photos
-- Digitaria violascens: 0% top-1 over 9 photos
-- Ficus benjamina: 0% top-1 over 9 photos
-- Averrhoa carambola: 0% top-1 over 9 photos
-- Mimusops elengi: 0% top-1 over 9 photos
-- Syzygium aqueum: 0% top-1 over 9 photos
-- Leuenbergeria bleo: 0% top-1 over 9 photos
-- Heritiera littoralis: 0% top-1 over 9 photos
-- Thysanolaena latifolia: 0% top-1 over 9 photos
-- Morella esculenta: 0% top-1 over 9 photos
-- Scaevola taccada: 0% top-1 over 8 photos
-- Cymbopogon nardus: 0% top-1 over 8 photos
-- Persicaria posumbu: 0% top-1 over 8 photos
-- Solanum chrysotrichum: 0% top-1 over 8 photos
-- Derris trifoliata: 0% top-1 over 8 photos
-- Cyperus odoratus: 0% top-1 over 8 photos
-- Delonix regia: 0% top-1 over 8 photos
+- Pongamia pinnata: 0% top-1 over 14 photos
+- Eriochloa procera: 0% top-1 over 14 photos
+- Cyperus odoratus: 0% top-1 over 14 photos
+- Capparis sepiaria: 0% top-1 over 13 photos
+- Andira inermis: 0% top-1 over 13 photos
+- Scleromitrion diffusum: 0% top-1 over 12 photos
+- Fimbristylis cymosa: 0% top-1 over 12 photos
+- Digitaria ciliaris: 0% top-1 over 12 photos
+- Thelypteris heterocarpos: 0% top-1 over 12 photos
+- Ilex cymosa: 0% top-1 over 12 photos
+- Ficus religiosa: 0% top-1 over 12 photos
+- Stenochlaena palustris: 0% top-1 over 12 photos
+- Microsorum membranifolium: 0% top-1 over 12 photos
+- Ficus sinuata: 0% top-1 over 12 photos
+- Typhonium blumei: 0% top-1 over 12 photos
+- Phymatosorus membranifolius: 0% top-1 over 12 photos
+- Excoecaria agallocha: 0% top-1 over 12 photos
+- Sphaerostephanos heterocarpos: 0% top-1 over 12 photos
+- Artabotrys suaveolens: 0% top-1 over 12 photos
+- Persicaria posumbu: 0% top-1 over 11 photos
+- Cinnamomum iners: 0% top-1 over 11 photos
+- Zea mays: 0% top-1 over 11 photos
+- Garuga floribunda: 0% top-1 over 11 photos
+- Glochidion rubrum: 0% top-1 over 11 photos
+- Mallotus nudiflorus: 0% top-1 over 10 photos
