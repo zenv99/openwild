@@ -1,0 +1,416 @@
+{
+ "photos_tested": 11507,
+ "species_tested": 2247,
+ "species_total": 2386,
+ "top_k": {
+  "top1": 0.3806,
+  "top3": 0.5155,
+  "top5": 0.5736,
+  "top10": 0.6447
+ },
+ "median_rank": 3.0,
+ "most_confused": [
+  {
+   "true": "Maesa haplobotrys",
+   "shown_first": "Maesa edulis",
+   "times": 7
+  },
+  {
+   "true": "Maesa edulis",
+   "shown_first": "Maesa haplobotrys",
+   "times": 7
+  },
+  {
+   "true": "Impatiens mooreana",
+   "shown_first": "Impatiens nivea",
+   "times": 6
+  },
+  {
+   "true": "Hemionitis tenuifolia",
+   "shown_first": "Cheilanthes tenuifolia",
+   "times": 6
+  },
+  {
+   "true": "Impatiens nivea",
+   "shown_first": "Impatiens mooreana",
+   "times": 6
+  },
+  {
+   "true": "Cheilanthes tenuifolia",
+   "shown_first": "Hemionitis tenuifolia",
+   "times": 6
+  },
+  {
+   "true": "Piper stenocarpum",
+   "shown_first": "Piper mestonii",
+   "times": 5
+  },
+  {
+   "true": "Ficus ribes",
+   "shown_first": "Ficus arfakensis",
+   "times": 5
+  },
+  {
+   "true": "Ficus arfakensis",
+   "shown_first": "Ficus ribes",
+   "times": 5
+  },
+  {
+   "true": "Piper mestonii",
+   "shown_first": "Piper stenocarpum",
+   "times": 5
+  },
+  {
+   "true": "Leucas aspera",
+   "shown_first": "Leucas lavandulifolia",
+   "times": 4
+  },
+  {
+   "true": "Melanococca tomentosa",
+   "shown_first": "Rhus taitensis",
+   "times": 4
+  },
+  {
+   "true": "Spathoglottis parviflora",
+   "shown_first": "Spathoglottis plicata",
+   "times": 4
+  },
+  {
+   "true": "Hoya lactea",
+   "shown_first": "Hoya pachypus",
+   "times": 4
+  },
+  {
+   "true": "Nymphaea violacea",
+   "shown_first": "Nymphaea nouchali",
+   "times": 4
+  },
+  {
+   "true": "Hoya halophila",
+   "shown_first": "Hoya inconspicua",
+   "times": 4
+  },
+  {
+   "true": "Hoya pachypus",
+   "shown_first": "Hoya lactea",
+   "times": 4
+  },
+  {
+   "true": "Rhus taitensis",
+   "shown_first": "Melanococca tomentosa",
+   "times": 4
+  },
+  {
+   "true": "Rhododendron zoelleri",
+   "shown_first": "Rhododendron aurigeranum",
+   "times": 3
+  },
+  {
+   "true": "Commelina diffusa",
+   "shown_first": "Commelina ensifolia",
+   "times": 3
+  },
+  {
+   "true": "Stachytarpheta jamaicensis",
+   "shown_first": "Stachytarpheta urticifolia",
+   "times": 3
+  },
+  {
+   "true": "Cookeina sulcipes",
+   "shown_first": "Sarcoscypha coccinea",
+   "times": 3
+  },
+  {
+   "true": "Spinifex littoreus",
+   "shown_first": "Spinifex longifolius",
+   "times": 3
+  },
+  {
+   "true": "Cenchrus setaceus",
+   "shown_first": "Cenchrus orientalis",
+   "times": 3
+  },
+  {
+   "true": "Polygala chinensis",
+   "shown_first": "Polygala glomerata",
+   "times": 3
+  },
+  {
+   "true": "Neolamarckia cadamba",
+   "shown_first": "Nauclea orientalis",
+   "times": 3
+  },
+  {
+   "true": "Polygala glomerata",
+   "shown_first": "Polygala chinensis",
+   "times": 3
+  },
+  {
+   "true": "Hypericum japonicum",
+   "shown_first": "Hypericum papuanum",
+   "times": 3
+  },
+  {
+   "true": "Spinifex longifolius",
+   "shown_first": "Spinifex littoreus",
+   "times": 3
+  },
+  {
+   "true": "Piper sarmentosum",
+   "shown_first": "Piper interruptum",
+   "times": 3
+  },
+  {
+   "true": "Thysanolaena latifolia",
+   "shown_first": "Miscanthus floridulus",
+   "times": 3
+  },
+  {
+   "true": "Eriachne triseta",
+   "shown_first": "Eragrostis tenuifolia",
+   "times": 3
+  },
+  {
+   "true": "Spathoglottis papuana",
+   "shown_first": "Spathoglottis plicata",
+   "times": 3
+  },
+  {
+   "true": "Cassia fistula",
+   "shown_first": "Senna multijuga",
+   "times": 3
+  },
+  {
+   "true": "Senna occidentalis",
+   "shown_first": "Senna sophera",
+   "times": 3
+  },
+  {
+   "true": "Ageratum houstonianum",
+   "shown_first": "Ageratum conyzoides",
+   "times": 3
+  },
+  {
+   "true": "Halimeda discoidea",
+   "shown_first": "Halimeda distorta",
+   "times": 3
+  },
+  {
+   "true": "Echinochloa colona",
+   "shown_first": "Echinochloa colonum",
+   "times": 3
+  },
+  {
+   "true": "Morinda citrifolia",
+   "shown_first": "Morinda bracteata",
+   "times": 3
+  },
+  {
+   "true": "Geitonoplesium cymosum",
+   "shown_first": "Eustrephus latifolius",
+   "times": 3
+  }
+ ],
+ "hardest_species": [
+  {
+   "species": "Terminalia microcarpa",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Crotalaria beddomeana",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Ceodes umbellifera",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Megathyrsus maximus",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Vitex glabrata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Crotalaria montana",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Gynochthodes umbellata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Albizia chinensis",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Heritiera littoralis",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Fagraea ceilanica",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Semecarpus australiensis",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Amydrium zippelianum",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus benjamina",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Lumnitzera racemosa",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Syzygium suborbiculare",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Urochloa eminii",
+   "photos": 8,
+   "top1": 0.0
+  },
+  {
+   "species": "Maesa haplobotrys",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Ichnocarpus frutescens",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Luffa aegyptiaca",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus caulocarpa",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Dendrolobium umbellatum",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Hydriastele wendlandiana",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus variegata",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Momordica cochinchinensis",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Capparis sepiaria",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Distimake dissectus",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Maesa edulis",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Cassia fistula",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Camonea pilosa",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Echinochloa colona",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Sporobolus indicus",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Montia fontana",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Casuarina equisetifolia",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Passiflora vesicaria",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Zea mays",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Panicum repens",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Sorghum halepense",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Diplachne fusca",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Xylocarpus rumphii",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
+   "species": "Vitex rotundifolia",
+   "photos": 7,
+   "top1": 0.0
+  }
+ ]
+}
