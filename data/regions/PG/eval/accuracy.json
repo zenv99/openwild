@@ -1,12 +1,12 @@
 {
- "photos_tested": 17857,
- "species_tested": 3626,
- "species_total": 4083,
+ "photos_tested": 20698,
+ "species_tested": 4293,
+ "species_total": 4946,
  "top_k": {
-  "top1": 0.379,
-  "top3": 0.5038,
-  "top5": 0.5582,
-  "top10": 0.6242
+  "top1": 0.3797,
+  "top3": 0.503,
+  "top5": 0.5551,
+  "top10": 0.6207
  },
  "median_rank": 3.0,
  "most_confused": [
@@ -23,6 +23,11 @@
   {
    "true": "Hemionitis tenuifolia",
    "shown_first": "Cheilanthes tenuifolia",
+   "times": 6
+  },
+  {
+   "true": "Piper stenocarpum",
+   "shown_first": "Piper mestonii",
    "times": 6
   },
   {
@@ -66,13 +71,18 @@
    "times": 6
   },
   {
+   "true": "Drimys piperita",
+   "shown_first": "Tasmannia beccariana",
+   "times": 6
+  },
+  {
    "true": "Phlegmariurus phlegmaria",
    "shown_first": "Huperzia phlegmaria",
    "times": 5
   },
   {
-   "true": "Piper stenocarpum",
-   "shown_first": "Piper mestonii",
+   "true": "Impatiens mooreana",
+   "shown_first": "Impatiens nivea",
    "times": 5
   },
   {
@@ -106,11 +116,6 @@
    "times": 5
   },
   {
-   "true": "Drimys piperita",
-   "shown_first": "Tasmannia beccariana",
-   "times": 5
-  },
-  {
    "true": "Flindersia ifflana",
    "shown_first": "Flindersia ifflaiana",
    "times": 4
@@ -126,8 +131,13 @@
    "times": 4
   },
   {
-   "true": "Trapelia coarctata",
-   "shown_first": "Porpidia albocaerulescens",
+   "true": "Cymatoderma dendriticum",
+   "shown_first": "Cymatoderma elegans",
+   "times": 4
+  },
+  {
+   "true": "Usnea trichodea",
+   "shown_first": "Ramalina usnea",
    "times": 4
   },
   {
@@ -138,6 +148,16 @@
   {
    "true": "Flindersia ifflaiana",
    "shown_first": "Flindersia ifflana",
+   "times": 4
+  },
+  {
+   "true": "Glutinoglossum glutinosum",
+   "shown_first": "Geoglossum fallax",
+   "times": 4
+  },
+  {
+   "true": "Hoya halophila",
+   "shown_first": "Hoya inconspicua",
    "times": 4
   },
   {
@@ -186,28 +206,8 @@
    "times": 3
   },
   {
-   "true": "Spinifex littoreus",
-   "shown_first": "Spinifex longifolius",
-   "times": 3
-  },
-  {
    "true": "Cenchrus setaceus",
    "shown_first": "Cenchrus orientalis",
-   "times": 3
-  },
-  {
-   "true": "Mucuna novoguineensis",
-   "shown_first": "Mucuna warburgii",
-   "times": 3
-  },
-  {
-   "true": "Scleromitrion subulatum",
-   "shown_first": "Oldenlandia corymbosa",
-   "times": 3
-  },
-  {
-   "true": "Coprinellus aureogranulatus",
-   "shown_first": "Coprinellus verrucispermus",
    "times": 3
   }
  ],
@@ -244,6 +244,11 @@
   },
   {
    "species": "Vitex glabrata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Setaria italica",
    "photos": 9,
    "top1": 0.0
   },
@@ -378,6 +383,11 @@
    "top1": 0.0
   },
   {
+   "species": "Spinifex longifolius",
+   "photos": 7,
+   "top1": 0.0
+  },
+  {
    "species": "Lepisanthes tetraphylla",
    "photos": 7,
    "top1": 0.0
@@ -399,16 +409,6 @@
   },
   {
    "species": "Camonea pilosa",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Echinochloa colona",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Sporobolus indicus",
    "photos": 7,
    "top1": 0.0
   }
