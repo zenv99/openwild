@@ -1,14 +1,14 @@
 {
- "photos_tested": 20698,
- "species_tested": 4293,
- "species_total": 4946,
+ "photos_tested": 21858,
+ "species_tested": 4629,
+ "species_total": 5409,
  "top_k": {
-  "top1": 0.3797,
-  "top3": 0.503,
-  "top5": 0.5551,
-  "top10": 0.6207
+  "top1": 0.373,
+  "top3": 0.4956,
+  "top5": 0.547,
+  "top10": 0.6117
  },
- "median_rank": 3.0,
+ "median_rank": 4.0,
  "most_confused": [
   {
    "true": "Maesa haplobotrys",
@@ -21,13 +21,13 @@
    "times": 7
   },
   {
-   "true": "Hemionitis tenuifolia",
-   "shown_first": "Cheilanthes tenuifolia",
+   "true": "Phlegmariurus phlegmaria",
+   "shown_first": "Huperzia phlegmaria",
    "times": 6
   },
   {
-   "true": "Piper stenocarpum",
-   "shown_first": "Piper mestonii",
+   "true": "Hemionitis tenuifolia",
+   "shown_first": "Cheilanthes tenuifolia",
    "times": 6
   },
   {
@@ -71,18 +71,8 @@
    "times": 6
   },
   {
-   "true": "Drimys piperita",
-   "shown_first": "Tasmannia beccariana",
-   "times": 6
-  },
-  {
-   "true": "Phlegmariurus phlegmaria",
-   "shown_first": "Huperzia phlegmaria",
-   "times": 5
-  },
-  {
-   "true": "Impatiens mooreana",
-   "shown_first": "Impatiens nivea",
+   "true": "Piper stenocarpum",
+   "shown_first": "Piper mestonii",
    "times": 5
   },
   {
@@ -111,9 +101,24 @@
    "times": 5
   },
   {
+   "true": "Hoya halophila",
+   "shown_first": "Hoya inconspicua",
+   "times": 5
+  },
+  {
    "true": "Thelypteris opulenta",
    "shown_first": "Amblovenatum opulentum",
    "times": 5
+  },
+  {
+   "true": "Drimys piperita",
+   "shown_first": "Tasmannia beccariana",
+   "times": 5
+  },
+  {
+   "true": "Impatiens mooreana",
+   "shown_first": "Impatiens nivea",
+   "times": 4
   },
   {
    "true": "Flindersia ifflana",
@@ -128,6 +133,16 @@
   {
    "true": "Impatiens nivea",
    "shown_first": "Impatiens mooreana",
+   "times": 4
+  },
+  {
+   "true": "Artocarpus camansi",
+   "shown_first": "Artocarpus altilis",
+   "times": 4
+  },
+  {
+   "true": "Grewia humilis",
+   "shown_first": "Grewia savannicola",
    "times": 4
   },
   {
@@ -153,11 +168,6 @@
   {
    "true": "Glutinoglossum glutinosum",
    "shown_first": "Geoglossum fallax",
-   "times": 4
-  },
-  {
-   "true": "Hoya halophila",
-   "shown_first": "Hoya inconspicua",
    "times": 4
   },
   {
@@ -198,16 +208,6 @@
   {
    "true": "Stachytarpheta jamaicensis",
    "shown_first": "Stachytarpheta urticifolia",
-   "times": 3
-  },
-  {
-   "true": "Leucangium carthusianum",
-   "shown_first": "Rossbeevera vittatispora",
-   "times": 3
-  },
-  {
-   "true": "Cenchrus setaceus",
-   "shown_first": "Cenchrus orientalis",
    "times": 3
   }
  ],
@@ -253,6 +253,11 @@
    "top1": 0.0
   },
   {
+   "species": "Syzygium aqueum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Crotalaria montana",
    "photos": 9,
    "top1": 0.0
@@ -264,6 +269,11 @@
   },
   {
    "species": "Albizia chinensis",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Oxera splendida",
    "photos": 9,
    "top1": 0.0
   },
@@ -399,16 +409,6 @@
   },
   {
    "species": "Thysanolaena latifolia",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Cassia fistula",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Camonea pilosa",
    "photos": 7,
    "top1": 0.0
   }
