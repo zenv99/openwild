@@ -1,11 +1,11 @@
 {
- "photos_tested": 21858,
- "species_tested": 4629,
- "species_total": 5409,
+ "photos_tested": 21860,
+ "species_tested": 4630,
+ "species_total": 5410,
  "top_k": {
-  "top1": 0.373,
+  "top1": 0.3731,
   "top3": 0.4956,
-  "top5": 0.547,
+  "top5": 0.5469,
   "top10": 0.6117
  },
  "median_rank": 4.0,
@@ -41,11 +41,6 @@
    "times": 6
   },
   {
-   "true": "Tasmannia beccariana",
-   "shown_first": "Drimys piperita",
-   "times": 6
-  },
-  {
    "true": "Thelypteris parasitica",
    "shown_first": "Christella parasitica",
    "times": 6
@@ -76,8 +71,18 @@
    "times": 5
   },
   {
+   "true": "Impatiens nivea",
+   "shown_first": "Impatiens mooreana",
+   "times": 5
+  },
+  {
    "true": "Ficus ribes",
    "shown_first": "Ficus arfakensis",
+   "times": 5
+  },
+  {
+   "true": "Tasmannia beccariana",
+   "shown_first": "Drimys piperita",
    "times": 5
   },
   {
@@ -98,11 +103,6 @@
   {
    "true": "Piper mestonii",
    "shown_first": "Piper stenocarpum",
-   "times": 5
-  },
-  {
-   "true": "Hoya halophila",
-   "shown_first": "Hoya inconspicua",
    "times": 5
   },
   {
@@ -131,18 +131,13 @@
    "times": 4
   },
   {
-   "true": "Impatiens nivea",
-   "shown_first": "Impatiens mooreana",
-   "times": 4
-  },
-  {
-   "true": "Artocarpus camansi",
-   "shown_first": "Artocarpus altilis",
-   "times": 4
-  },
-  {
    "true": "Grewia humilis",
    "shown_first": "Grewia savannicola",
+   "times": 4
+  },
+  {
+   "true": "Austroblechnum melanocaulon",
+   "shown_first": "Blechnum melanocaulon",
    "times": 4
   },
   {
@@ -168,6 +163,11 @@
   {
    "true": "Glutinoglossum glutinosum",
    "shown_first": "Geoglossum fallax",
+   "times": 4
+  },
+  {
+   "true": "Hoya halophila",
+   "shown_first": "Hoya inconspicua",
    "times": 4
   },
   {

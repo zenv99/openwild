@@ -3,7 +3,7 @@
 Leave-one-out on the pack's own reference photos: each photo is matched as if a user had just taken it,
 with its own fingerprint hidden. Good labelled photos, so treat this as an upper bound for real use.
 
-- Photos tested: 21858 across 4629 species (of 5409 with photos; a species needs 2+ photos to be tested)
+- Photos tested: 21860 across 4630 species (of 5410 with photos; a species needs 2+ photos to be tested)
 - Right plant shown first: 37.3%
 - In the top 3: 49.6% · top 5: 54.7% · top 10: 61.2%
 - Median position of the right plant: 4.0
@@ -16,25 +16,25 @@ with its own fingerprint hidden. Good labelled photos, so treat this as an upper
 - Hemionitis tenuifolia -> Cheilanthes tenuifolia (6x)
 - Thelypteris harveyi -> Christella harveyi (6x)
 - Christella harveyi -> Thelypteris harveyi (6x)
-- Tasmannia beccariana -> Drimys piperita (6x)
 - Thelypteris parasitica -> Christella parasitica (6x)
 - Cheilanthes tenuifolia -> Hemionitis tenuifolia (6x)
 - Christella parasitica -> Thelypteris parasitica (6x)
 - Microsorum membranifolium -> Phymatosorus membranifolius (6x)
 - Phymatosorus membranifolius -> Microsorum membranifolium (6x)
 - Piper stenocarpum -> Piper mestonii (5x)
+- Impatiens nivea -> Impatiens mooreana (5x)
 - Ficus ribes -> Ficus arfakensis (5x)
+- Tasmannia beccariana -> Drimys piperita (5x)
 - Amblovenatum opulentum -> Thelypteris opulenta (5x)
 - Ficus arfakensis -> Ficus ribes (5x)
 - Huperzia phlegmaria -> Phlegmariurus phlegmaria (5x)
 - Piper mestonii -> Piper stenocarpum (5x)
-- Hoya halophila -> Hoya inconspicua (5x)
 - Thelypteris opulenta -> Amblovenatum opulentum (5x)
 - Drimys piperita -> Tasmannia beccariana (5x)
 - Impatiens mooreana -> Impatiens nivea (4x)
 - Flindersia ifflana -> Flindersia ifflaiana (4x)
 - Leucas aspera -> Leucas lavandulifolia (4x)
-- Impatiens nivea -> Impatiens mooreana (4x)
+- Grewia humilis -> Grewia savannicola (4x)
 
 ## Hardest species (3+ test photos, lowest top-1)
 
