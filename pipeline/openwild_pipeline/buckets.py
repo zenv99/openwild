@@ -11,7 +11,7 @@ Output:
   content/auto_group_rules.yaml         genus-level WARNINGS only (poisonous / deadly / psychoactive)
 
 Safety: poisonous beats edible. A species listed as both becomes "edible_cooked" with a warning that
-parts are poisonous. Genus-level hits never unlock eating information.
+parts are poisonous. Genus-level hits produce warnings only.
 """
 from __future__ import annotations
 

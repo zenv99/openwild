@@ -231,7 +231,7 @@ def load_quick(directory: Path = QUICK_DIR, strict: bool = True) -> dict[str, di
 
 
 def quick_content(row: dict) -> dict:
-    """Pack content for a one-liner entry. Shown with 'not expert reviewed'; eating info still needs High confidence."""
+    """Pack content for a one-liner entry. Shown with 'not expert reviewed'."""
     v = row["verdict"]
     benefit, harm = row.get("benefit") or None, row.get("harm") or None
     source = row.get("source") or f"Wikipedia: {row['scientific_name']}"

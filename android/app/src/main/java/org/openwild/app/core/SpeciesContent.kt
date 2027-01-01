@@ -43,8 +43,6 @@ data class SpeciesContent(
 }
 
 /** status: deadly | toxic | harmful | experts_only | edible_cooked | caution | edible */
-data class PartInfo(val part: String, val status: String, val note: String) {
-    val isFood: Boolean get() = status == "edible" || status == "edible_cooked" || status == "caution"
-}
+data class PartInfo(val part: String, val status: String, val note: String)
 
 data class Lookalike(val name: String, val danger: String, val speciesId: Long?)

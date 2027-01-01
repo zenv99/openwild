@@ -167,7 +167,7 @@ private fun Header(text: String, danger: Boolean) {
 @Composable
 private fun SpeciesRow(vm: AppViewModel, pack: RegionPack, i: Int, showGenres: Boolean = false) {
     val sp = pack.species
-    // Browsing (not a photo ID): opened as LOW tier so eating details stay hidden.
+    // Browsing (not a photo ID): opened as LOW tier.
     Row(
         Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
             .background(MaterialTheme.colorScheme.surfaceContainer)
@@ -182,7 +182,7 @@ private fun SpeciesRow(vm: AppViewModel, pack: RegionPack, i: Int, showGenres: B
             if (sp.commonNames[i] != null) Text(sp.scientificNames[i], fontStyle = FontStyle.Italic, style = MaterialTheme.typography.bodySmall)
             if (showGenres) GenreIcons(SurvivalGenres.genresOf(pack.safety[i]?.survivalUses ?: emptyList()))
         }
-        DangerBadge(pack.safety[i], fungus = sp.isFungus[i])
+        DangerBadge(pack.safety[i])
     }
 }
 

@@ -419,7 +419,7 @@ fun PsychoactiveDetailScreen(index: Int, state: UiState, vm: AppViewModel) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
                     Pill(stringResource(if (fungus) R.string.kind_fungus else R.string.kind_plant), Psychedelic, PsychedelicBg)
                     Pill(stringResource(R.string.badge_psychoactive), Color.White, Psychedelic)
-                    if (content != null && content.hasSafetyData) DangerBadge(pack.safety[index], fungus = fungus)
+                    if (content != null && content.hasSafetyData) DangerBadge(pack.safety[index])
                 }
             }
 

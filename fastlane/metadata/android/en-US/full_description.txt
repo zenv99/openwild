@@ -3,7 +3,7 @@ OpenWild identifies wild plants and mushrooms from a photo, fully offline, and t
 <b>Built for safety</b>
 <ul>
 <li>Part by part: seeds, fruit, flowers, leaves, stem, bark, roots and sap, each marked deadly, poisonous, harmful, food (cooked only / ripe only) or no information.</li>
-<li>Deadly lookalikes are always shown. A photo match never unlocks eating information unless the match is confident.</li>
+<li>Deadly lookalikes are always shown. Every species page shows its recorded food information. A photo match never means a species is safe to eat.</li>
 <li>Browse every likely match, most likely first, when the first answer is wrong.</li>
 </ul>
 

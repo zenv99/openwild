@@ -573,7 +573,7 @@ private fun PhotoRow(title: String, items: List<Int>, pack: RegionPack, vm: AppV
         }
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(items, key = { it }) { i ->
-                // Browsing, not a photo ID: open at LOW tier so eating details stay hidden.
+                // Browsing, not a photo ID: open at LOW tier.
                 SpeciesTile(pack, i, Modifier.width(140.dp)) { vm.go(Screen.Species(i, Tier.LOW)) }
             }
         }

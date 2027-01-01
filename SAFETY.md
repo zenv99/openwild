@@ -5,12 +5,14 @@ These rules are enforced in code (`android/app/src/main/java/org/openwild/app/sa
 ## 1. Harms before benefits
 Every species page shows **Harms** first, then **Benefits**, then **Feeling**. Deadly lookalikes appear above everything else.
 
-## 2. Confidence gating
+## 2. Species information and identification confidence
+Every species page shows all recorded harms, benefits, food and edible-part information, notes, and "Feeling", regardless of how the page was opened. Food information describes reported use; it does not mean the species has been identified or is safe to eat.
+
 | Tier | What the user sees |
 |---|---|
 | **High** | Full species page including the complete "If eaten" section. |
-| **Medium** | Name, description, harms and lookalikes. Benefits and "Feeling" hidden behind: *"Not confident enough to show eating information. Do not eat."* |
-| **Low** | Candidate list only, with *"Not confident. Do not eat."* |
+| **Medium** | Full species page including the complete "If eaten" section. |
+| **Low** | Candidate list, with *"Not confident. Do not eat."* Opening a candidate shows its species page. |
 | **Not in library** | *"This doesn't match anything in your region pack. Treat as unsafe."* |
 
 ## 3. Deadly-candidate warning
@@ -21,7 +23,7 @@ A species with no reviewed content shows: *"No safety information yet. Treat as 
 
 ## 5. Mushrooms
 - A permanent note on every fungus result: *"Mushrooms are a poor survival food: very few calories and high risk. Prioritise plants."*
-- Edibility is never shown above Medium-tier gating for fungi unless at least 2 photos were taken and they include the underside (gills/pores) — the app prompts for it.
+- Every fungus page shows its recorded edibility facts alongside that note.
 
 ## 6. Psychoactive species
 Identified like any other species. The page shows:

@@ -106,8 +106,6 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
         tier = tier,
         content = content,
         isFungus = sp.isFungus[index],
-        photoCount = if (fromTopResult) res!!.photoCount else 0,
-        hasUndersidePhoto = fromTopResult && res!!.hasUnderside,
     )
 
     ScrollColumn {
@@ -131,8 +129,8 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
                     Pill(stringResource(if (sp.isFungus[index]) R.string.kind_fungus else R.string.kind_plant), Color.White, glass)
                     if (content != null && content.hasSafetyData) {
                         Pill(stringResource(R.string.toxicity, content.toxicity), Color.White, glass)
-                        // Reported food use is not a recommendation to eat, and never a mushroom verdict.
-                        if (!sp.isFungus[index] && content.edibility.startsWith("edible")) {
+                        // Reported food use is not a recommendation to eat.
+                        if (content.edibility.startsWith("edible")) {
                             Pill(
                                 stringResource(R.string.badge_food_reported),
                                 Color.White,
@@ -194,7 +192,7 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
                 }
             }
         }
-        if (vis.showBenefits) content?.benefits?.let { b ->
+        content?.benefits?.let { b ->
             SectionCard(stringResource(R.string.benefits), Icons.Filled.Restaurant, Leaf) {
                 Field(stringResource(R.string.preparation), b.preparationRequired)
                 Field(stringResource(R.string.nutrition), b.nutrition)
@@ -204,18 +202,13 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
                 }
             }
         }
-        if (vis.showFeeling) content?.feeling?.let { f ->
+        content?.feeling?.let { f ->
             SectionCard(stringResource(R.string.feeling), Icons.Filled.Psychology, if (content?.psychoactive == true) Psychedelic else Caution) {
                 Field(stringResource(R.string.taste_texture), f.tasteTexture)
                 Field(stringResource(R.string.effects), f.effects)
                 Field(stringResource(R.string.risks), f.risks)
             }
         }
-        // Poisoning risks are safety information, so show them even when eating info is hidden.
-        if (!vis.showFeeling && content != null && content.toxicity in setOf("serious", "deadly") && content.feeling?.risks != null) {
-            SectionCard(stringResource(R.string.risks), Icons.Filled.Psychology, Danger) { Text(content.feeling?.risks ?: "") }
-        }
-
         if (!state.survivalMode && content != null) SurvivalCard(content)
 
         val other = lookalikes - dangerous.toSet()
@@ -232,10 +225,9 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
                 content?.sources?.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
             }
         }
-        // Parts identified: which parts are food and which are poison (below About). Poison always shows;
-        // food only when the identification is confident enough to show eating information.
+        // Parts identified: which parts are food and which are poison (below About). All parts always show.
         if (content != null && !sp.isFungus[index] && (content.parts.isNotEmpty() || content.hasSafetyData)) {
-            PartsCard(content, showFood = vis.showBenefits)
+            PartsCard(content)
         }
         // No photo of its own, or rare/protected: a kind invitation to share a photo and where it was found.
         PhotoInviteCard(pack, index)
@@ -329,13 +321,11 @@ private fun partLabel(part: String): String = stringResource(
 )
 
 @Composable
-private fun PartsCard(content: org.openwild.app.core.SpeciesContent, showFood: Boolean) {
+private fun PartsCard(content: org.openwild.app.core.SpeciesContent) {
     val rows = content.parts.sortedBy { PartOrder.indexOf(it.part) }
     SectionCard(stringResource(R.string.parts_title), Icons.Filled.Eco, if (content.isDeadly) Danger else Leaf) {
         rows.forEach { r ->
-            val hidden = r.isFood && !showFood
             val (label, color) = when {
-                hidden -> stringResource(R.string.part_status_hidden) to MaterialTheme.colorScheme.onSurfaceVariant
                 r.status == "deadly" -> stringResource(R.string.part_status_deadly) to Danger
                 r.status == "toxic" -> stringResource(R.string.part_status_toxic) to Danger
                 r.status == "harmful" -> stringResource(R.string.part_status_harmful) to Caution
@@ -348,7 +338,7 @@ private fun PartsCard(content: org.openwild.app.core.SpeciesContent, showFood: B
                 Text(partLabel(r.part), style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(110.dp))
                 Column(Modifier.weight(1f)) {
                     Text(label, color = color, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-                    if (!hidden && r.note.isNotBlank()) Text(r.note, style = MaterialTheme.typography.bodyMedium)
+                    if (r.note.isNotBlank()) Text(r.note, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }

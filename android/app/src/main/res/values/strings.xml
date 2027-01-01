@@ -70,11 +70,9 @@
     <string name="new_search">New identification</string>
 
     <!-- Notices (SAFETY.md) -->
-    <string name="notice_not_confident_eating">Not confident enough to show eating information. Do not eat.</string>
     <string name="notice_not_confident">Not confident. Do not eat.</string>
     <string name="notice_not_in_library">This doesn\'t match anything in your region pack. Treat as unsafe.</string>
     <string name="notice_no_safety_data">No safety information yet. Treat as unsafe. Do not eat.</string>
-    <string name="notice_need_underside">For mushrooms, eating information needs at least 2 photos including the underside (gills or pores).</string>
     <string name="notice_mushroom_survival">Mushrooms are a poor survival food: very few calories and high risk. Prioritise plants.</string>
     <string name="notice_not_reviewed">Not yet expert reviewed.</string>
     <string name="legal_warning">Psychoactive. Contains substances controlled in many countries. Possession or use may be illegal where you are. Toxic and deadly lookalikes exist.</string>
@@ -473,7 +471,6 @@
     <string name="part_status_cooked">🔥 Food, cooked only</string>
     <string name="part_status_caution">⚠ Food, with care</string>
     <string name="part_status_edible">✓ Reported food</string>
-    <string name="part_status_hidden">Food info hidden until the ID is confident</string>
     <string name="parts_other_deadly">Other parts: treat as deadly.</string>
     <string name="parts_other_unknown">Other parts: no information. Don’t eat them.</string>
     <string name="parts_disclaimer">From published plant-use references, Kew’s World Checklist of Useful Plant Species and our own safety notes. Not expert reviewed. Never eat a plant on a photo match alone.</string>
