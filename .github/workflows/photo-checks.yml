@@ -1,0 +1,165 @@
+name: Check submitted photos
+
+# Automatic checks on photos people submit, before they can join the public library.
+#   GitHub: issues labelled "photo-contribution" that no maintainer has approved yet.
+#   App:    photos filed in the private inbox repo (reports/..., inbox/..., and with backfill review/...).
+# Each submission gets quality checks (size, blur, screenshots, duplicate photos), the app's offline model,
+# and Pl@ntNet (plants only). Result:
+#   auto-approve -> GitHub: label "approved" (the community photos job adds them); inbox: verify.json, added by the inbox job
+#   auto-reject  -> one plain comment on the issue / status in the inbox; nothing is deleted
+#   review       -> label "needs-review" / status in the inbox, with the scores
+# Deadly, toxic and psychoactive species, and all fungi, always go to review.
+# Nothing is changed unless "apply" is on. The decision log is saved as the "photo-checks-log" artifact.
+on:
+  issues:
+    types: [opened, edited, labeled]
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply decisions (labels, comments, inbox status). Off = only report."
+        type: boolean
+        default: false
+      backfill:
+        description: "Also re-check inbox submissions already waiting in review/"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: photo-checks
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name != 'issues' || (contains(github.event.issue.labels.*.name, 'photo-contribution') && !contains(github.event.issue.labels.*.name, 'approved') && !contains(github.event.issue.labels.*.name, 'needs-review') && !contains(github.event.issue.labels.*.name, 'auto-rejected'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy pyyaml pillow ai-edge-litert
+      - name: Settings
+        id: set
+        run: |
+          APPLY=true; BACKFILL=true
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            APPLY="${{ inputs.apply }}"; BACKFILL="${{ inputs.backfill }}"
+          fi
+          echo "apply=$APPLY" >> "$GITHUB_OUTPUT"
+          echo "backfill=$BACKFILL" >> "$GITHUB_OUTPUT"
+          echo "Apply: $APPLY  Backfill: $BACKFILL"
+      - name: Earlier decision log
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          name: photo-checks-log
+          path: /tmp/log
+      - name: GitHub photo contributions waiting for a check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X GET "repos/${{ github.repository }}/issues" -f labels=photo-contribution -f state=open \
+            -f per_page=100 --paginate --jq '[.[] | select(.pull_request | not) | {number, body, html_url, labels}]' \
+            | jq -s 'add // []' > /tmp/issues_all.json
+          if [ "${{ github.event_name }}" = "issues" ]; then
+            jq --argjson n "${{ github.event.issue.number || 0 }}" '[.[] | select(.number == $n)]' /tmp/issues_all.json > /tmp/issues.json
+          else
+            cp /tmp/issues_all.json /tmp/issues.json
+          fi
+          jq '[.[] | select(([.labels[].name] | any(. == "approved" or . == "needs-review" or . == "auto-rejected")) | not)]' \
+            /tmp/issues.json > /tmp/issues_todo.json && mv /tmp/issues_todo.json /tmp/issues.json
+          jq length /tmp/issues.json
+      - name: Inbox
+        id: inbox
+        env:
+          INBOX_DEPLOY_KEY: ${{ secrets.INBOX_DEPLOY_KEY }}
+        run: |
+          if [ -z "$INBOX_DEPLOY_KEY" ] || [ "${{ github.event_name }}" = "issues" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$INBOX_DEPLOY_KEY" | tr -d '\r' > "$HOME/.ssh/inbox_deploy"
+          # Official github.com Ed25519 host key (SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU).
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" >> "$HOME/.ssh/known_hosts"
+          if GIT_SSH_COMMAND="ssh -i $HOME/.ssh/inbox_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" git clone -q --depth 1 git@github.com:zenv99/openwild-inbox.git ../inbox; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Region packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/packs
+          REGIONS=$( (jq -r '.[].body // ""' /tmp/issues.json | grep -A1 -iE '^### Region' | grep -vE '^###|^--$'; \
+            jq -r '.[].body // ""' /tmp/issues.json | grep -iE '^\**(region)\**:' | sed 's/.*://'; \
+            if [ -d ../inbox ]; then (cd ../inbox && ls reports review/reports inbox review 2>/dev/null); fi) \
+            | tr -d ' \r*' | grep -E '^[A-Za-z0-9_-]+$' | sort -u)
+          [ -n "$REGIONS" ] || REGIONS="ID"
+          for R in $REGIONS; do
+            gh release download packs -p "$R.owpack" -D /tmp/packs || echo "no pack for $R"
+          done
+          ls -la /tmp/packs
+      - name: Check
+        working-directory: pipeline
+        env:
+          PLANTNET_API_KEY: ${{ secrets.PLANTNET_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          LOG=/tmp/log/photo-checks.csv
+          mkdir -p /tmp/log
+          ARGS=""
+          [ "${{ steps.inbox.outputs.ok }}" = "true" ] && ARGS="--inbox ../../inbox"
+          [ "${{ steps.set.outputs.backfill }}" = "true" ] && ARGS="$ARGS --backfill"
+          [ "${{ steps.set.outputs.apply }}" = "true" ] && ARGS="$ARGS --apply"
+          python -m openwild_pipeline.cli verify-photos --packs /tmp/packs --issues /tmp/issues.json $ARGS \
+            --log "$LOG" --out /tmp/verify.json
+      - name: Apply GitHub decisions
+        if: steps.set.outputs.apply == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create needs-review --color FBCA04 --description "Submitted photos waiting for a person" --force >/dev/null
+          gh label create auto-rejected --color B60205 --description "Submitted photos did not pass the automatic checks" --force >/dev/null
+          gh label create approved --color 0E8A16 --force >/dev/null
+          jq -c '.results[] | select(.number)' /tmp/verify.json | while read -r e; do
+            N=$(echo "$e" | jq -r .number); D=$(echo "$e" | jq -r .decision)
+            case "$D" in
+              auto-approve) gh issue edit "$N" --add-label approved ;;
+              auto-reject)
+                gh issue comment "$N" --body "Thanks for sending these. We couldn't add them: $(echo "$e" | jq -r .reason). You can edit this issue with new photos."
+                gh issue edit "$N" --add-label auto-rejected ;;
+              review)
+                gh issue edit "$N" --add-label needs-review
+                gh issue comment "$N" --body "Thanks! A person will check these photos. Offline check: $(echo "$e" | jq -r 'if .offline then "\(.offline.top) \(.offline.top_score)" else "n/a" end'); Pl@ntNet: $(echo "$e" | jq -r 'if .plantnet then "\(.plantnet.top) \(.plantnet.top_score)" else "n/a" end')." ;;
+            esac
+          done
+      - name: Save inbox status
+        if: steps.set.outputs.apply == 'true' && steps.inbox.outputs.ok == 'true'
+        run: |
+          cd ../inbox
+          git config user.name "openwild-data-bot"
+          git config user.email "openwild-data-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Photo checks: status written"
+          GIT_SSH_COMMAND="ssh -i $HOME/.ssh/inbox_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" git push -q || echo "inbox push failed"
+      - name: Decision log
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: photo-checks-log
+          path: /tmp/log/photo-checks.csv
+          overwrite: true
+          retention-days: 90
+      - name: Remove the deploy key
+        if: always()
+        run: rm -f "$HOME/.ssh/inbox_deploy"

@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from . import config
+from .verify import DEFAULT_CALL_CAP as V_CAP
 
 
 def region_dir(region_id: str) -> Path:
@@ -705,7 +706,7 @@ def main(argv=None):
             return looks_like_sheet(p)
 
         libs = {}
-        result = {"accept": [], "review": [], "reject": []}
+        result = {"accept": [], "review": [], "reject": [], "auto_reject": []}
         root = Path(a.inbox)
         folders = [root / a.only] if a.only else ib.submissions(root)
         for folder in folders:
@@ -728,6 +729,20 @@ def main(argv=None):
             d = ib.decide(meta, images, libs[region], embed, is_sheet)
             if a.approve and d.photos:
                 d.verdict, d.reason = "accept", "approved by a maintainer"
+            elif not a.approve:
+                # Automatic checks (quality, duplicates, offline model + Pl@ntNet) decide; see verify-photos.
+                from . import verify_run as VR
+                st = VR.read_status(folder)
+                if d.verdict != "reject":
+                    if st and st.get("decision") == "auto-approve":
+                        d.verdict, d.reason = "accept", "auto-approved: " + st.get("reason", "")
+                    elif st and st.get("decision") == "auto-reject":
+                        d.verdict, d.reason = "auto_reject", "auto-rejected: " + st.get("reason", "")
+                    else:
+                        d.verdict = "review"
+                        d.reason = ("needs review: " + st.get("reason", "")) if st else "needs review: not checked yet"
+                if st:
+                    d.detail = {**d.detail, "verify": {k: st.get(k) for k in ("decision", "offline", "plantnet")}}
             # Frequent runs only take FIRST photos of a plant (and drop spam); everything else waits for the
             # weekly run.
             if a.first_only and not (d.verdict == "reject" or (d.verdict == "accept" and not d.detail.get("had_photos"))):
@@ -872,6 +887,30 @@ def main(argv=None):
                     result["review"].append(entry)
             elif useful:
                 entry["reason"] = "suggested name kept for review; not applied to fingerprints"
+                from . import verify_run as VR
+                st = VR.read_status(folder)
+                if st and not approve:
+                    entry["verify"] = {k: st.get(k) for k in ("decision", "reason", "offline", "plantnet")}
+                    if st.get("decision") == "auto-reject":
+                        entry["reason"] = "auto-rejected: " + st.get("reason", "")
+                        # Kept (moved to rejected/ by the workflow) so the status stays visible in the inbox.
+                        result.setdefault("auto_reject", []).append(entry)
+                        print(f"REPORT rejected {region} {rel}: {entry['reason']}", flush=True)
+                        continue
+                    if (st.get("decision") == "auto-approve" and target and images and pack.exists()
+                            and rep.get("consent") is not False and rep.get("own_photos") is True):
+                        meta = {"species": target, "region": region, "credit": rep.get("credit") or "Anonymous",
+                                "license": rep.get("license", ""), "own_photos": True}
+                        d = ib.decide(meta, images, libs[region], embed, is_sheet)
+                        if d.photos:
+                            meta["species"] = target[:1].upper() + target[1:]
+                            entry["added"] = len(ib.add_to_library(region, meta, "r" + folder.name, d.photos))
+                            entry["reason"] = "auto-approved: " + st.get("reason", "")
+                            entry["status"] = "reviewed"
+                            result["accept"].append(entry)
+                            print(f"REPORT accept   {region} {rel}: {entry['reason']}", flush=True)
+                            continue
+                    entry["reason"] = "needs review: " + st.get("reason", "")
                 if images and pack.exists() and model.exists() and region in libs:
                     meta = {"species": target or "unknown", "region": region, "credit": rep.get("credit") or "Anonymous",
                             "license": rep.get("license", "") or "CC BY 4.0", "own_photos": True}
@@ -879,6 +918,8 @@ def main(argv=None):
                         d = ib.decide(meta, images, libs[region], embed, is_sheet)
                         entry["detail"] = d.detail
                         entry["reason"] = d.reason + "; candidate label only, not trusted"
+                if st and not approve:
+                    entry["reason"] = "needs review: " + st.get("reason", "")
                 result["review"].append(entry)
             else:
                 entry["reason"] = "nothing to review"
@@ -1086,6 +1127,45 @@ def main(argv=None):
     sp.add_argument("pack")
     sp.add_argument("--url", required=True)
     sp.add_argument("--index", default=str(config.PACKS_DIR / "index.json"))
+
+    def cmd_verify_photos(a):
+        """Automatic checks on submitted photos: quality, duplicates, offline model and Pl@ntNet."""
+        import json as _j
+        import os as _os
+
+        from . import verify as V
+        from . import verify_run as VR
+        from .http import get_bytes
+
+        pn = V.PlantNet(_os.environ.get("PLANTNET_API_KEY"), cap=a.max_calls)
+        runner = VR.Runner(Path(a.packs), Path(a.cache), pn)
+        results = []
+        if a.issues:
+            issues = _j.load(open(a.issues, encoding="utf-8"))
+            results += VR.github_issues(issues, get_bytes, runner)
+        if a.inbox:
+            inbox_res = VR.inbox_submissions(Path(a.inbox), runner, a.backfill)
+            if a.apply:
+                VR.write_inbox_status(Path(a.inbox), inbox_res)
+            results += inbox_res
+        if a.log:
+            V.append_log(Path(a.log), [r["row"] for r in results])
+        slim = [{k: v for k, v in r.items() if k != "row"} | {"row": r["row"]} for r in results]
+        _j.dump({"results": slim, "plantnet_calls": pn.calls, "plantnet_note": pn.note}, open(a.out, "w"), indent=1)
+        for r in results:
+            print(f"VERIFY {r['decision']:12} {r['row']['source']} {r['row']['id']} {r['row']['claimed']}: {r['reason']}", flush=True)
+        print(f"VERIFY {len(results)} checked; Pl@ntNet calls {pn.calls}" + (f"; {pn.note}" if pn.note else ""))
+
+    sp = add("verify-photos", cmd_verify_photos, "check submitted photos automatically before they join the library")
+    sp.add_argument("--packs", required=True, help="folder with <REGION>.owpack files")
+    sp.add_argument("--issues", default=None, help="JSON list of photo-contribution issues")
+    sp.add_argument("--inbox", default=None, help="checkout of the openwild-inbox repo")
+    sp.add_argument("--backfill", action="store_true", help="also check submissions already waiting in review/")
+    sp.add_argument("--apply", action="store_true", help="write verify.json status into inbox submission folders")
+    sp.add_argument("--max-calls", type=int, default=V_CAP, help="most Pl@ntNet calls this run")
+    sp.add_argument("--cache", default="/tmp/ow-verify-cache")
+    sp.add_argument("--log", default=None, help="CSV log to append decisions to")
+    sp.add_argument("--out", default="verify-result.json")
 
     a = p.parse_args(argv)
     a.fn(a)
