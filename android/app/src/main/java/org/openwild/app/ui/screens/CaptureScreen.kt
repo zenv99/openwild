@@ -199,6 +199,16 @@ fun CaptureScreen(state: UiState, vm: AppViewModel) {
             } else {
                 Text(stringResource(R.string.camera_permission), color = Color.White, modifier = Modifier.padding(24.dp))
             }
+            vm.pendingPart?.let { pending ->
+                Text(
+                    stringResource(R.string.angles_pending, stringResource(pending.label)),
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 40.dp)
+                        .clip(CircleShape).background(Color.Black.copy(alpha = 0.55f))
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
             Text(
                 stringResource(if (state.filter == KingdomFilter.FUNGI) R.string.hint_fungus else R.string.hint_plant),
                 color = Color.White,
@@ -344,8 +354,8 @@ private fun Thumb(i: Int, photo: Photo, filter: KingdomFilter, vm: AppViewModel)
             DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                 val parts = when (filter) {
                     KingdomFilter.ANY -> PhotoPart.entries.toList()
-                    KingdomFilter.FUNGI -> PhotoPart.entries.filter { it.forFungus }
-                    KingdomFilter.PLANTS -> PhotoPart.entries.filter { !it.forFungus }
+                    KingdomFilter.FUNGI -> PhotoPart.entries.filter { it.offeredFor(fungi = true) }
+                    KingdomFilter.PLANTS -> PhotoPart.entries.filter { it.offeredFor(fungi = false) }
                 }
                 parts.forEach { part ->
                     DropdownMenuItem(text = { Text(stringResource(part.label)) }, onClick = { vm.setPart(i, part); open = false })

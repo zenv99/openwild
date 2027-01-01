@@ -25,9 +25,12 @@ object PlantNetRequest {
 
     /** Pl@ntNet organ tag for one photo. Mushrooms have no organ tag; the service is for plants. */
     fun organ(part: String): String = when (part) {
-        "LEAF" -> "leaf"
+        "LEAF", "LEAF_UNDERSIDE" -> "leaf"
         "FLOWER_FRUIT" -> "flower"
+        "FRUIT" -> "fruit"
         "BARK" -> "bark"
+        // Whole plant and habitat: let Pl@ntNet detect the organ (the relay accepts "habit", but the
+        // Pl@ntNet API documents only leaf, flower, fruit, bark and auto).
         else -> "auto"
     }
 

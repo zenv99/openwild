@@ -202,7 +202,7 @@ private fun OnlineSuggestionRow(
             }
         }
         Spacer(Modifier.width(8.dp))
-        Text("${(s.score * 100).roundToInt()}%", fontWeight = FontWeight.Bold)
+        Text("${org.openwild.app.core.OnlineConfirm.displayPercent(s.score)}%", fontWeight = FontWeight.Bold)
     }
 }
 
@@ -268,7 +268,7 @@ fun OnlineCompareDialog(
                         Text(suggestion.scientific, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(
-                        "${(suggestion.score * 100).roundToInt()}%",
+                        "${org.openwild.app.core.OnlineConfirm.displayPercent(suggestion.score)}%",
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
                     )
