@@ -404,6 +404,7 @@ class RegionPack(file: File) : Closeable {
                 fungus = species.isFungus[i],
                 photoCount = photoCount(i),
                 obsCount = species.obsCounts[i],
+                scientificName = species.scientificNames[i],
             )
         }
         return org.openwild.app.core.PsychoactiveCollection.members(entries)

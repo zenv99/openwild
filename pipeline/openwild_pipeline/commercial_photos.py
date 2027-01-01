@@ -1387,6 +1387,33 @@ def build_region_photo_pack(region_id: str, version: int, out: Path | None = Non
     print(f"RELATED {related} plants without their own photo show a related species (labelled, never used for ID)", flush=True)
     if fb_skipped:
         print(f"FALLBACK time budget reached: {fb_skipped} plants without a photo wait for the next build", flush=True)
+    # Psychoactive collection: extra identification photos, and a higher display cap for those species only.
+    from .danger_photos import load_psychoactive_photos
+    extra_by: dict[str, list[dict]] = defaultdict(list)
+    for p in load_psychoactive_photos(region_id):
+        extra_by[p["scientific_name"].lower()].append(p)
+    for donor in donors:
+        for p in load_psychoactive_photos(donor):
+            extra_by[p["scientific_name"].lower()].append(p)
+    if extra_by:
+        added = 0
+        for rec in recs:
+            extra = extra_by.get(rec.scientific_name.lower())
+            if not extra:
+                continue
+            have = {(ph.get("url") or "") for ph in rec.photos}
+            lead = [ph for ph in rec.photos if "ovoideocystidiata" in (ph.get("url") or "").lower()]
+            if lead and rec.scientific_name.lower() == "psilocybe subaeruginascens":
+                rec.photos = [ph for ph in rec.photos if ph not in lead]
+            new = [{
+                "path": p["path"], "observer": p.get("observer"), "license": p["license"],
+                "url": p["page"], "stage": p.get("stage") or "unspecified", "psychoactive_extra": True,
+            } for p in extra if p["page"] not in have]
+            # Extra photos lead when the old cover showed another species; otherwise they follow the existing photos.
+            rec.photos = new + rec.photos if lead else rec.photos + new
+            added += len(new)
+        print(f"PSYCHOACTIVE {added} extra identification photos for {len(extra_by)} collection species", flush=True)
+
     dest = out or (config.ANDROID_ASSETS / "packs" / f"{region.id}.owpack")
     build_pack(
         dest, region.id, region.name, version, recs, load_curated(), guide_only=True,

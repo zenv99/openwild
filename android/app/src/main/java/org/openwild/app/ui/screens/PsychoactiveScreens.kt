@@ -36,6 +36,8 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Collections
 import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Forest
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PhotoLibrary
@@ -69,6 +71,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -90,7 +93,10 @@ import org.openwild.app.ui.UiState
 import org.openwild.app.ui.ZoomHintBadge
 import org.openwild.app.ui.ZoomablePhotoDialog
 import org.openwild.app.ui.isBorrowedStage
-import org.openwild.app.ui.rememberPackZoomItems
+import org.openwild.app.ui.rememberBundledCover
+import org.openwild.app.ui.rememberLookalikePhotos
+import org.openwild.app.ui.rememberPsychoactiveAssets
+import org.openwild.app.ui.rememberStudyPhotos
 import org.openwild.app.ui.stageLabel
 import org.openwild.app.ui.theme.Danger
 import org.openwild.app.ui.theme.Psychedelic
@@ -165,6 +171,7 @@ fun PsychoactiveCollectionCard(pack: RegionPack, vm: AppViewModel) {
 fun PsychoactiveCollectionScreen(vm: AppViewModel) {
     val pack = vm.pack ?: return
     val members = rememberCollection(pack)
+    val assets = rememberPsychoactiveAssets()
     var kind by rememberSaveable(pack.regionId) { mutableStateOf(PsychoactiveCollection.ALL) }
     val shown = remember(members, kind) { PsychoactiveCollection.filter(members ?: emptyList(), kind) }
     val hero = members?.firstOrNull { it.photoCount > 0 }?.index
@@ -226,21 +233,28 @@ fun PsychoactiveCollectionScreen(vm: AppViewModel) {
             item(span = { GridItemSpan(maxLineSpan) }) { Text(stringResource(R.string.psycho_collection_empty)) }
         }
         gridItems(shown, key = { it.index }) { e ->
-            CollectionTile(pack, e) { vm.go(Screen.PsychoactiveDetail(e.index)) }
+            CollectionTile(pack, e, assets) { vm.go(Screen.PsychoactiveDetail(e.index)) }
         }
         item(span = { GridItemSpan(maxLineSpan) }) { Footer() }
     }
 }
 
 @Composable
-private fun CollectionTile(pack: RegionPack, e: PsychoactiveCollection.Entry, onClick: () -> Unit) {
+private fun CollectionTile(pack: RegionPack, e: PsychoactiveCollection.Entry, assets: org.openwild.app.ui.PsychoactiveAssets.Data?, onClick: () -> Unit) {
     val i = e.index
+    val sci = pack.species.scientificNames[i]
+    val wrongCover = remember(pack, i) {
+        pack.hasPhotos && pack.photos(i).firstOrNull()?.let { org.openwild.app.core.PsychoactiveLibrary.isWrongPhoto(sci, it.url) } == true
+    }
+    val bundledCover = rememberBundledCover(sci, assets, wrongCover || !pack.hasPhotos || e.photoCount == 0)
+    val bundledCount = assets?.photos?.get(org.openwild.app.core.PsychoactiveLibrary.key(sci))?.size ?: 0
     Box(
         Modifier.fillMaxWidth().aspectRatio(0.78f).clip(MaterialTheme.shapes.large)
             .background(Psychedelic.copy(alpha = 0.16f)).clickable(onClick = onClick),
     ) {
-        if (pack.hasPhotos) SpeciesCover(pack, i, Modifier.fillMaxSize())
-        if (e.photoCount == 0) {
+        if (bundledCover != null) Image(bundledCover, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        else if (pack.hasPhotos) SpeciesCover(pack, i, Modifier.fillMaxSize())
+        if (e.photoCount == 0 && bundledCover == null) {
             Icon(Icons.Filled.Eco, null, tint = Psychedelic, modifier = Modifier.align(Alignment.Center).size(40.dp))
         }
         Box(Modifier.fillMaxSize().background(Scrim))
@@ -262,7 +276,7 @@ private fun CollectionTile(pack: RegionPack, e: PsychoactiveCollection.Entry, on
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Icon(Icons.Filled.PhotoLibrary, null, tint = Color.White, modifier = Modifier.size(12.dp))
-            Text(e.photoCount.toString(), color = Color.White, style = MaterialTheme.typography.labelSmall)
+            Text(maxOf(e.photoCount, bundledCount).toString(), color = Color.White, style = MaterialTheme.typography.labelSmall)
         }
         Box(Modifier.align(Alignment.TopEnd).padding(8.dp)) {
             Pill(
@@ -288,10 +302,13 @@ fun PsychoactiveDetailScreen(index: Int, state: UiState, vm: AppViewModel) {
     val lookalikes = remember(index) { pack.lookalikes(index) }
     val description = remember(index) { pack.description(index).first }
     val sections = remember(description) { StudyText.split(description) }
-    val photos = rememberPackZoomItems(pack, index, sp.scientificNames[index])
+    val assets = rememberPsychoactiveAssets()
+    val studyPhotos = rememberStudyPhotos(pack, index, sp.scientificNames[index], assets)
+    val photos = remember(studyPhotos) { studyPhotos.map { it.item } }
+    val article = assets?.articles?.get(org.openwild.app.core.PsychoactiveLibrary.key(sp.scientificNames[index]))
     val fungus = sp.isFungus[index]
 
-    val cards = remember(index, lookalikes, sections.lookalikes) {
+    val cards = remember(index, lookalikes, sections.lookalikes, assets) {
         val out = mutableListOf<LookalikeCard>()
         fun add(name: String, danger: String?, target: Int?) {
             if (out.none { it.name.equals(name, ignoreCase = true) }) out += LookalikeCard(name, danger, target)
@@ -301,10 +318,15 @@ fun PsychoactiveDetailScreen(index: Int, state: UiState, vm: AppViewModel) {
             val t = pack.indexOfScientificName(n)
             add(n, t?.let { pack.safety[it]?.let { f -> if (f.isDeadly) "deadly" else f.toxicity } }, t)
         }
+        assets?.lookalikeRefs?.get(org.openwild.app.core.PsychoactiveLibrary.key(sp.scientificNames[index])).orEmpty().forEach { n ->
+            val t = pack.indexOfScientificName(n)
+            add(n, assets?.lookalikes?.get(org.openwild.app.core.PsychoactiveLibrary.key(n))?.danger, t)
+        }
         out
     }
 
     var viewerAt by remember(index) { mutableStateOf<Int?>(null) }
+    var refName by remember(index) { mutableStateOf<String?>(null) }
     val pager = rememberPagerState { photos.size.coerceAtLeast(1) }
     val scope = rememberCoroutineScope()
 
@@ -422,7 +444,7 @@ fun PsychoactiveDetailScreen(index: Int, state: UiState, vm: AppViewModel) {
                 if (cards.isNotEmpty()) {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         items(cards) { c ->
-                            LookalikeTile(pack, c, order) { t ->
+                            LookalikeTile(pack, c, order, assets, onReference = { refName = it }) { t ->
                                 if (t in order) vm.go(Screen.PsychoactiveDetail(t)) else vm.go(Screen.Species(t, Tier.LOW))
                             }
                         }
@@ -440,7 +462,9 @@ fun PsychoactiveDetailScreen(index: Int, state: UiState, vm: AppViewModel) {
                     Text(n, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            if (!content?.sources.isNullOrEmpty()) {
+            article?.let { ArticleSections(it) }
+
+            if (article == null && !content?.sources.isNullOrEmpty()) {
                 SectionCard(stringResource(R.string.about), Icons.Filled.Info, MaterialTheme.colorScheme.onSurfaceVariant) {
                     content?.sources?.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
                 }
@@ -482,17 +506,36 @@ fun PsychoactiveDetailScreen(index: Int, state: UiState, vm: AppViewModel) {
     viewerAt?.let { start ->
         ZoomablePhotoDialog(referencePhotos = photos, initialReferenceIndex = start, onClose = { viewerAt = null })
     }
+    refName?.let { n ->
+        LookalikeReferenceDialog(n, assets, onClose = { refName = null })
+    }
 }
 
 @Composable
-private fun LookalikeTile(pack: RegionPack, c: LookalikeCard, order: List<Int>, onOpen: (Int) -> Unit) {
+private fun LookalikeTile(
+    pack: RegionPack,
+    c: LookalikeCard,
+    order: List<Int>,
+    assets: org.openwild.app.ui.PsychoactiveAssets.Data?,
+    onReference: (String) -> Unit,
+    onOpen: (Int) -> Unit,
+) {
     val t = c.target
+    val ref = assets?.lookalikePhotos?.get(org.openwild.app.core.PsychoactiveLibrary.key(c.name))?.firstOrNull()
+    val refCover = rememberBundledFile(ref?.file)
     Column(
         Modifier.width(132.dp).clip(MaterialTheme.shapes.large).background(MaterialTheme.colorScheme.surfaceContainer)
-            .let { m -> if (t != null) m.clickable { onOpen(t) } else m },
+            .let { m ->
+                when {
+                    t != null -> m.clickable { onOpen(t) }
+                    ref != null -> m.clickable { onReference(c.name) }
+                    else -> m
+                }
+            },
     ) {
         Box(Modifier.fillMaxWidth().height(110.dp).background(Danger.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
             if (t != null && pack.hasPhotos) SpeciesCover(pack, t, Modifier.fillMaxSize())
+            else if (refCover != null) Image(refCover, contentDescription = c.name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             else Icon(Icons.Filled.Eco, null, tint = Danger.copy(alpha = 0.6f), modifier = Modifier.size(36.dp))
         }
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -502,8 +545,10 @@ private fun LookalikeTile(pack: RegionPack, c: LookalikeCard, order: List<Int>, 
                     color = if (it == "deadly" || it == "toxic" || it == "serious") Danger else MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold)
             }
-            if (t == null) Text(stringResource(R.string.psycho_not_in_pack), style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (t == null) Text(
+                stringResource(if (ref != null) R.string.psycho_reference_only else R.string.psycho_not_in_pack),
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             else if (t in order) Text(stringResource(R.string.psycho_in_collection), style = MaterialTheme.typography.labelSmall, color = Psychedelic)
         }
     }
@@ -521,5 +566,187 @@ private fun GalleryDots(count: Int, current: Int, modifier: Modifier = Modifier)
                     .background(Color.White.copy(alpha = if (k == current) 1f else 0.5f)),
             )
         }
+    }
+}
+
+@Composable
+private fun rememberBundledFile(file: String?): androidx.compose.ui.graphics.ImageBitmap? {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val bmp by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, file) {
+        value = if (file == null) null else withContext(Dispatchers.IO) { org.openwild.app.ui.PsychoactiveAssets.decode(context, file) }
+    }
+    return bmp
+}
+
+private fun sectionTitle(id: String): Int = when (id) {
+    "overview" -> R.string.psycho_overview
+    "identification" -> R.string.psycho_identification
+    "history" -> R.string.psycho_history
+    "stories" -> R.string.psycho_stories
+    "chemistry" -> R.string.psycho_chemistry
+    "reported_effects" -> R.string.psycho_reported
+    else -> R.string.psycho_risks
+}
+
+private fun sectionIcon(id: String): androidx.compose.ui.graphics.vector.ImageVector = when (id) {
+    "identification" -> Icons.Filled.Search
+    "history" -> Icons.Filled.Collections
+    "risks" -> Icons.Filled.Warning
+    "overview" -> Icons.Filled.Eco
+    else -> Icons.Filled.Info
+}
+
+/** Long-form reading: collapsible sections, the overview open first, then a list of source links. */
+@Composable
+private fun ArticleSections(article: org.openwild.app.core.PsychoactiveLibrary.Article) {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            stringResource(R.string.psycho_read), style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold, color = Psychedelic,
+        )
+        article.sections.forEach { (id, paras) ->
+            var open by rememberSaveable(id) { mutableStateOf(id == "overview") }
+            Column(
+                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)
+                    .background(MaterialTheme.colorScheme.surfaceContainer),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(sectionIcon(id), null, tint = if (id == "risks") Danger else Psychedelic, modifier = Modifier.size(20.dp))
+                    Text(
+                        stringResource(sectionTitle(id)), modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                    )
+                    Icon(
+                        if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                        contentDescription = stringResource(if (open) R.string.psycho_collapse else R.string.psycho_expand),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (open) {
+                    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        paras.forEach { p ->
+                            Text(
+                                p,
+                                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp),
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        if (article.sources.isNotEmpty()) {
+            var open by rememberSaveable("sources") { mutableStateOf(false) }
+            Column(
+                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)
+                    .background(MaterialTheme.colorScheme.surfaceContainer),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = Psychedelic, modifier = Modifier.size(20.dp))
+                    Text(
+                        stringResource(R.string.psycho_sources) + " · " + article.sources.size, modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                    )
+                    Icon(
+                        if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (open) {
+                    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        article.sources.forEach { link ->
+                            Text(
+                                link.removePrefix("https://").removePrefix("http://"),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                                modifier = Modifier.fillMaxWidth().clickable { runCatching { uri.openUri(link) } }.padding(vertical = 6.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Reference-only lookalike: its bundled photos in a zoomable gallery, with a short note. */
+@Composable
+private fun LookalikeReferenceDialog(name: String, assets: org.openwild.app.ui.PsychoactiveAssets.Data?, onClose: () -> Unit) {
+    val photos = rememberLookalikePhotos(name, assets)
+    val ref = assets?.lookalikes?.get(org.openwild.app.core.PsychoactiveLibrary.key(name))
+    var zoomAt by remember(name) { mutableStateOf<Int?>(null) }
+    androidx.compose.ui.window.Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(name, style = MaterialTheme.typography.headlineSmall, fontStyle = FontStyle.Italic, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.psycho_reference_only), style = MaterialTheme.typography.labelMedium, color = Danger)
+                }
+                TextButton(onClick = onClose) { Text(stringResource(R.string.psycho_close)) }
+            }
+            ref?.note?.let { Text(it, style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp)) }
+            if (photos.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.psycho_lookalike_photos, photos.size),
+                    style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                photos.chunked(2).forEachIndexed { row, pair ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        pair.forEachIndexed { col, item ->
+                            val k = row * 2 + col
+                            Box(
+                                Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp))
+                                    .clickable { zoomAt = k },
+                            ) {
+                                Image(item.bitmap, contentDescription = name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                                item.regionPhoto?.let { rp ->
+                                    if (org.openwild.app.pack.PhotoOrder.isLabeled(rp.stage)) {
+                                        Text(
+                                            stageLabel(rp.stage, true), color = Color.White, style = MaterialTheme.typography.labelSmall,
+                                            modifier = Modifier.align(Alignment.BottomStart).padding(6.dp)
+                                                .clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.55f))
+                                                .padding(horizontal = 8.dp, vertical = 3.dp),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+                photos.firstOrNull()?.regionPhoto?.let { }
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    photos.mapNotNull { it.regionPhoto }.distinctBy { (it.observer ?: "") + it.license }.forEach { rp ->
+                        Text(
+                            stringResource(
+                                R.string.photo_credit,
+                                rp.observer?.takeIf { it.isNotBlank() } ?: stringResource(R.string.photo_credit_unknown),
+                                rp.license.uppercase().replace('-', ' '),
+                            ),
+                            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+            ref?.source?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            Footer()
+        }
+    }
+    zoomAt?.let { start ->
+        ZoomablePhotoDialog(referencePhotos = photos, initialReferenceIndex = start, onClose = { zoomAt = null })
     }
 }

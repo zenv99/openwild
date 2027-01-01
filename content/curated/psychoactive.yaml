@@ -168,3 +168,41 @@
     - {name: Amanita caesarea, danger: edible}
   sources: ["Wikipedia: Amanita muscaria"]
   review: {status: unreviewed}
+
+- scientific_name: Gymnopilus dilepis
+  edibility: psychoactive
+  toxicity: mild
+  psychoactive: true
+  if_eaten:
+    harms:
+      toxic_parts:
+      - whole mushroom
+      cooking_makes_safe: false
+      symptoms: Nausea, vomiting, anxiety, panic, confusion, hallucinations, dilated
+        pupils, fast heartbeat and raised blood pressure. Amatoxin poisoning from
+        Galerina and similar species causes severe vomiting, diarrhoea and abdominal
+        pain, sometimes followed by apparent recovery and then liver and kidney failure.
+      onset: Psilocybin symptoms usually begin within about 15 minutes to a few hours.
+        Amatoxin symptoms are often delayed for 6–24 hours.
+      severity: Misidentification can lead to fatal amatoxin poisoning. Confusion
+        and impaired coordination can also cause accidents.
+      what_to_do: Get emergency medical help immediately if the mushroom was unidentified
+        or could contain amatoxins, even before symptoms begin. Also get urgent help
+        for seizures, loss of consciousness, trouble breathing, chest pain, high fever,
+        severe agitation, psychosis, delayed diarrhoea or vomiting, or if a child
+        has eaten a mushroom.
+    feeling:
+      effects: Reported effects include altered perception, visual distortions, changes
+        in mood and sense of time, and unpredictable emotions.
+      risks: Panic, paranoia, impaired judgement and coordination can lead to falls,
+        getting lost or other accidents.
+  survival:
+    priority: avoid
+  lookalikes:
+  - name: Galerina marginata
+    danger: deadly
+  sources:
+  - 'Wikipedia: Gymnopilus dilepis'
+  - 'Wikipedia: List of psilocybin mushroom species'
+  review:
+    status: unreviewed

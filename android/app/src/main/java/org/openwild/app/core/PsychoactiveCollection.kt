@@ -19,6 +19,7 @@ object PsychoactiveCollection {
         val fungus: Boolean,
         val photoCount: Int,
         val obsCount: Int,
+        val scientificName: String = "",
     )
 
     /**
@@ -29,7 +30,10 @@ object PsychoactiveCollection {
     fun isMember(psychoactive: Boolean, edibility: String, level: String): Boolean =
         (psychoactive || edibility == "psychoactive") && level != "genus" && level != "family"
 
-    fun isMember(e: Entry): Boolean = isMember(e.psychoactive, e.edibility, e.level)
+    fun isMember(e: Entry): Boolean =
+        isMember(e.psychoactive, e.edibility, e.level) ||
+            // A few species are documented as psychoactive themselves but carry only a genus-level flag in the pack.
+            (PsychoactiveLibrary.isSpeciesLevelAddition(e.scientificName) && (e.psychoactive || e.edibility == "psychoactive"))
 
     /** Members only, species with photos first, then the most observed, keeping a stable order. */
     fun members(entries: List<Entry>): List<Entry> =

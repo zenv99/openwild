@@ -696,4 +696,20 @@
     <string name="psycho_position">%1$d of %2$d</string>
     <string name="psycho_full_page">Open full species page</string>
     <string name="psycho_photo_n">Photo %1$d</string>
+    <string name="stage_young">Young</string>
+    <string name="stage_spore_print">Spores / spore print</string>
+    <string name="stage_bruising">Blue bruising</string>
+    <string name="psycho_read">Read more</string>
+    <string name="psycho_overview">Overview</string>
+    <string name="psycho_history">History and ethnobotany</string>
+    <string name="psycho_stories">Interesting stories</string>
+    <string name="psycho_chemistry">Chemistry</string>
+    <string name="psycho_reported">What people report feeling</string>
+    <string name="psycho_risks">Risks and toxicity</string>
+    <string name="psycho_sources">Sources</string>
+    <string name="psycho_reference_only">Reference only</string>
+    <string name="psycho_lookalike_photos">%1$d reference photos · tap to zoom</string>
+    <string name="psycho_expand">Show</string>
+    <string name="psycho_collapse">Hide</string>
+    <string name="psycho_close">Close</string>
 </resources>
