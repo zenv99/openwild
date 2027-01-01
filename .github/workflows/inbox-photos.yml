@@ -116,6 +116,14 @@ jobs:
             fi
           done
           ls -la /tmp/packs
+      - name: Automatic photo checks (quality, duplicates, offline model, Pl@ntNet)
+        if: steps.cfg.outputs.ok == 'true' && steps.dry.outputs.skip != 'true' && (steps.inbox.outputs.pending != '0' || steps.inbox.outputs.only != '') && github.event_name != 'issues'
+        working-directory: pipeline
+        env:
+          PLANTNET_API_KEY: ${{ secrets.PLANTNET_API_KEY }}
+        run: |
+          python -m openwild_pipeline.cli verify-photos --packs /tmp/packs --inbox ../../inbox --apply \
+            --log /tmp/photo-checks.csv --out /tmp/verify.json || echo "photo checks failed; unchecked submissions go to review"
       - name: Check photos
         if: steps.cfg.outputs.ok == 'true' && steps.dry.outputs.skip != 'true' && (steps.inbox.outputs.pending != '0' || steps.inbox.outputs.only != '')
         working-directory: pipeline
@@ -137,7 +145,7 @@ jobs:
             python -m openwild_pipeline.cli inbox-feedback --inbox ../../inbox --out /tmp/feedback.json --digest /tmp/digest.md
             # Wrong-ID reports and corrections with photos: good photos join the library for the right plant.
             python -m openwild_pipeline.cli inbox-reports --inbox ../../inbox --packs /tmp/packs --out /tmp/reports.json
-            jq -s '{accept: (.[0].accept + .[1].accept), review: (.[0].review + .[1].review), reject: (.[0].reject + .[1].reject)}' \
+            jq -s '{accept: (.[0].accept + .[1].accept), review: (.[0].review + .[1].review), reject: (.[0].reject + .[1].reject), auto_reject: ((.[0].auto_reject // []) + (.[1].auto_reject // []))}' \
               /tmp/result.json /tmp/reports.json > /tmp/merged.json && mv /tmp/merged.json /tmp/result.json
           else
             python -m openwild_pipeline.cli inbox-process --inbox ../../inbox --packs /tmp/packs --out /tmp/result.json --first-only
@@ -162,6 +170,10 @@ jobs:
           # Feedback JSON stays in the inbox bucket. Votes are copied into the app repo and de-duplicated
           # there; deleting them here would throw away the only copy of a user's report.
           for f in $(jq -r '.accept[].folder, .reject[].folder' /tmp/result.json); do git rm -rq "$f" || true; done
+          # Auto-rejected submissions are kept in rejected/ with their verify.json status; nothing is deleted.
+          for f in $(jq -r '.auto_reject[]?.folder' /tmp/result.json); do
+            case "$f" in rejected/*) ;; *) mkdir -p "rejected/$(dirname "$f")"; git mv "$f" "rejected/$f" || true;; esac
+          done
           for f in $(jq -r '.review[].folder' /tmp/result.json); do
             case "$f" in review/*) ;; *) mkdir -p "review/$(dirname "${f#inbox/}")"; git mv "$f" "review/${f#inbox/}";; esac
           done
