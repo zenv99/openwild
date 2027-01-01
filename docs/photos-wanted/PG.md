@@ -163,7 +163,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Santalum macgregorii* | 0 |
 | *Porella geheebii* | 0 |
 | *Lepidocollema brisbanense* | 0 |
-| *Macaranga inermis* | 0 |
 | *Diospyros gillisonii* | 0 |
 | *Ficus subcuneata* | 0 |
 | *Penicillium thomii* | 0 |
@@ -242,7 +241,6 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Elaeocarpus dolichodactylus* | 0 |
 | *Dawsonia beccarii* | 0 |
 | *Lithocarpus lauterbachii* | 0 |
-| *Phyllanthus clamboides* | 0 |
 | *Ilex archboldiana* | 0 |
 | *Rubus archboldianus* | 0 |
 | *Levieria squarrosa* | 0 |
@@ -304,3 +302,5 @@ Most-seen plants with the fewest photos. Close-ups of every stage help most.
 | *Olearia spectabilis* | 0 |
 | *Calochlaena villosa* | 0 |
 | *Orthomnion elimbatum* | 0 |
+| *Atractiella rhizophila* | 0 |
+| *Acroporium strepsiphyllum* | 0 |

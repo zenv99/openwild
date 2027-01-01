@@ -1,23 +1,58 @@
 {
- "photos_tested": 21860,
- "species_tested": 4630,
- "species_total": 5410,
+ "photos_tested": 32591,
+ "species_tested": 4816,
+ "species_total": 5487,
  "top_k": {
-  "top1": 0.3731,
-  "top3": 0.4956,
-  "top5": 0.5469,
-  "top10": 0.6117
+  "top1": 0.4222,
+  "top3": 0.554,
+  "top5": 0.6085,
+  "top10": 0.6744
  },
- "median_rank": 4.0,
+ "median_rank": 2.0,
  "most_confused": [
+  {
+   "true": "Microsorum membranifolium",
+   "shown_first": "Phymatosorus membranifolius",
+   "times": 12
+  },
+  {
+   "true": "Piper mestonii",
+   "shown_first": "Piper stenocarpum",
+   "times": 12
+  },
+  {
+   "true": "Phymatosorus membranifolius",
+   "shown_first": "Microsorum membranifolium",
+   "times": 12
+  },
   {
    "true": "Maesa haplobotrys",
    "shown_first": "Maesa edulis",
-   "times": 7
+   "times": 11
   },
   {
    "true": "Maesa edulis",
    "shown_first": "Maesa haplobotrys",
+   "times": 11
+  },
+  {
+   "true": "Piper stenocarpum",
+   "shown_first": "Piper mestonii",
+   "times": 11
+  },
+  {
+   "true": "Ficus ribes",
+   "shown_first": "Ficus arfakensis",
+   "times": 11
+  },
+  {
+   "true": "Ficus arfakensis",
+   "shown_first": "Ficus ribes",
+   "times": 11
+  },
+  {
+   "true": "Thelypteris harveyi",
+   "shown_first": "Christella harveyi",
    "times": 7
   },
   {
@@ -31,18 +66,28 @@
    "times": 6
   },
   {
-   "true": "Thelypteris harveyi",
-   "shown_first": "Christella harveyi",
-   "times": 6
-  },
-  {
    "true": "Christella harveyi",
    "shown_first": "Thelypteris harveyi",
    "times": 6
   },
   {
+   "true": "Sphaerostephanos heterocarpos",
+   "shown_first": "Thelypteris heterocarpos",
+   "times": 6
+  },
+  {
+   "true": "Gnetum cuspidatum",
+   "shown_first": "Gnetum gnemonoides",
+   "times": 6
+  },
+  {
    "true": "Thelypteris parasitica",
    "shown_first": "Christella parasitica",
+   "times": 6
+  },
+  {
+   "true": "Thelypteris heterocarpos",
+   "shown_first": "Sphaerostephanos heterocarpos",
    "times": 6
   },
   {
@@ -56,28 +101,58 @@
    "times": 6
   },
   {
-   "true": "Microsorum membranifolium",
-   "shown_first": "Phymatosorus membranifolius",
+   "true": "Gnetum gnemonoides",
+   "shown_first": "Gnetum cuspidatum",
    "times": 6
   },
   {
-   "true": "Phymatosorus membranifolius",
-   "shown_first": "Microsorum membranifolium",
+   "true": "Euphorbia prostrata",
+   "shown_first": "Euphorbia thymifolia",
    "times": 6
   },
   {
-   "true": "Piper stenocarpum",
-   "shown_first": "Piper mestonii",
+   "true": "Huperzia phlegmaria",
+   "shown_first": "Phlegmariurus phlegmaria",
+   "times": 6
+  },
+  {
+   "true": "Rhus taitensis",
+   "shown_first": "Melanococca tomentosa",
+   "times": 6
+  },
+  {
+   "true": "Homalanthus novoguineensis",
+   "shown_first": "Homalanthus populifolius",
+   "times": 5
+  },
+  {
+   "true": "Cyperus odoratus",
+   "shown_first": "Cyperus distans",
+   "times": 5
+  },
+  {
+   "true": "Stachytarpheta jamaicensis",
+   "shown_first": "Stachytarpheta urticifolia",
+   "times": 5
+  },
+  {
+   "true": "Cenchrus setaceus",
+   "shown_first": "Cenchrus orientalis",
+   "times": 5
+  },
+  {
+   "true": "Arivela viscosa",
+   "shown_first": "Cleome viscosa",
+   "times": 5
+  },
+  {
+   "true": "Impatiens mooreana",
+   "shown_first": "Impatiens nivea",
    "times": 5
   },
   {
    "true": "Impatiens nivea",
    "shown_first": "Impatiens mooreana",
-   "times": 5
-  },
-  {
-   "true": "Ficus ribes",
-   "shown_first": "Ficus arfakensis",
    "times": 5
   },
   {
@@ -91,18 +166,13 @@
    "times": 5
   },
   {
-   "true": "Ficus arfakensis",
-   "shown_first": "Ficus ribes",
+   "true": "Ipomoea indica",
+   "shown_first": "Ipomoea nil",
    "times": 5
   },
   {
-   "true": "Huperzia phlegmaria",
-   "shown_first": "Phlegmariurus phlegmaria",
-   "times": 5
-  },
-  {
-   "true": "Piper mestonii",
-   "shown_first": "Piper stenocarpum",
+   "true": "Curculigo orchioides",
+   "shown_first": "Hypoxis aurea",
    "times": 5
   },
   {
@@ -111,305 +181,235 @@
    "times": 5
   },
   {
-   "true": "Drimys piperita",
-   "shown_first": "Tasmannia beccariana",
-   "times": 5
-  },
-  {
-   "true": "Impatiens mooreana",
-   "shown_first": "Impatiens nivea",
-   "times": 4
-  },
-  {
-   "true": "Flindersia ifflana",
-   "shown_first": "Flindersia ifflaiana",
-   "times": 4
-  },
-  {
-   "true": "Leucas aspera",
-   "shown_first": "Leucas lavandulifolia",
-   "times": 4
-  },
-  {
-   "true": "Grewia humilis",
-   "shown_first": "Grewia savannicola",
-   "times": 4
-  },
-  {
-   "true": "Austroblechnum melanocaulon",
-   "shown_first": "Blechnum melanocaulon",
-   "times": 4
-  },
-  {
-   "true": "Cymatoderma dendriticum",
-   "shown_first": "Cymatoderma elegans",
-   "times": 4
-  },
-  {
-   "true": "Usnea trichodea",
-   "shown_first": "Ramalina usnea",
-   "times": 4
-  },
-  {
-   "true": "Hoya lactea",
-   "shown_first": "Hoya pachypus",
-   "times": 4
-  },
-  {
-   "true": "Flindersia ifflaiana",
-   "shown_first": "Flindersia ifflana",
-   "times": 4
-  },
-  {
-   "true": "Glutinoglossum glutinosum",
-   "shown_first": "Geoglossum fallax",
-   "times": 4
-  },
-  {
-   "true": "Hoya halophila",
-   "shown_first": "Hoya inconspicua",
-   "times": 4
-  },
-  {
-   "true": "Hoya pachypus",
-   "shown_first": "Hoya lactea",
-   "times": 4
-  },
-  {
-   "true": "Rhus taitensis",
-   "shown_first": "Melanococca tomentosa",
-   "times": 4
-  },
-  {
-   "true": "Cookeina speciosa",
-   "shown_first": "Cookeina sulcipes",
-   "times": 4
-  },
-  {
    "true": "Asplenium nidus",
    "shown_first": "Asplenium musifolium",
-   "times": 3
+   "times": 4
   },
   {
-   "true": "Rhododendron zoelleri",
-   "shown_first": "Rhododendron aurigeranum",
-   "times": 3
-  },
-  {
-   "true": "Commelina diffusa",
-   "shown_first": "Commelina ensifolia",
-   "times": 3
+   "true": "Impatiens hawkeri",
+   "shown_first": "Impatiens linearifolia",
+   "times": 4
   },
   {
    "true": "Ceriops decandra",
    "shown_first": "Ceriops pseudodecandra",
-   "times": 3
+   "times": 4
   },
   {
-   "true": "Stachytarpheta jamaicensis",
-   "shown_first": "Stachytarpheta urticifolia",
-   "times": 3
+   "true": "Ottelia alismoides",
+   "shown_first": "Hydrocharis dubia",
+   "times": 4
+  },
+  {
+   "true": "Impatiens linearifolia",
+   "shown_first": "Impatiens nivea",
+   "times": 4
+  },
+  {
+   "true": "Impatiens linearifolia",
+   "shown_first": "Impatiens hawkeri",
+   "times": 4
   }
  ],
  "hardest_species": [
   {
-   "species": "Terminalia microcarpa",
-   "photos": 10,
-   "top1": 0.0
-  },
-  {
-   "species": "Crotalaria beddomeana",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Corymbia polycarpa",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Ceodes umbellifera",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Megathyrsus maximus",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Dendrophthoe curvata",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Vitex glabrata",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Setaria italica",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Syzygium aqueum",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Crotalaria montana",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Gynochthodes umbellata",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Albizia chinensis",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Oxera splendida",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Heritiera littoralis",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Dianella caerulea",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Fagraea ceilanica",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Digitaria radicosa",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Bidens pilosa",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
-   "species": "Semecarpus australiensis",
-   "photos": 8,
-   "top1": 0.0
-  },
-  {
    "species": "Amydrium zippelianum",
-   "photos": 8,
+   "photos": 14,
    "top1": 0.0
   },
   {
    "species": "Ficus benjamina",
-   "photos": 8,
+   "photos": 14,
    "top1": 0.0
   },
   {
-   "species": "Lumnitzera racemosa",
-   "photos": 8,
+   "species": "Sporobolus africanus",
+   "photos": 13,
    "top1": 0.0
   },
   {
-   "species": "Syzygium suborbiculare",
-   "photos": 8,
+   "species": "Lophostemon suaveolens",
+   "photos": 13,
    "top1": 0.0
   },
   {
-   "species": "Urochloa eminii",
-   "photos": 8,
+   "species": "Celtis philippensis",
+   "photos": 13,
+   "top1": 0.0
+  },
+  {
+   "species": "Artabotrys suaveolens",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Canavalia cathartica",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Rhaphidophora korthalsii",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Impatiens mooreana",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Desmodium tortuosum",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Indigofera hirsuta",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Persicaria orientalis",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Sporobolus pyramidalis",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Impatiens nivea",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Digitaria ciliaris",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Thelypteris parasitica",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Thelypteris heterocarpos",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Ischaemum polystachyum",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Microsorum membranifolium",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Excoecaria agallocha",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Piper mestonii",
+   "photos": 12,
+   "top1": 0.0
+  },
+  {
+   "species": "Phymatosorus membranifolius",
+   "photos": 12,
    "top1": 0.0
   },
   {
    "species": "Maesa haplobotrys",
-   "photos": 7,
+   "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Ichnocarpus frutescens",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Luffa aegyptiaca",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Ficus caulocarpa",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Kleinhovia hospita",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Dendrolobium umbellatum",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Hydriastele wendlandiana",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Ficus variegata",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Heptapleurum ellipticum",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Momordica cochinchinensis",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Capparis sepiaria",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Distimake dissectus",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Spinifex longifolius",
-   "photos": 7,
-   "top1": 0.0
-  },
-  {
-   "species": "Lepisanthes tetraphylla",
-   "photos": 7,
+   "species": "Harpullia arborea",
+   "photos": 11,
    "top1": 0.0
   },
   {
    "species": "Maesa edulis",
-   "photos": 7,
+   "photos": 11,
    "top1": 0.0
   },
   {
-   "species": "Thysanolaena latifolia",
-   "photos": 7,
+   "species": "Senna hirsuta",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Halimeda discoidea",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Piper stenocarpum",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus ribes",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Sacciolepis indica",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Sapindus saponaria",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Ficus arfakensis",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Cymbopogon nardus",
+   "photos": 11,
+   "top1": 0.0
+  },
+  {
+   "species": "Schoenoplectus tabernaemontani",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Indigofera suffruticosa",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Hydriastele wendlandiana",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Eriochloa procera",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Poa pratensis",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Cenchrus ciliaris",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Lespedeza cuneata",
+   "photos": 10,
    "top1": 0.0
   }
  ]
