@@ -10,9 +10,10 @@ import org.openwild.app.core.KingdomFilter
 object PhotoIdentifyOrder {
     fun rank(part: PhotoPart): Int = when (part) {
         PhotoPart.FLOWER_FRUIT, PhotoPart.CAP -> 0
-        PhotoPart.LEAF, PhotoPart.UNDERSIDE -> 1
-        PhotoPart.BARK, PhotoPart.STEM_BASE -> 2
-        PhotoPart.WHOLE -> 3
+        PhotoPart.FRUIT -> 1
+        PhotoPart.LEAF, PhotoPart.LEAF_UNDERSIDE, PhotoPart.UNDERSIDE -> 2
+        PhotoPart.BARK, PhotoPart.STEM_BASE, PhotoPart.SPORE_PRINT -> 3
+        PhotoPart.WHOLE, PhotoPart.HABITAT -> 4
     }
 
     fun <T> sort(items: List<T>, partOf: (T) -> PhotoPart): List<T> =

@@ -245,7 +245,7 @@ fun SpeciesScreen(index: Int, tier: Tier, state: UiState, vm: AppViewModel) {
 }
 
 @Composable
-private fun ReviewCard(regionId: String, scientificName: String, vm: AppViewModel) {
+internal fun ReviewCard(regionId: String, scientificName: String, vm: AppViewModel) {
     var rating by remember(regionId, scientificName) { mutableIntStateOf(0) }
     var body by remember(regionId, scientificName) { mutableStateOf("") }
     var ready by remember(regionId, scientificName) { mutableStateOf(false) }

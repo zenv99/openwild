@@ -227,6 +227,9 @@ def build_pack(
         rank = 0
         key_species = rec.scientific_name.lower() in safety_names
         limit = max(photos_per_species, photos_per_key_species) if key_species else photos_per_species
+        if any(ph.get("psychoactive_extra") for ph in rec.photos):
+            from .danger_photos import PSYCHOACTIVE_PHOTOS_CAP
+            limit = max(limit, PSYCHOACTIVE_PHOTOS_CAP)
         seen_bytes: set[bytes] = set()
         packed: list[dict] = []
         for ph in rec.photos:

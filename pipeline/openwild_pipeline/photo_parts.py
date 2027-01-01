@@ -25,6 +25,7 @@ PLANT_PARTS = (
     "bark",
     "closeup",          # named close-up with no more specific part
     "seedling",
+    "young",
     "field",            # whole plant (legacy name, kept for older packs)
     "habitat",
 )
@@ -35,6 +36,9 @@ FUNGUS_PARTS = (
     "stem",
     "field",            # whole mushroom
     "habitat",
+    "young",            # young fruit body or young plant
+    "spore_print",      # spores, including microscope views of spores
+    "bruising",         # blue or blue-green bruising on damaged tissue
 )
 # Not a photographed part of the living organism; never a lead photo.
 SPECIAL_STAGES = (

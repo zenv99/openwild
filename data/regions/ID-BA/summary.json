@@ -1,13 +1,13 @@
 {
   "region": "ID-BA",
-  "species": 4386,
+  "species": 4388,
   "plants": 4218,
-  "fungi": 168,
-  "with_common_name": 1063,
-  "with_description": 1677,
+  "fungi": 170,
+  "with_common_name": 1064,
+  "with_description": 1679,
   "safety_info": {
-    "species": 47,
-    "quick": 2443,
+    "species": 51,
+    "quick": 2441,
     "genus": 53,
     "family": 75,
     "none": 1768

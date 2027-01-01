@@ -32,14 +32,27 @@ import org.openwild.app.pack.RegionPack
 import org.openwild.app.pack.TransferProgress
 import java.util.Calendar
 
-enum class PhotoPart(val label: Int, val forFungus: Boolean, val isUnderside: Boolean = false) {
+enum class PhotoPart(
+    val label: Int,
+    val forFungus: Boolean,
+    val isUnderside: Boolean = false,
+    /** Also offered for the other kingdom (a habitat photo helps both). */
+    val bothKingdoms: Boolean = false,
+) {
     WHOLE(R.string.part_whole, false),
     LEAF(R.string.part_leaf, false),
+    LEAF_UNDERSIDE(R.string.part_leaf_underside, false),
     FLOWER_FRUIT(R.string.part_flower_fruit, false),
+    FRUIT(R.string.part_fruit, false),
     BARK(R.string.part_bark, false),
     CAP(R.string.part_cap, true),
     UNDERSIDE(R.string.part_underside, true, isUnderside = true),
     STEM_BASE(R.string.part_stem_base, true),
+    SPORE_PRINT(R.string.part_spore_print, true),
+    HABITAT(R.string.part_habitat, false, bothKingdoms = true),
+    ;
+
+    fun offeredFor(fungi: Boolean): Boolean = bothKingdoms || forFungus == fungi
 }
 
 /** [seen] is when it was taken (from the photo's own date, or the app camera's clock); never sent as EXIF. */
@@ -78,6 +91,9 @@ sealed interface Screen {
     data object Credits : Screen
     data object Explore : Screen
     data object About : Screen
+    /** "Psychoactive plants & fungi" collection, built from the pack flags. */
+    data object Psychoactive : Screen
+    data class PsychoactiveDetail(val index: Int) : Screen
 }
 
 /** Bottom-navigation destinations. */
@@ -317,7 +333,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setExploreQuery(q: String) = _state.update { it.copy(exploreQuery = q) }
     fun setExploreFilter(f: RegionPack.ExploreFilter) = _state.update { it.copy(exploreFilter = f) }
 
-    private fun replaceTop(s: Screen) = _state.update { it.copy(stack = it.stack.dropLast(1) + s) }
+    internal fun replaceTop(s: Screen) = _state.update { it.copy(stack = it.stack.dropLast(1) + s) }
 
     fun acceptDisclaimer() {
         prefs.edit().putBoolean("disclaimer", true).apply()
@@ -727,7 +743,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun addBitmap(bmp: android.graphics.Bitmap, seen: org.openwild.app.core.ObservationDate.Stamp? = null) {
         _state.update { s ->
-            val defaultPart = PhotoIdentifyOrder.defaultPart(s.filter, s.photos.size)
+            val defaultPart = pendingPart?.also { pendingPart = null } ?: PhotoIdentifyOrder.defaultPart(s.filter, s.photos.size)
             s.copy(photos = (s.photos + Photo(bmp, defaultPart, seen)).take(CaptureIdentify.MAX_PHOTOS))
         }
     }
@@ -832,6 +848,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Back from results to add another photo, keeping the existing ones. */
+    /** The angle the guided online check asked for next; the next photo added gets this part. */
+    var pendingPart: PhotoPart? = null
+        private set
+
+    /** Guided capture: go to the camera so the next photo is tagged as [part]. Keeps the photos already taken. */
+    fun addAnglePhoto(part: PhotoPart) {
+        pendingPart = part
+        addMorePhotos()
+    }
+
     fun addMorePhotos() {
         back()
         if (_state.value.screen != Screen.Capture) go(Screen.Capture)

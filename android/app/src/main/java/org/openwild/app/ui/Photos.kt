@@ -250,6 +250,9 @@ fun stageLabel(stage: String, fungus: Boolean = false): String = stringResource(
         "gills" -> R.string.stage_gills
         "cap" -> R.string.stage_cap
         "habitat" -> R.string.stage_habitat
+        "young" -> R.string.stage_young
+        "spore_print" -> R.string.stage_spore_print
+        "bruising" -> R.string.stage_bruising
         "related" -> R.string.stage_related
         "example" -> R.string.stage_example
         "exact_specimen" -> R.string.stage_exact_specimen

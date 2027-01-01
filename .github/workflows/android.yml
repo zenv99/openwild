@@ -101,6 +101,12 @@ jobs:
           SIGNER=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
           $SIGNER verify --print-certs app/build/outputs/apk/release/app-release.apk | tee certs.txt
           FP=$(grep -m1 "SHA-256 digest" certs.txt | sed 's/.*: //')
+          EXPECTED="beb15a72738101abeeb6e401b7cd43f9fe0fd2f512b33fed13706ffaa308f5bf"
+          ALL_FP=$(grep "SHA-256 digest" certs.txt | sed 's/.*: //' | sort -u)
+          if [ "$ALL_FP" != "$EXPECTED" ] || [ "$FP" != "$EXPECTED" ]; then
+            echo "FAIL: release APK is not signed only with the required release certificate."
+            exit 1
+          fi
           SIGNED=release
           echo "OW_CERT_SHA256=$FP" >> "$GITHUB_ENV"
           echo "OW_SIGNED=$SIGNED" >> "$GITHUB_ENV"
@@ -183,6 +189,10 @@ jobs:
           VER="${OW_VERSION_NAME:?version name was not set}"
           if [ "${OW_SIGNED:?signed flag was not set}" != "release" ]; then
             echo "FAIL: publish requires an APK signed with the private release key."
+            exit 1
+          fi
+          if [ "${OW_CERT_SHA256:-}" != "beb15a72738101abeeb6e401b7cd43f9fe0fd2f512b33fed13706ffaa308f5bf" ]; then
+            echo "FAIL: publish requires the required release certificate."
             exit 1
           fi
           APK_NAME="OpenWild-${VER}.apk"

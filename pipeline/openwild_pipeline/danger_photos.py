@@ -690,3 +690,46 @@ def load_pinned(region_id: str) -> list[dict]:
             "depicts": (row.get("depicts") or "").strip(),
         })
     return rows
+
+
+PSYCHOACTIVE_PHOTOS_CAP = 40
+
+
+def load_psychoactive_photos(region_id: str) -> list[dict]:
+    """Extra identification photos for the psychoactive collection (data/regions/<id>/psychoactive_photos.csv).
+
+    Only species listed in that file get them, and only up to PSYCHOACTIVE_PHOTOS_CAP display photos each.
+    Files are stored in the repo, so a pack build does not need to download them again.
+    """
+    path = config.DATA_REGIONS / region_id / "psychoactive_photos.csv"
+    if not path.exists():
+        return []
+    rows = []
+    for row in csv.DictReader(path.open(encoding="utf-8")):
+        if _blocked(row.get("image_url")) or _blocked(row.get("page")):
+            continue
+        if _allowed_license(row.get("license")) is None:
+            continue
+        file_ = Path((row.get("file") or "").strip())
+        if not file_.is_file():
+            file_ = config.REPO_ROOT / file_
+        if not file_.is_file():
+            continue
+        rows.append({
+            "scientific_name": row["scientific_name"],
+            "path": str(file_),
+            "license": row["license"],
+            "observer": display_observer(row),
+            "page": row.get("page") or row.get("image_url") or "",
+            "url": row.get("page") or row.get("image_url") or "",
+            "image_url": row.get("image_url") or "",
+            "stage": normalize_part(row.get("stage")),
+            "source": row.get("source") or "psychoactive",
+            "depicts": "",
+            "psychoactive_extra": True,
+        })
+    return rows
+
+
+def psychoactive_photo_species(region_id: str) -> set[str]:
+    return {r["scientific_name"].lower() for r in load_psychoactive_photos(region_id)}

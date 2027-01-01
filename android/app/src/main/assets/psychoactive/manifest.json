@@ -1,0 +1,4124 @@
+{
+ "species": {
+  "Psilocybe cubensis": [
+   {
+    "file": "psychoactive/psilocybe_cubensis/00.webp",
+    "observer": "Zergboy, derivative work: Ak ccm",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:2008-01-31_Psilocybe_cubensis_crop.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/24/2008-01-31_Psilocybe_cubensis_crop.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/01.webp",
+    "observer": "Achile",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuben.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/Cuben.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/02.webp",
+    "observer": "Achile",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuben_by_Nyx.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Cuben_by_Nyx.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/03.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Cubensis.natural.habitat-2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cubensis.natural.habitat-2.jpg/960px-Cubensis.natural.habitat-2.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/04.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Cubensis.natural.habitat.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Cubensis.natural.habitat.jpg/960px-Cubensis.natural.habitat.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/05.webp",
+    "observer": "Wikimedia Commons contributor",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cubensis2.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cubensis2.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/06.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Cubensis_Xalapa_2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cubensis_Xalapa_2.jpg/960px-Cubensis_Xalapa_2.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/07.webp",
+    "observer": "Elihú Rafael Rojas Jarquín",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Hongo_psilocibe_cubensis_P.E.S.A.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Hongo_psilocibe_cubensis_P.E.S.A.jpg/500px-Hongo_psilocibe_cubensis_P.E.S.A.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/08.webp",
+    "observer": "ZwMu",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Kubanischer_Traeuschling.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/44/Kubanischer_Traeuschling.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/09.webp",
+    "observer": "Krzysztof Blachnicki",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Mature_psilocybe_cubensis.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Mature_psilocybe_cubensis.jpg/960px-Mature_psilocybe_cubensis.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/10.webp",
+    "observer": "LordToran",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:P-cubensis-behind-foil.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/P-cubensis-behind-foil.jpg/960px-P-cubensis-behind-foil.jpg",
+    "stage": "young",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/11.webp",
+    "observer": "LordToran",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:P-cubensis-cap-opening.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/P-cubensis-cap-opening.jpg/960px-P-cubensis-cap-opening.jpg",
+    "stage": "cap",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/12.webp",
+    "observer": "LordToran",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:P-cubensis-gills.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/P-cubensis-gills.jpg/960px-P-cubensis-gills.jpg",
+    "stage": "gills",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/13.webp",
+    "observer": "Electrolito at en.wikipedia",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:P_cubensis.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1f/P_cubensis.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/14.webp",
+    "observer": "LordToran",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:P-cubensis-young-01.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/P-cubensis-young-01.jpg/960px-P-cubensis-young-01.jpg",
+    "stage": "young",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/15.webp",
+    "observer": "CostaPPPR",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:PcubensisDSC_7691.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/PcubensisDSC_7691.jpg/960px-PcubensisDSC_7691.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/16.webp",
+    "observer": "CostaPPPR",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:PcubensisDSC_7823.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/PcubensisDSC_7823.jpg/960px-PcubensisDSC_7823.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/17.webp",
+    "observer": "CostaPPPR, derivative work: Natr",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pcubensis_brothers1.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/78/Pcubensis_brothers1.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/18.webp",
+    "observer": "CostaPPPR, derivative work: Natr",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pcubensis_brothers2.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Pcubensis_brothers2.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/19.webp",
+    "observer": "CostaPPPR, derivative work: Natr",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pcubensis_brothers3.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Pcubensis_brothers3.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/20.webp",
+    "observer": "CostaPPPR, derivative work: Natr",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pcubensis_brothers4.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Pcubensis_brothers4.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/21.webp",
+    "observer": "CostaPPPR, derivative work: Natr",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pcubensis_portrait.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/88/Pcubensis_portrait.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/22.webp",
+    "observer": "CostaPPPR, derivative work: Natr",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pcubensis_underneath.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/85/Pcubensis_underneath.jpg",
+    "stage": "gills",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/23.webp",
+    "observer": "Wowbobwow12 from English Wikipedia",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pcubmazatapec.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Pcubmazatapec.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/24.webp",
+    "observer": "Zergboy",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ps0304.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ps0304.JPG/960px-Ps0304.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/25.webp",
+    "observer": "Rohan523",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Psilocybe_Cubensis.JPG/960px-Psilocybe_Cubensis.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/26.webp",
+    "observer": "CarlosMoralesPompa",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis_(1).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Psilocybe_Cubensis_%281%29.jpg/960px-Psilocybe_Cubensis_%281%29.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/27.webp",
+    "observer": "Rohan523",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis_2.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Psilocybe_Cubensis_2.JPG/960px-Psilocybe_Cubensis_2.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/28.webp",
+    "observer": "Myco-il",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis_Imire.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Psilocybe_Cubensis_Imire.jpg/960px-Psilocybe_Cubensis_Imire.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/29.webp",
+    "observer": "Robert van der Horst",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis_Imire_(Psilocybe_Cubensis_Zimbabwe)_4.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Psilocybe_Cubensis_Imire_%28Psilocybe_Cubensis_Zimbabwe%29_4.jpg/960px-Psilocybe_Cubensis_Imire_%28Psilocybe_Cubensis_Zimbabwe%29_4.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/30.webp",
+    "observer": "Robert van der Horst",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis_Imire_(Psilocybe_Cubensis_Zimbabwe)_6.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Psilocybe_Cubensis_Imire_%28Psilocybe_Cubensis_Zimbabwe%29_6.jpg/960px-Psilocybe_Cubensis_Imire_%28Psilocybe_Cubensis_Zimbabwe%29_6.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/31.webp",
+    "observer": "Robert van der Horst",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis_Imire_(Psilocybe_Cubensis_Zimbabwe)_8.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Psilocybe_Cubensis_Imire_%28Psilocybe_Cubensis_Zimbabwe%29_8.jpg/960px-Psilocybe_Cubensis_Imire_%28Psilocybe_Cubensis_Zimbabwe%29_8.jpg",
+    "stage": "gills",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/32.webp",
+    "observer": "Robert van der Horst",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis_Imire_(Psilocybe_Cubensis_Zimbabwe)_9.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Psilocybe_Cubensis_Imire_%28Psilocybe_Cubensis_Zimbabwe%29_9.jpg/960px-Psilocybe_Cubensis_Imire_%28Psilocybe_Cubensis_Zimbabwe%29_9.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/33.webp",
+    "observer": "Dr. Brainfish",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_Cubensis_Thai.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Psilocybe_Cubensis_Thai.jpg/960px-Psilocybe_Cubensis_Thai.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/34.webp",
+    "observer": "Liz Popich (Lizzie) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_cubensis_(Earle)_Singer_514037.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Psilocybe_cubensis_%28Earle%29_Singer_514037.jpg/960px-Psilocybe_cubensis_%28Earle%29_Singer_514037.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_cubensis/35.webp",
+    "observer": "Liz Popich (Lizzie) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_cubensis_(Earle)_Singer_514038.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Psilocybe_cubensis_%28Earle%29_Singer_514038.jpg/960px-Psilocybe_cubensis_%28Earle%29_Singer_514038.jpg",
+    "stage": "field",
+    "source": "commons"
+   }
+  ],
+  "Psilocybe subaeruginascens": [
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/00.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Psilocybe_subaeruginascens_-_Alan_Rockefeller_-_5763177.jpeg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Psilocybe_subaeruginascens_-_Alan_Rockefeller_-_5763177.jpeg/960px-Psilocybe_subaeruginascens_-_Alan_Rockefeller_-_5763177.jpeg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/01.webp",
+    "observer": "jinu Murleedharan",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/459621725",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/459621725/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/02.webp",
+    "observer": "jinu Murleedharan",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/459621739",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/459621739/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/03.webp",
+    "observer": "jinu Murleedharan",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/459621757",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/459621757/large.jpeg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/04.webp",
+    "observer": "Christian Schwarz",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/4137357",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/4137357/large.",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/05.webp",
+    "observer": "Masaki Hamaguchi",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/683877117",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/683877117/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/06.webp",
+    "observer": "Paul Sinclair",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/115368089",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/115368089/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/07.webp",
+    "observer": "Paul Sinclair",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/115368154",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/115368154/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/08.webp",
+    "observer": "Paul Sinclair",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/115368407",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/115368407/large.jpeg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/09.webp",
+    "observer": "Masaki Hamaguchi",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/679675164",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/679675164/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/10.webp",
+    "observer": "Masaki Hamaguchi",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/679675216",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/679675216/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/11.webp",
+    "observer": "Masaki Hamaguchi",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/679675165",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/679675165/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/12.webp",
+    "observer": "Masaki Hamaguchi",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/679871170",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/679871170/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/13.webp",
+    "observer": "Masaki Hamaguchi",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/679608785",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/679608785/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/14.webp",
+    "observer": "Masaki Hamaguchi",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/679608786",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/679608786/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/15.webp",
+    "observer": "scapo9688",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/488429271",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/488429271/large.jpg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/16.webp",
+    "observer": "scapo9688",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/488429251",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/488429251/large.jpg",
+    "stage": "young",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/17.webp",
+    "observer": "scapo9688",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/488429177",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/488429177/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/18.webp",
+    "observer": "Masaki Hamaguchi",
+    "license": "cc-by-nc",
+    "page": "https://www.inaturalist.org/photos/683877000",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/683877000/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/19.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231259157",
+    "image": "https://mushroomobserver.org/images/1280/1353525.jpg",
+    "stage": "bruising",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/20.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231259157",
+    "image": "https://mushroomobserver.org/images/1280/1353526.jpg",
+    "stage": "bruising",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/21.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231259157",
+    "image": "https://mushroomobserver.org/images/1280/1353527.jpg",
+    "stage": "bruising",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/22.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231259157",
+    "image": "https://mushroomobserver.org/images/1280/1353528.jpg",
+    "stage": "bruising",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/23.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231383394",
+    "image": "https://mushroomobserver.org/images/1280/1189605.jpg",
+    "stage": "field",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/24.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231383394",
+    "image": "https://mushroomobserver.org/images/1280/1189807.jpg",
+    "stage": "field",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/25.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231381412",
+    "image": "https://mushroomobserver.org/images/1280/772011.jpg",
+    "stage": "field",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/26.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231381412",
+    "image": "https://mushroomobserver.org/images/1280/772012.jpg",
+    "stage": "bruising",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/27.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231381412",
+    "image": "https://mushroomobserver.org/images/1280/772013.jpg",
+    "stage": "bruising",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/28.webp",
+    "observer": "Fuhbobsies (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231381412",
+    "image": "https://mushroomobserver.org/images/1280/772014.jpg",
+    "stage": "field",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/29.webp",
+    "observer": "Christian (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231323108",
+    "image": "https://mushroomobserver.org/images/1280/547034.jpg",
+    "stage": "field",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/30.webp",
+    "observer": "Alan Rockefeller (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231321219",
+    "image": "https://mushroomobserver.org/images/1280/313808.jpg",
+    "stage": "spore_print",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_subaeruginascens/31.webp",
+    "observer": "Alan Rockefeller (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231321219",
+    "image": "https://mushroomobserver.org/images/1280/313809.jpg",
+    "stage": "spore_print",
+    "source": "gbif"
+   }
+  ],
+  "Psilocybe aerugineomaculans": [
+   {
+    "file": "psychoactive/psilocybe_aerugineomaculans/00.webp",
+    "observer": "A. Cortés-Pérez (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231142829",
+    "image": "aer/316978.jpg",
+    "stage": "spore_print",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_aerugineomaculans/01.webp",
+    "observer": "A. Cortés-Pérez (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231167707",
+    "image": "aer/314214.jpg",
+    "stage": "spore_print",
+    "source": "gbif"
+   },
+   {
+    "file": "psychoactive/psilocybe_aerugineomaculans/02.webp",
+    "observer": "A. Cortés-Pérez (Mushroom Observer)",
+    "license": "cc-by-nc",
+    "page": "https://www.gbif.org/occurrence/6231167707",
+    "image": "aer/314216.jpg",
+    "stage": "spore_print",
+    "source": "gbif"
+   }
+  ],
+  "Panaeolus cyanescens": [
+   {
+    "file": "psychoactive/panaeolus_cyanescens/00.webp",
+    "observer": "Heddy Julistiono (jamurku) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2015-04-24_Copelandia_cyanescens_group_521202.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/2015-04-24_Copelandia_cyanescens_group_521202.jpg/960px-2015-04-24_Copelandia_cyanescens_group_521202.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/01.webp",
+    "observer": "drmushroom (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2016-02-10_Copelandia_cyanescens_(Berk._%26_Broome)_Singer_599341.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/2016-02-10_Copelandia_cyanescens_%28Berk._%26_Broome%29_Singer_599341.jpg/960px-2016-02-10_Copelandia_cyanescens_%28Berk._%26_Broome%29_Singer_599341.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/02.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Copelandia_cyanescens.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Copelandia_cyanescens.jpg/960px-Copelandia_cyanescens.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/03.webp",
+    "observer": "Cactu",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pan.cyanescens.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Pan.cyanescens.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/04.webp",
+    "observer": "Chiranjivisubedi",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Panaelous_cyanescens.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Panaelous_cyanescens.jpg/960px-Panaelous_cyanescens.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/05.webp",
+    "observer": "Edurock",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Panaeolus_Cyanescens.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Panaeolus_Cyanescens.JPG/960px-Panaeolus_Cyanescens.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/06.webp",
+    "observer": "Edurock",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Panaeolus_Cyanescens_Nativo.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Panaeolus_Cyanescens_Nativo.JPG/960px-Panaeolus_Cyanescens_Nativo.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/07.webp",
+    "observer": "Alex Abair",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Panaeolus_cyanescens_80603448.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Panaeolus_cyanescens_80603448.jpg/960px-Panaeolus_cyanescens_80603448.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/08.webp",
+    "observer": "Alex Abair",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Panaeolus_cyanescens_80603453.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Panaeolus_cyanescens_80603453.jpg/960px-Panaeolus_cyanescens_80603453.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/09.webp",
+    "observer": "Alex Abair",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Panaeolus_cyanescens_80603457.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Panaeolus_cyanescens_80603457.jpg/960px-Panaeolus_cyanescens_80603457.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/10.webp",
+    "observer": "Timothy A. Peden",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Panaeolus_subg._Copelandia.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Panaeolus_subg._Copelandia.jpg/960px-Panaeolus_subg._Copelandia.jpg",
+    "stage": "gills",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/11.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/266833459",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/266833459/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/12.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/266833580",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/266833580/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/13.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/266833526",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/266833526/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/14.webp",
+    "observer": "Harley",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/454081171",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/454081171/large.jpeg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/15.webp",
+    "observer": "Harley",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/454081149",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/454081149/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/16.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/43570752",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/43570752/large.jpeg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/17.webp",
+    "observer": "Tayton Alvis",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/321624221",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/321624221/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/18.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/186330346",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/186330346/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/19.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/186330396",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/186330396/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/20.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/186330495",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/186330495/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/21.webp",
+    "observer": "Patricia Rose",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/587400653",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/587400653/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/22.webp",
+    "observer": "Patricia Rose",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/587400689",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/587400689/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/23.webp",
+    "observer": "Patricia Rose",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/587400719",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/587400719/large.jpg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/24.webp",
+    "observer": "Michelle Lopez",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/333211404",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/333211404/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/25.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/450828402",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/450828402/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/26.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/450827342",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/450827342/large.jpeg",
+    "stage": "bruising",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/27.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/450827386",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/450827386/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/28.webp",
+    "observer": "tlaloc27",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/215758786",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/215758786/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/29.webp",
+    "observer": "SiphonophoreSlinger",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/306785574",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/306785574/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/30.webp",
+    "observer": "Greg III Espera",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/283284504",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/283284504/large.jpg",
+    "stage": "bruising",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/31.webp",
+    "observer": "Greg III Espera",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/283284487",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/283284487/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/32.webp",
+    "observer": "RT",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/415705393",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/415705393/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/panaeolus_cyanescens/33.webp",
+    "observer": "RT",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/415705420",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/415705420/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   }
+  ],
+  "Brugmansia suaveolens": [
+   {
+    "file": "psychoactive/brugmansia_suaveolens/00.webp",
+    "observer": "Kolforn (Kolforn)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:-2019-04-23_The_Palm_House,_Torre_Abbey,_Torquay,_Devon_(7).JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/-2019-04-23_The_Palm_House%2C_Torre_Abbey%2C_Torquay%2C_Devon_%287%29.JPG/960px--2019-04-23_The_Palm_House%2C_Torre_Abbey%2C_Torquay%2C_Devon_%287%29.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/01.webp",
+    "observer": "Mattes",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2015_Madeira_Pana_(217).JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/2015_Madeira_Pana_%28217%29.JPG/960px-2015_Madeira_Pana_%28217%29.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/02.webp",
+    "observer": "Louie Bunbun",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Angel%27s_Trumpet_Flower.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Angel%27s_Trumpet_Flower.jpg/960px-Angel%27s_Trumpet_Flower.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/03.webp",
+    "observer": "George Muttathil Pulikurumba",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Angel%27s_trumpet_(Brugmansia_suaveolens).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Angel%27s_trumpet_%28Brugmansia_suaveolens%29.jpg/960px-Angel%27s_trumpet_%28Brugmansia_suaveolens%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/04.webp",
+    "observer": "Gerda Arendt",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Angel%27s_trumpets,_Eberbach_Abbey.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Angel%27s_trumpets%2C_Eberbach_Abbey.jpg/960px-Angel%27s_trumpets%2C_Eberbach_Abbey.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/05.webp",
+    "observer": "Primejyothi",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:AngelTrumpet.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/AngelTrumpet.JPG/960px-AngelTrumpet.JPG",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/06.webp",
+    "observer": "Asit K. Ghosh Thaumaturgist",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:AngelTrumpet_Mounts_Asit.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/AngelTrumpet_Mounts_Asit.jpg/960px-AngelTrumpet_Mounts_Asit.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/07.webp",
+    "observer": "Jim Evans",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Angel_Trumpets_--_Brugmansia_suaveolens.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Angel_Trumpets_--_Brugmansia_suaveolens.jpg/960px-Angel_Trumpets_--_Brugmansia_suaveolens.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/08.webp",
+    "observer": "Jim Evans",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Angel_Trumpets_shrub_--_Brugmansia_suaveolens.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Angel_Trumpets_shrub_--_Brugmansia_suaveolens.jpg/960px-Angel_Trumpets_shrub_--_Brugmansia_suaveolens.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/09.webp",
+    "observer": "Ardfern",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Belfast_(368),_October_2009.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Belfast_%28368%29%2C_October_2009.JPG/960px-Belfast_%28368%29%2C_October_2009.JPG",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/10.webp",
+    "observer": "Dontworry",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_29.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Brugmansia_29.jpg/960px-Brugmansia_29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/11.webp",
+    "observer": "Cacho castaña",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_30.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Brugmansia_30.jpg",
+    "stage": "leaves",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/12.webp",
+    "observer": "Wikimedia Commons contributor",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_lg.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Brugmansia_lg.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/13.webp",
+    "observer": "Prenn",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_(2).JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Brugmansia_suaveolens_%282%29.JPG/960px-Brugmansia_suaveolens_%282%29.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/14.webp",
+    "observer": "Dick Culbert from Gibsons, B.C., Canada",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_(26497331591).jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Brugmansia_suaveolens_%2826497331591%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/15.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_(Humb._%26_Bonpl._ex_Willd.)_Bercht._%26_J.Presl_(33587011468).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Brugmansia_suaveolens_%28Humb._%26_Bonpl._ex_Willd.%29_Bercht._%26_J.Presl_%2833587011468%29.jpg/960px-Brugmansia_suaveolens_%28Humb._%26_Bonpl._ex_Willd.%29_Bercht._%26_J.Presl_%2833587011468%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/16.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_(Humb._%26_Bonpl._ex_Willd.)_Bercht._%26_J.Presl_(46548147205).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Brugmansia_suaveolens_%28Humb._%26_Bonpl._ex_Willd.%29_Bercht._%26_J.Presl_%2846548147205%29.jpg/960px-Brugmansia_suaveolens_%28Humb._%26_Bonpl._ex_Willd.%29_Bercht._%26_J.Presl_%2846548147205%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/17.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_(Humb._%26_Bonpl._ex_Willd.)_Bercht._%26_J.Presl_(47410459902).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Brugmansia_suaveolens_%28Humb._%26_Bonpl._ex_Willd.%29_Bercht._%26_J.Presl_%2847410459902%29.jpg/960px-Brugmansia_suaveolens_%28Humb._%26_Bonpl._ex_Willd.%29_Bercht._%26_J.Presl_%2847410459902%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/18.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_(Humb._%26_Bonpl._ex_Willd.)_Bercht._%26_J.Presl_(47463560731).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Brugmansia_suaveolens_%28Humb._%26_Bonpl._ex_Willd.%29_Bercht._%26_J.Presl_%2847463560731%29.jpg/960px-Brugmansia_suaveolens_%28Humb._%26_Bonpl._ex_Willd.%29_Bercht._%26_J.Presl_%2847463560731%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/19.webp",
+    "observer": "Daderot",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_-_Val_Rahmeh_-_DSC04395.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Brugmansia_suaveolens_-_Val_Rahmeh_-_DSC04395.JPG/960px-Brugmansia_suaveolens_-_Val_Rahmeh_-_DSC04395.JPG",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/20.webp",
+    "observer": "Daderot",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_-_Val_Rahmeh_-_DSC04396.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Brugmansia_suaveolens_-_Val_Rahmeh_-_DSC04396.JPG/960px-Brugmansia_suaveolens_-_Val_Rahmeh_-_DSC04396.JPG",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/21.webp",
+    "observer": "Aris riyanto",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_-_zhank_puttra_2019.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/18/Brugmansia_suaveolens_-_zhank_puttra_2019.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/22.webp",
+    "observer": "Saga70",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Brugmansia_suaveolens_1.jpg/960px-Brugmansia_suaveolens_1.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/23.webp",
+    "observer": "Meneerke bloem",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_10.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Brugmansia_suaveolens_10.jpg/960px-Brugmansia_suaveolens_10.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/24.webp",
+    "observer": "Photo by David J. Stang",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_10zz.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Brugmansia_suaveolens_10zz.jpg/960px-Brugmansia_suaveolens_10zz.jpg",
+    "stage": "leaves",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/25.webp",
+    "observer": "Meneerke bloem",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_11.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Brugmansia_suaveolens_11.jpg/960px-Brugmansia_suaveolens_11.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/26.webp",
+    "observer": "Photo by David J. Stang",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_11zz.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Brugmansia_suaveolens_11zz.jpg/960px-Brugmansia_suaveolens_11zz.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/27.webp",
+    "observer": "Rob Hille",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_13.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Brugmansia_suaveolens_13.jpg/960px-Brugmansia_suaveolens_13.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/28.webp",
+    "observer": "Rob Hille",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_14.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Brugmansia_suaveolens_14.jpg/960px-Brugmansia_suaveolens_14.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/29.webp",
+    "observer": "Rob Hille",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_15.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Brugmansia_suaveolens_15.jpg/960px-Brugmansia_suaveolens_15.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/30.webp",
+    "observer": "Photo by David J. Stang",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_2zz.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Brugmansia_suaveolens_2zz.jpg/960px-Brugmansia_suaveolens_2zz.jpg",
+    "stage": "leaves",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/31.webp",
+    "observer": "Photo by David J. Stang",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_3zz.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Brugmansia_suaveolens_3zz.jpg/960px-Brugmansia_suaveolens_3zz.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/brugmansia_suaveolens/32.webp",
+    "observer": "Ajtjohnsingh",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens,_AJT_Johnsingh.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Brugmansia_suaveolens%2C_AJT_Johnsingh.jpg/960px-Brugmansia_suaveolens%2C_AJT_Johnsingh.jpg",
+    "stage": "field",
+    "source": "commons"
+   }
+  ],
+  "Nymphaea nouchali": [
+   {
+    "file": "psychoactive/nymphaea_nouchali/00.webp",
+    "observer": "Didier Descouens",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:(MHNT)_Nymphaea_nouchali_var._caerulea_-_Les_Martels,_Giroussens_Tarn.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/%28MHNT%29_Nymphaea_nouchali_var._caerulea_-_Les_Martels%2C_Giroussens_Tarn.jpg/960px-%28MHNT%29_Nymphaea_nouchali_var._caerulea_-_Les_Martels%2C_Giroussens_Tarn.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/01.webp",
+    "observer": "Adityamadhav83",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:(Nymphaea_nouchali)_lotus_flowers_01.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%28Nymphaea_nouchali%29_lotus_flowers_01.jpg/960px-%28Nymphaea_nouchali%29_lotus_flowers_01.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/02.webp",
+    "observer": "Adityamadhav83",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:(Nymphaea_nouchali)_lotus_flowers_02.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/%28Nymphaea_nouchali%29_lotus_flowers_02.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/03.webp",
+    "observer": "Adityamadhav83",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:(Nymphaea_nouchali)_lotus_flowers_03.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/%28Nymphaea_nouchali%29_lotus_flowers_03.jpg/960px-%28Nymphaea_nouchali%29_lotus_flowers_03.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/04.webp",
+    "observer": "Srichakra Pranav",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:(Nymphaea_nouchali)_lotus_flowers_bunch_01.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/%28Nymphaea_nouchali%29_lotus_flowers_bunch_01.jpg/960px-%28Nymphaea_nouchali%29_lotus_flowers_bunch_01.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/05.webp",
+    "observer": "Srichakra Pranav",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:(Nymphaea_nouchali)_lotus_flowers_bunch_02.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%28Nymphaea_nouchali%29_lotus_flowers_bunch_02.jpg/960px-%28Nymphaea_nouchali%29_lotus_flowers_bunch_02.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/06.webp",
+    "observer": "Srichakra Pranav",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:(Nymphaea_nouchali)_lotus_flowers_bunch_03.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/%28Nymphaea_nouchali%29_lotus_flowers_bunch_03.jpg/960px-%28Nymphaea_nouchali%29_lotus_flowers_bunch_03.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/07.webp",
+    "observer": "Carol VanHook",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:-72_100_Blue_Star_Water_Lily_-_Beautiful_and_healthy!_(50386352807).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/-72_100_Blue_Star_Water_Lily_-_Beautiful_and_healthy%21_%2850386352807%29.jpg/960px--72_100_Blue_Star_Water_Lily_-_Beautiful_and_healthy%21_%2850386352807%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/08.webp",
+    "observer": "Peter Bubenik (= user Wolpertinger)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:160604_kew-gardens-waterlily-house_3-640x480.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1d/160604_kew-gardens-waterlily-house_3-640x480.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/09.webp",
+    "observer": "Rl",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2007_nymphaea_colorata.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2007_nymphaea_colorata.jpg/960px-2007_nymphaea_colorata.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/10.webp",
+    "observer": "Rl",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2007_nymphaea_colorata_2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/2007_nymphaea_colorata_2.jpg/960px-2007_nymphaea_colorata_2.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/11.webp",
+    "observer": "Donar Reiskoffer",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:20100620_Plantentuin_Meise_(0069).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/20100620_Plantentuin_Meise_%280069%29.jpg/960px-20100620_Plantentuin_Meise_%280069%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/12.webp",
+    "observer": "cogdogblog",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:2011-365-263_Blazing_Lily_(6167884525).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/2011-365-263_Blazing_Lily_%286167884525%29.jpg/960px-2011-365-263_Blazing_Lily_%286167884525%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/13.webp",
+    "observer": "Dan Lundberg",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:20160125_Sri_Lanka_3853_crop_Dambulla_sRGB_(25145633243).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/20160125_Sri_Lanka_3853_crop_Dambulla_sRGB_%2825145633243%29.jpg/960px-20160125_Sri_Lanka_3853_crop_Dambulla_sRGB_%2825145633243%29.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/14.webp",
+    "observer": "Rameshng at Malayalam Wikipedia",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:8-%E0%B4%AE%E0%B4%A8%E0%B5%81%E0%B4%B7%E0%B5%8D%E0%B4%AF%E0%B4%A8%E0%B4%BF%E0%B5%BC%E0%B4%AE%E0%B5%8D%E0%B4%AE%E0%B4%BF%E0%B4%A4_%E0%B4%9A%E0%B5%86%E0%B4%B1%E0%B4%BF%E0%B4%AF_%E0%B4%86%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B5%BD%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%82_%E0%B4%A4%E0%B4%9F%E0%B4%BE%E0%B4%95%E0%B4%82.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/8-%E0%B4%AE%E0%B4%A8%E0%B5%81%E0%B4%B7%E0%B5%8D%E0%B4%AF%E0%B4%A8%E0%B4%BF%E0%B5%BC%E0%B4%AE%E0%B5%8D%E0%B4%AE%E0%B4%BF%E0%B4%A4_%E0%B4%9A%E0%B5%86%E0%B4%B1%E0%B4%BF%E0%B4%AF_%E0%B4%86%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B5%BD%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%82_%E0%B4%A4%E0%B4%9F%E0%B4%BE%E0%B4%95%E0%B4%82.jpg/960px-8-%E0%B4%AE%E0%B4%A8%E0%B5%81%E0%B4%B7%E0%B5%8D%E0%B4%AF%E0%B4%A8%E0%B4%BF%E0%B5%BC%E0%B4%AE%E0%B5%8D%E0%B4%AE%E0%B4%BF%E0%B4%A4_%E0%B4%9A%E0%B5%86%E0%B4%B1%E0%B4%BF%E0%B4%AF_%E0%B4%86%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B5%BD%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%82_%E0%B4%A4%E0%B4%9F%E0%B4%BE%E0%B4%95%E0%B4%82.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/15.webp",
+    "observer": "Thanhdien8421",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:A_nymphaea_capensis_in_Viet_Nam.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/A_nymphaea_capensis_in_Viet_Nam.jpg/960px-A_nymphaea_capensis_in_Viet_Nam.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/16.webp",
+    "observer": "Thanhdien8421",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:A_nymphaea_capensis_in_Vietnam.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/A_nymphaea_capensis_in_Vietnam.jpg/960px-A_nymphaea_capensis_in_Vietnam.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/17.webp",
+    "observer": "Ranjithsiji",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:A_pool_with_water_lilly_leaves.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/A_pool_with_water_lilly_leaves.JPG/960px-A_pool_with_water_lilly_leaves.JPG",
+    "stage": "leaves",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/18.webp",
+    "observer": "Subhrajyoti07",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:A_single_blue_water_lily_in_bloom.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/A_single_blue_water_lily_in_bloom.jpg/960px-A_single_blue_water_lily_in_bloom.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/19.webp",
+    "observer": "UWIMPUHWE Va",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Amarebe.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Amarebe.jpg/960px-Amarebe.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/20.webp",
+    "observer": "Rameshng at Malayalam Wikipedia",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ampal.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ampal.jpg/960px-Ampal.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/21.webp",
+    "observer": "Photograph by Mike Peel (www.mikepeel.net).",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2020_404.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/At_Tenerife_2020_404.jpg/960px-At_Tenerife_2020_404.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/22.webp",
+    "observer": "Photograph by Mike Peel (www.mikepeel.net).",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2020_405.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/At_Tenerife_2020_405.jpg/960px-At_Tenerife_2020_405.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/23.webp",
+    "observer": "Photograph by Mike Peel (www.mikepeel.net).",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2020_406.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/At_Tenerife_2020_406.jpg/960px-At_Tenerife_2020_406.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/24.webp",
+    "observer": "Bastenbas",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Balata_28.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Balata_28.JPG/960px-Balata_28.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/25.webp",
+    "observer": "Bastenbas",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Balata_29.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Balata_29.JPG/960px-Balata_29.JPG",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/26.webp",
+    "observer": "Bastenbas",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Balata_61.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Balata_61.JPG/960px-Balata_61.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/27.webp",
+    "observer": "Bastenbas",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Balata_64.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Balata_64.JPG/960px-Balata_64.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/28.webp",
+    "observer": "Deshan Herath",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Beautiful_waterlily.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Beautiful_waterlily.jpg/960px-Beautiful_waterlily.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/29.webp",
+    "observer": "Rahul Pariharacodu",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Beauty_of_Blue_Water_Lily_(Water_Lily).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Beauty_of_Blue_Water_Lily_%28Water_Lily%29.jpg/960px-Beauty_of_Blue_Water_Lily_%28Water_Lily%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/30.webp",
+    "observer": "Bernard DUPONT from FRANCE",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Bee_on_Day_Waterlily_(Nymphaea_nouchali)_(52793467605).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Bee_on_Day_Waterlily_%28Nymphaea_nouchali%29_%2852793467605%29.jpg/960px-Bee_on_Day_Waterlily_%28Nymphaea_nouchali%29_%2852793467605%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/31.webp",
+    "observer": "Benutzer:Callipides",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Blaue_Kapseerose_(Nymphaea_capensis).JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Blaue_Kapseerose_%28Nymphaea_capensis%29.JPG/960px-Blaue_Kapseerose_%28Nymphaea_capensis%29.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/32.webp",
+    "observer": "Maja Dumat from Deutschland (Germany)",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Blaue_Seerose_(Nymphaea_capensis)_(12862292394).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Blaue_Seerose_%28Nymphaea_capensis%29_%2812862292394%29.jpg/960px-Blaue_Seerose_%28Nymphaea_capensis%29_%2812862292394%29.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/33.webp",
+    "observer": "VIJAYA PERUMALLA",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bloomed_purple_lotus.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/Bloomed_purple_lotus.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/34.webp",
+    "observer": "Björn S...",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue_Lotus_-_Nymphaea_caerulea_(27366932587).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Blue_Lotus_-_Nymphaea_caerulea_%2827366932587%29.jpg/960px-Blue_Lotus_-_Nymphaea_caerulea_%2827366932587%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/nymphaea_nouchali/35.webp",
+    "observer": "Abdulmominbd",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue-Lotus.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Blue-Lotus.jpg/960px-Blue-Lotus.jpg",
+    "stage": "field",
+    "source": "commons"
+   }
+  ],
+  "Entada rheedei": [
+   {
+    "file": "psychoactive/entada_rheedei/00.webp",
+    "observer": "পাপৰি বৰা",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:African_dream_herb.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/African_dream_herb.jpg/960px-African_dream_herb.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/01.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:African_dream_herb_(5553085013).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/African_dream_herb_%285553085013%29.jpg/960px-African_dream_herb_%285553085013%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/02.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Barabi_(in_Hindi)_(2253120672).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Barabi_%28in_Hindi%29_%282253120672%29.jpg/960px-Barabi_%28in_Hindi%29_%282253120672%29.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/03.webp",
+    "observer": "Ranjithsiji",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Chinnar_Wildlife_Sanctuary_DSC_5671.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Chinnar_Wildlife_Sanctuary_DSC_5671.jpg/960px-Chinnar_Wildlife_Sanctuary_DSC_5671.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/04.webp",
+    "observer": "Yercaud-elango",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_pursaetha-1-mundanthurai-tirunelveli-India.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Entada_pursaetha-1-mundanthurai-tirunelveli-India.jpg/960px-Entada_pursaetha-1-mundanthurai-tirunelveli-India.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/05.webp",
+    "observer": "Yercaud-elango",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_pursaetha-2-mundanthurai-tirunelveli-India.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Entada_pursaetha-2-mundanthurai-tirunelveli-India.jpg/960px-Entada_pursaetha-2-mundanthurai-tirunelveli-India.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/06.webp",
+    "observer": "Yercaud-elango",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_pursaetha-3-mundanthurai-tirunelveli-India.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Entada_pursaetha-3-mundanthurai-tirunelveli-India.jpg/960px-Entada_pursaetha-3-mundanthurai-tirunelveli-India.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/07.webp",
+    "observer": "Renjusplace",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei,_Sea_Bean,_African_Dream_Herb,_Kakavalli.jpeg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Entada_rheedei%2C_Sea_Bean%2C_African_Dream_Herb%2C_Kakavalli.jpeg/960px-Entada_rheedei%2C_Sea_Bean%2C_African_Dream_Herb%2C_Kakavalli.jpeg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/08.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(11274423625).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Entada_rheedei_%2811274423625%29.jpg/960px-Entada_rheedei_%2811274423625%29.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/09.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(11274467364).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Entada_rheedei_%2811274467364%29.jpg/960px-Entada_rheedei_%2811274467364%29.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/10.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(11274485523).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Entada_rheedei_%2811274485523%29.jpg/960px-Entada_rheedei_%2811274485523%29.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/11.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(11274492366).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Entada_rheedei_%2811274492366%29.jpg/960px-Entada_rheedei_%2811274492366%29.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/12.webp",
+    "observer": "LiCheng Shih",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(37114079106).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Entada_rheedei_%2837114079106%29.jpg/960px-Entada_rheedei_%2837114079106%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/13.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(5553079955).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Entada_rheedei_%285553079955%29.jpg/960px-Entada_rheedei_%285553079955%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/14.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(8364274245).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Entada_rheedei_%288364274245%29.jpg/960px-Entada_rheedei_%288364274245%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/15.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(8365339996).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Entada_rheedei_%288365339996%29.jpg/960px-Entada_rheedei_%288365339996%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/16.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(8502445951).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Entada_rheedei_%288502445951%29.jpg/960px-Entada_rheedei_%288502445951%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/17.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(8630005057).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Entada_rheedei_%288630005057%29.jpg/960px-Entada_rheedei_%288630005057%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/18.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(8630007601).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Entada_rheedei_%288630007601%29.jpg/960px-Entada_rheedei_%288630007601%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/19.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(8631112160).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Entada_rheedei_%288631112160%29.jpg/960px-Entada_rheedei_%288631112160%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/20.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(8631114800).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Entada_rheedei_%288631114800%29.jpg/960px-Entada_rheedei_%288631114800%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/21.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_(8631116394).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Entada_rheedei_%288631116394%29.jpg/960px-Entada_rheedei_%288631116394%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/22.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(49099592371).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Entada_rheedei_Spreng._%2849099592371%29.jpg/960px-Entada_rheedei_Spreng._%2849099592371%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/23.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(49099786327).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Entada_rheedei_Spreng._%2849099786327%29.jpg/960px-Entada_rheedei_Spreng._%2849099786327%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/24.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52545979357).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Entada_rheedei_Spreng._%2852545979357%29.jpg/960px-Entada_rheedei_Spreng._%2852545979357%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/25.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52546738234).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Entada_rheedei_Spreng._%2852546738234%29.jpg/960px-Entada_rheedei_Spreng._%2852546738234%29.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/26.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52546738339).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Entada_rheedei_Spreng._%2852546738339%29.jpg/960px-Entada_rheedei_Spreng._%2852546738339%29.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/27.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52546738429).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Entada_rheedei_Spreng._%2852546738429%29.jpg/960px-Entada_rheedei_Spreng._%2852546738429%29.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/28.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52546990203).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Entada_rheedei_Spreng._%2852546990203%29.jpg/960px-Entada_rheedei_Spreng._%2852546990203%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/29.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52956979737).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Entada_rheedei_Spreng._%2852956979737%29.jpg/960px-Entada_rheedei_Spreng._%2852956979737%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/30.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52957574771).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Entada_rheedei_Spreng._%2852957574771%29.jpg/960px-Entada_rheedei_Spreng._%2852957574771%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/31.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52957959590).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Entada_rheedei_Spreng._%2852957959590%29.jpg/960px-Entada_rheedei_Spreng._%2852957959590%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/32.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52957959600).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Entada_rheedei_Spreng._%2852957959600%29.jpg/960px-Entada_rheedei_Spreng._%2852957959600%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/33.webp",
+    "observer": "Dinesh Valke from Thane, India",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_Spreng._(52958033318).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Entada_rheedei_Spreng._%2852958033318%29.jpg/960px-Entada_rheedei_Spreng._%2852958033318%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/34.webp",
+    "observer": "J.M.Garg",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedei_or_E_scandens_(Garambi_or_African_Dream_Herb)_in_Talakona_forest,_AP_W_IMG_8280.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Entada_rheedei_or_E_scandens_%28Garambi_or_African_Dream_Herb%29_in_Talakona_forest%2C_AP_W_IMG_8280.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/entada_rheedei/35.webp",
+    "observer": "Dick Culbert from Gibsons, B.C., Canada",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Entada_rheedii_(14495738721).jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Entada_rheedii_%2814495738721%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   }
+  ],
+  "Ipomoea asarifolia": [
+   {
+    "file": "psychoactive/ipomoea_asarifolia/00.webp",
+    "observer": "Photographe de Moha",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Fleurs_sauvage.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Fleurs_sauvage.jpg/960px-Fleurs_sauvage.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/01.webp",
+    "observer": "Letícia Gondim Lambert Moreira",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_asarifolia.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ipomoea_asarifolia.jpg/960px-Ipomoea_asarifolia.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/02.webp",
+    "observer": "Alex Popovkin, Bahia, Brazil from Brazil",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin,_Bahia,_Brazil.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil.jpg/960px-Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/03.webp",
+    "observer": "Alex Popovkin, Bahia, Brazil from Brazil",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin,_Bahia,_Brazil_(1).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil_%281%29.jpg/960px-Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil_%281%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/04.webp",
+    "observer": "Alex Popovkin, Bahia, Brazil from Brazil",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin,_Bahia,_Brazil_(2).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil_%282%29.jpg/960px-Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil_%282%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/05.webp",
+    "observer": "Alex Popovkin, Bahia, Brazil from Brazil",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin,_Bahia,_Brazil_(3).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil_%283%29.jpg/960px-Ipomoea_asarifolia_Roem._%5E_Schult._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil_%283%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/06.webp",
+    "observer": "LBM1948",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Jericoacoara_(2007)_13.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Jericoacoara_%282007%29_13.jpg/960px-Jericoacoara_%282007%29_13.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/07.webp",
+    "observer": "SarKaLay စာကလေး",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Morning_Glory_Leaf.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Morning_Glory_Leaf.jpg/960px-Morning_Glory_Leaf.jpg",
+    "stage": "leaves",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/08.webp",
+    "observer": "Rapper Ouriço",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Salsa-brava.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Salsa-brava.jpg/960px-Salsa-brava.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/09.webp",
+    "observer": "SarKaLay စာကလေး",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_Spinach_Chinese_Watercress_Morning_Glory_Kang_Kong.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Water_Spinach_Chinese_Watercress_Morning_Glory_Kang_Kong.jpg/960px-Water_Spinach_Chinese_Watercress_Morning_Glory_Kang_Kong.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/10.webp",
+    "observer": "Karim Haddad",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/242838253",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/242838253/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/11.webp",
+    "observer": "Karim Haddad",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/242838299",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/242838299/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/12.webp",
+    "observer": "Karim Haddad",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/242838351",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/242838351/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/13.webp",
+    "observer": "Helio Lourencini",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/100283550",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/100283550/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/14.webp",
+    "observer": "Helio Lourencini",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/100283607",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/100283607/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/15.webp",
+    "observer": "Helio Lourencini",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/100283573",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/100283573/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/16.webp",
+    "observer": "AJ Beavan",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/451980688",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/451980688/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/17.webp",
+    "observer": "Tom Heijnen",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/455692150",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/455692150/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/18.webp",
+    "observer": "Helio Lourencini",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/98696025",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/98696025/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/19.webp",
+    "observer": "Martin Vallejos",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/322835834",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/322835834/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/20.webp",
+    "observer": "Carlos Henrique",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/670876950",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/670876950/large.jpg",
+    "stage": "habitat",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/21.webp",
+    "observer": "Carlos Henrique",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/670876984",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/670876984/large.jpg",
+    "stage": "habitat",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/22.webp",
+    "observer": "Juan Carlos Pérez Magaña",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/19374052",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/19374052/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/23.webp",
+    "observer": "Juan Carlos Pérez Magaña",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/19374049",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/19374049/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/24.webp",
+    "observer": "Juan Carlos Pérez Magaña",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/19374060",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/19374060/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/25.webp",
+    "observer": "Marcello Mastroianni Albuquerque Araújo",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/749160509",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/749160509/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/26.webp",
+    "observer": "Marcello Mastroianni Albuquerque Araújo",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/749160571",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/749160571/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/27.webp",
+    "observer": "Marcello Mastroianni Albuquerque Araújo",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/749160634",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/749160634/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/28.webp",
+    "observer": "Breno Figueiredo",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/141417583",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/141417583/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/29.webp",
+    "observer": "Carlos Henrique",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/606120637",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/606120637/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/30.webp",
+    "observer": "Breno Figueiredo",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/302389593",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/302389593/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/31.webp",
+    "observer": "Breno Figueiredo",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/302389628",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/302389628/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/32.webp",
+    "observer": "Daniel Z",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/753575863",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/753575863/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/33.webp",
+    "observer": "Antonio W. Salas",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/294467872",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/294467872/large.jpeg",
+    "stage": "habitat",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/ipomoea_asarifolia/34.webp",
+    "observer": "Antonio W. Salas",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/294467845",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/294467845/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   }
+  ],
+  "Stictocardia tiliifolia": [
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/00.webp",
+    "observer": "Mrs. Frances Sinclair",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Indigenous_Flowers_of_the_Hawaiian_Islands,_Plate_14.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Indigenous_Flowers_of_the_Hawaiian_Islands%2C_Plate_14.jpg/960px-Indigenous_Flowers_of_the_Hawaiian_Islands%2C_Plate_14.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/01.webp",
+    "observer": "X J from Kailua, HI, USA",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Stictocardia_tiliifolia.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Stictocardia_tiliifolia.jpg/960px-Stictocardia_tiliifolia.jpg",
+    "stage": "leaves",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/02.webp",
+    "observer": "X J from Kailua, HI, USA",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Stictocardia_tiliifolia_(1).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Stictocardia_tiliifolia_%281%29.jpg/960px-Stictocardia_tiliifolia_%281%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/03.webp",
+    "observer": "X J from Kailua, HI, USA",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Stictocardia_tiliifolia_(2).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Stictocardia_tiliifolia_%282%29.jpg/960px-Stictocardia_tiliifolia_%282%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/04.webp",
+    "observer": "Flickr user 17457752@N00",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Stictocardia_tiliifolia_(3).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Stictocardia_tiliifolia_%283%29.jpg/960px-Stictocardia_tiliifolia_%283%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/05.webp",
+    "observer": "Flickr user 17457752@N00",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Stictocardia_tiliifolia_(4).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Stictocardia_tiliifolia_%284%29.jpg/960px-Stictocardia_tiliifolia_%284%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/06.webp",
+    "observer": "Flickr user 17457752@N00",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Stictocardia_tiliifolia_(5).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Stictocardia_tiliifolia_%285%29.jpg/960px-Stictocardia_tiliifolia_%285%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/07.webp",
+    "observer": "Flickr user 17457752@N00",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Stictocardia_tiliifolia_(6).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Stictocardia_tiliifolia_%286%29.jpg/960px-Stictocardia_tiliifolia_%286%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/08.webp",
+    "observer": "謝麗霦",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/249712213",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/249712213/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/09.webp",
+    "observer": "謝麗霦",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/249712225",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/249712225/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/10.webp",
+    "observer": "葉子",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/30423306",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/30423306/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/11.webp",
+    "observer": "葉子",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/30423349",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/30423349/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/12.webp",
+    "observer": "葉子",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/30423351",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/30423351/large.jpeg",
+    "stage": "fruit",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/13.webp",
+    "observer": "John G. Phillips",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/37748254",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/37748254/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/14.webp",
+    "observer": "John G. Phillips",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/37748180",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/37748180/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/15.webp",
+    "observer": "John G. Phillips",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/37748247",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/37748247/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/16.webp",
+    "observer": "葉子",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/27864383",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/27864383/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/17.webp",
+    "observer": "葉子",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/27864429",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/27864429/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/18.webp",
+    "observer": "Joey Bom",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/103927854",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/103927854/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/19.webp",
+    "observer": "Skjold Søndergaard",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/176899339",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/176899339/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/20.webp",
+    "observer": "Skjold Søndergaard",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/176899313",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/176899313/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/21.webp",
+    "observer": "Skjold Søndergaard",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/176899548",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/176899548/large.jpg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/22.webp",
+    "observer": "趙珮珽",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/106637697",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/106637697/large.jpeg",
+    "stage": "fruit",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/23.webp",
+    "observer": "趙珮珽",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/106637702",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/106637702/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/24.webp",
+    "observer": "趙珮珽",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/106637710",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/106637710/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/25.webp",
+    "observer": "林正文",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/401697023",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/401697023/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/26.webp",
+    "observer": "Ingvild Riska",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/450929896",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/450929896/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/27.webp",
+    "observer": "Ingvild Riska",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/450929930",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/450929930/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/28.webp",
+    "observer": "Jacy Chen",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/104576236",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/104576236/large.jpeg",
+    "stage": "fruit",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/29.webp",
+    "observer": "Jacy Chen",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/104576218",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/104576218/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/30.webp",
+    "observer": "Jacy Chen",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/104576227",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/104576227/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/31.webp",
+    "observer": "Tim Park",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/1220974",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/1220974/large.",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/32.webp",
+    "observer": "Tim Park",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/1220973",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/1220973/large.",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/33.webp",
+    "observer": "Zihao Wang",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/349411471",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/349411471/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/34.webp",
+    "observer": "Zihao Wang",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/349411468",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/349411468/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/stictocardia_tiliifolia/35.webp",
+    "observer": "Zihao Wang",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/349411472",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/349411472/large.jpeg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   }
+  ],
+  "Ipomoea tricolor": [
+   {
+    "file": "psychoactive/ipomoea_tricolor/00.webp",
+    "observer": "Dwight Sipler from Stow, MA, USA",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:25ft_morning_glory_tower.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/25ft_morning_glory_tower.jpg/960px-25ft_morning_glory_tower.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/01.webp",
+    "observer": "Dave Proffer",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Africa0703-0253a_-_Flickr_-_Dave_Proffer.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Africa0703-0253a_-_Flickr_-_Dave_Proffer.jpg/960px-Africa0703-0253a_-_Flickr_-_Dave_Proffer.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/02.webp",
+    "observer": "Dave Proffer",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Africa0703-0254a_-_Flickr_-_Dave_Proffer.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Africa0703-0254a_-_Flickr_-_Dave_Proffer.jpg/960px-Africa0703-0254a_-_Flickr_-_Dave_Proffer.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/03.webp",
+    "observer": "Dave Proffer",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Africa0703-0256a_-_Flickr_-_Dave_Proffer.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Africa0703-0256a_-_Flickr_-_Dave_Proffer.jpg/960px-Africa0703-0256a_-_Flickr_-_Dave_Proffer.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/04.webp",
+    "observer": "giggel",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Blaue_Trichterwinde_-_panoramio_(1).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Blaue_Trichterwinde_-_panoramio_%281%29.jpg/960px-Blaue_Trichterwinde_-_panoramio_%281%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/05.webp",
+    "observer": "Yamakiri",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue_Morning_Glory_2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Blue_Morning_Glory_2.jpg/960px-Blue_Morning_Glory_2.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/06.webp",
+    "observer": "A.Savin",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Botanischer_Garten_Berlin-Dahlem_10-2014_photo23_Ipomoea_tricolor.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Botanischer_Garten_Berlin-Dahlem_10-2014_photo23_Ipomoea_tricolor.jpg/960px-Botanischer_Garten_Berlin-Dahlem_10-2014_photo23_Ipomoea_tricolor.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/07.webp",
+    "observer": "Vladimer Shioshvili",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Convolvulaceae,_Telavi_Georgia.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Convolvulaceae%2C_Telavi_Georgia.jpg/960px-Convolvulaceae%2C_Telavi_Georgia.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/08.webp",
+    "observer": "Sander van der Wel from Netherlands",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Deep!!_(4984348446).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Deep%21%21_%284984348446%29.jpg/960px-Deep%21%21_%284984348446%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/09.webp",
+    "observer": "FlowerPowerH2020",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Figure_7_Morning_glory_(Ipomoea_tricolor)_whit_different_stages_of_flower_development,_buds_have_pink_colour_when_matured_flower_are_blue.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/13/Figure_7_Morning_glory_%28Ipomoea_tricolor%29_whit_different_stages_of_flower_development%2C_buds_have_pink_colour_when_matured_flower_are_blue.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/10.webp",
+    "observer": "adzq",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Fiskars096.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Fiskars096.jpg/960px-Fiskars096.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/11.webp",
+    "observer": "Salcedo95",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Flor_de_enredadera_en_Jalpa.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Flor_de_enredadera_en_Jalpa.JPG/960px-Flor_de_enredadera_en_Jalpa.JPG",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/12.webp",
+    "observer": "YdelaT",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flor_de_ipomea.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Flor_de_ipomea.jpg/960px-Flor_de_ipomea.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/13.webp",
+    "observer": "Salcedo95",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Flor_de_la_enredadera_en_Jalpa.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Flor_de_la_enredadera_en_Jalpa.JPG/960px-Flor_de_la_enredadera_en_Jalpa.JPG",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/14.webp",
+    "observer": "Lglm 1990",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:I.Tricolor.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f6/I.Tricolor.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/15.webp",
+    "observer": "Taw",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomea_2003_08_12_photo_1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ipomea_2003_08_12_photo_1.jpg/960px-Ipomea_2003_08_12_photo_1.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/16.webp",
+    "observer": "Taw",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomea_2003_08_12_photo_2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Ipomea_2003_08_12_photo_2.jpg/960px-Ipomea_2003_08_12_photo_2.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/17.webp",
+    "observer": "Dinkum",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomea_leaves.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ipomea_leaves.JPG/960px-Ipomea_leaves.JPG",
+    "stage": "leaves",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/18.webp",
+    "observer": "Dinkum",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomea_tricolor.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Ipomea_tricolor.jpg/960px-Ipomea_tricolor.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/19.webp",
+    "observer": "YdelaT",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomeas.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Ipomeas.jpg/960px-Ipomeas.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/20.webp",
+    "observer": "Hugues CREPIN",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomee_tricolor.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Ipomee_tricolor.JPG/960px-Ipomee_tricolor.JPG",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/21.webp",
+    "observer": "Ave Maria Mõistlik",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%26_blue_sky._IMG_20200913_111318.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Ipomoea_tricolor_%26_blue_sky._IMG_20200913_111318.jpg/960px-Ipomoea_tricolor_%26_blue_sky._IMG_20200913_111318.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/22.webp",
+    "observer": "James Steakley",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%27Heavenly_Blue%27.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Ipomoea_tricolor_%27Heavenly_Blue%27.jpg/960px-Ipomoea_tricolor_%27Heavenly_Blue%27.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/23.webp",
+    "observer": "Steffen Bauer SaatPilot",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%27Heavenly_Blue%27_(morning_glory),_blue_flowers_on_the_vine_(SaatPilot).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Ipomoea_tricolor_%27Heavenly_Blue%27_%28morning_glory%29%2C_blue_flowers_on_the_vine_%28SaatPilot%29.jpg/960px-Ipomoea_tricolor_%27Heavenly_Blue%27_%28morning_glory%29%2C_blue_flowers_on_the_vine_%28SaatPilot%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/24.webp",
+    "observer": "Steffen Bauer SaatPilot",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%27Heavenly_Blue%27_(morning_glory),_flowering_vine_in_the_garden_(SaatPilot).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Ipomoea_tricolor_%27Heavenly_Blue%27_%28morning_glory%29%2C_flowering_vine_in_the_garden_%28SaatPilot%29.jpg/960px-Ipomoea_tricolor_%27Heavenly_Blue%27_%28morning_glory%29%2C_flowering_vine_in_the_garden_%28SaatPilot%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/25.webp",
+    "observer": "Steffen Bauer SaatPilot",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%27Heavenly_Blue%27_(morning_glory),_seeds_(SaatPilot).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ipomoea_tricolor_%27Heavenly_Blue%27_%28morning_glory%29%2C_seeds_%28SaatPilot%29.jpg/960px-Ipomoea_tricolor_%27Heavenly_Blue%27_%28morning_glory%29%2C_seeds_%28SaatPilot%29.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/26.webp",
+    "observer": "Steffen Bauer SaatPilot",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%27Pearly_Gates%27_(morning_glory),_close-up_of_the_white_flowers_(SaatPilot).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Ipomoea_tricolor_%27Pearly_Gates%27_%28morning_glory%29%2C_close-up_of_the_white_flowers_%28SaatPilot%29.jpg/960px-Ipomoea_tricolor_%27Pearly_Gates%27_%28morning_glory%29%2C_close-up_of_the_white_flowers_%28SaatPilot%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/27.webp",
+    "observer": "Steffen Bauer SaatPilot",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%27Pearly_Gates%27_(morning_glory),_flowering_vine_(SaatPilot).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Ipomoea_tricolor_%27Pearly_Gates%27_%28morning_glory%29%2C_flowering_vine_%28SaatPilot%29.jpg/960px-Ipomoea_tricolor_%27Pearly_Gates%27_%28morning_glory%29%2C_flowering_vine_%28SaatPilot%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/28.webp",
+    "observer": "Steffen Bauer SaatPilot",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%27Pearly_Gates%27_(morning_glory),_vine_on_an_obelisk_support_(SaatPilot).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Ipomoea_tricolor_%27Pearly_Gates%27_%28morning_glory%29%2C_vine_on_an_obelisk_support_%28SaatPilot%29.jpg/960px-Ipomoea_tricolor_%27Pearly_Gates%27_%28morning_glory%29%2C_vine_on_an_obelisk_support_%28SaatPilot%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/29.webp",
+    "observer": "Steffen Bauer SaatPilot",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_%27Pearly_Gates%27_(morning_glory),_white_flowers_(SaatPilot).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ipomoea_tricolor_%27Pearly_Gates%27_%28morning_glory%29%2C_white_flowers_%28SaatPilot%29.jpg/960px-Ipomoea_tricolor_%27Pearly_Gates%27_%28morning_glory%29%2C_white_flowers_%28SaatPilot%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/30.webp",
+    "observer": "Jamain",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_J1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Ipomoea_tricolor_J1.jpg/960px-Ipomoea_tricolor_J1.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/31.webp",
+    "observer": "Cephas",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_JRVdH_01.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Ipomoea_tricolor_JRVdH_01.jpg/960px-Ipomoea_tricolor_JRVdH_01.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/32.webp",
+    "observer": "Cephas",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_JRVdH_02.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Ipomoea_tricolor_JRVdH_02.jpg/960px-Ipomoea_tricolor_JRVdH_02.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/33.webp",
+    "observer": "Invalidsyntax at English Wikipedia",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor_flower.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Ipomoea_tricolor_flower.JPG/960px-Ipomoea_tricolor_flower.JPG",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/34.webp",
+    "observer": "Dick Culbert from Gibsons, B.C., Canada",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor,_known_as_Quebra_Platos._(10751741566).jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Ipomoea_tricolor%2C_known_as_Quebra_Platos._%2810751741566%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/ipomoea_tricolor/35.webp",
+    "observer": "Dick Culbert from Gibsons, B.C., Canada",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor,_known_as_Quebra_Platos_(10751742836).jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/86/Ipomoea_tricolor%2C_known_as_Quebra_Platos_%2810751742836%29.jpg",
+    "stage": "flower",
+    "source": "commons"
+   }
+  ],
+  "Cannabis sativa": [
+   {
+    "file": "psychoactive/cannabis_sativa/00.webp",
+    "observer": "Humoyun Mehridinov",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:%22Cannabis_sativa%22_Plant.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/%22Cannabis_sativa%22_Plant.jpg/960px-%22Cannabis_sativa%22_Plant.jpg",
+    "stage": "leaves",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/01.webp",
+    "observer": "Jedesto",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Afghan_Auto_S%C3%A4mling.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Afghan_Auto_S%C3%A4mling.jpg/960px-Afghan_Auto_S%C3%A4mling.jpg",
+    "stage": "seedling",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/02.webp",
+    "observer": "Fransvanswieten",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Afghan_Cannabis.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Afghan_Cannabis.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/03.webp",
+    "observer": "Zbyszek",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Konopie_siewne_2318_6539.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Atlas_roslin_pl_Konopie_siewne_2318_6539.jpg/960px-Atlas_roslin_pl_Konopie_siewne_2318_6539.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/04.webp",
+    "observer": "Zbyszek",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Konopie_siewne_2319_6539.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Atlas_roslin_pl_Konopie_siewne_2319_6539.jpg/960px-Atlas_roslin_pl_Konopie_siewne_2319_6539.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/05.webp",
+    "observer": "Zbyszek",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Konopie_siewne_2320_6539.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Atlas_roslin_pl_Konopie_siewne_2320_6539.jpg/960px-Atlas_roslin_pl_Konopie_siewne_2320_6539.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/06.webp",
+    "observer": "Zbyszek",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Konopie_siewne_2321_6539.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Atlas_roslin_pl_Konopie_siewne_2321_6539.jpg/960px-Atlas_roslin_pl_Konopie_siewne_2321_6539.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/07.webp",
+    "observer": "Waldemar Zeja",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Konopie_siewne_7345_6539.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Atlas_roslin_pl_Konopie_siewne_7345_6539.jpg/960px-Atlas_roslin_pl_Konopie_siewne_7345_6539.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/08.webp",
+    "observer": "Plantlady223",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Axillary-buds.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Axillary-buds.jpg/960px-Axillary-buds.jpg",
+    "stage": "stem",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/09.webp",
+    "observer": "Avriette",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:C_sativa_seedling.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/C_sativa_seedling.jpg/960px-C_sativa_seedling.jpg",
+    "stage": "seedling",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/10.webp",
+    "observer": "Bogdan",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Cannabis_01_bgiu.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cannabis_01_bgiu.jpg/960px-Cannabis_01_bgiu.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/11.webp",
+    "observer": "Grower",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cannabis_Baby.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Cannabis_Baby.jpg/960px-Cannabis_Baby.jpg",
+    "stage": "seedling",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/12.webp",
+    "observer": "Silu",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Cannabis_Indica.JPG",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cannabis_Indica.JPG/960px-Cannabis_Indica.JPG",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/13.webp",
+    "observer": "Ryan Donnelly",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/37853509",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/37853509/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/14.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/46746717",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/46746717/large.jpeg",
+    "stage": "stem",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/15.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/46746727",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/46746727/large.jpeg",
+    "stage": "stem",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/16.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/46746742",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/46746742/large.jpeg",
+    "stage": "stem",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/17.webp",
+    "observer": "Sarah Holmes",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/83313008",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/83313008/large.jpg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/18.webp",
+    "observer": "Matt Berger",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/148671703",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/148671703/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/19.webp",
+    "observer": "Matt Berger",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/148671694",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/148671694/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/20.webp",
+    "observer": "Matt Berger",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/148671717",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/148671717/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/21.webp",
+    "observer": "Mark G",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/402969355",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/402969355/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/22.webp",
+    "observer": "Mark G",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/402969487",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/402969487/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/23.webp",
+    "observer": "Mark G",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/402969656",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/402969656/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/24.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/46458651",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/46458651/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/25.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/46458664",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/46458664/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/26.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/46458676",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/46458676/large.jpeg",
+    "stage": "flower",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/cannabis_sativa/27.webp",
+    "observer": "coenobita",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/605756591",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605756591/large.jpg",
+    "stage": "leaves",
+    "source": "inaturalist"
+   }
+  ],
+  "Gymnopilus dilepis": [
+   {
+    "file": "psychoactive/gymnopilus_dilepis/00.webp",
+    "observer": "Bob (ericos_bob) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2015-06-20_Gymnopilus_dilepis_(Berk._%26_Broome)_Singer_550300.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/2015-06-20_Gymnopilus_dilepis_%28Berk._%26_Broome%29_Singer_550300.jpg/960px-2015-06-20_Gymnopilus_dilepis_%28Berk._%26_Broome%29_Singer_550300.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/01.webp",
+    "observer": "Bob (ericos_bob) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2015-06-20_Gymnopilus_dilepis_(Berk._%26_Broome)_Singer_550301.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/2015-06-20_Gymnopilus_dilepis_%28Berk._%26_Broome%29_Singer_550301.jpg/960px-2015-06-20_Gymnopilus_dilepis_%28Berk._%26_Broome%29_Singer_550301.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/02.webp",
+    "observer": "Lord Mayonnaise (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Gymnopilus_dilepis_(Berk._%26_Broome)_Singer_89716.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Gymnopilus_dilepis_%28Berk._%26_Broome%29_Singer_89716.jpg/960px-Gymnopilus_dilepis_%28Berk._%26_Broome%29_Singer_89716.jpg",
+    "stage": "cap",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/03.webp",
+    "observer": "Lord Mayonnaise (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Gymnopilus_dilepis_89712.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Gymnopilus_dilepis_89712.jpg/960px-Gymnopilus_dilepis_89712.jpg",
+    "stage": "cap",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/04.webp",
+    "observer": "Sam Speight",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/559037752",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/559037752/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/05.webp",
+    "observer": "Sam Speight",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/559037793",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/559037793/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/06.webp",
+    "observer": "Virn Stothers",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/548134272",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/548134272/large.jpg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/07.webp",
+    "observer": "Virn Stothers",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/548134306",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/548134306/large.jpg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/08.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/552089206",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/552089206/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/09.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/552089225",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/552089225/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/10.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/552089254",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/552089254/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/11.webp",
+    "observer": "Sarah Crowder",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/545847926",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/545847926/large.jpg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/12.webp",
+    "observer": "Sarah Crowder",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/545863929",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/545863929/large.jpg",
+    "stage": "stem",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/13.webp",
+    "observer": "Kurt Miller",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/259000661",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/259000661/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/14.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/475754478",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/475754478/large.jpg",
+    "stage": "cap",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/15.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/284002159",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/284002159/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/16.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/284001808",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/284001808/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/17.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/284002681",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/284002681/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/18.webp",
+    "observer": "laiet17",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/614003178",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/614003178/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/19.webp",
+    "observer": "sharoncooper",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/303157654",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/303157654/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/20.webp",
+    "observer": "Agnes Trekker",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/375985722",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/375985722/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/21.webp",
+    "observer": "Agnes Trekker",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/375985761",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/375985761/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/22.webp",
+    "observer": "Todd Huang",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/597126676",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/597126676/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/23.webp",
+    "observer": "Barbara B",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/251676647",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/251676647/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/24.webp",
+    "observer": "Barbara B",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/251676659",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/251676659/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/25.webp",
+    "observer": "Barbara B",
+    "license": "cc0",
+    "page": "https://www.inaturalist.org/photos/251676654",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/251676654/large.jpg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/26.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/362266693",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/362266693/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/27.webp",
+    "observer": "Samuel Frankel",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/362266331",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/362266331/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/gymnopilus_dilepis/28.webp",
+    "observer": "Beau Meister",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/658347978",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/658347978/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   }
+  ]
+ },
+ "lookalikes": {
+  "Galerina marginata": [
+   {
+    "file": "psychoactive/galerina_marginata/00.webp",
+    "observer": "Dan Molter (shroomydan) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2008-11-04_Galerina_marginata_(Batsch)_K%C3%BChner_27991.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/2008-11-04_Galerina_marginata_%28Batsch%29_K%C3%BChner_27991.jpg/960px-2008-11-04_Galerina_marginata_%28Batsch%29_K%C3%BChner_27991.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/01.webp",
+    "observer": "Dan Molter (shroomydan) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2008-11-04_Galerina_marginata_(Batsch)_K%C3%BChner_27992.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/2008-11-04_Galerina_marginata_%28Batsch%29_K%C3%BChner_27992.jpg/960px-2008-11-04_Galerina_marginata_%28Batsch%29_K%C3%BChner_27992.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/02.webp",
+    "observer": "Dan Molter (shroomydan) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:2011-10-30_Galerina_marginata_(Batsch)_K%C3%BChner_178829.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/2011-10-30_Galerina_marginata_%28Batsch%29_K%C3%BChner_178829.jpg/960px-2011-10-30_Galerina_marginata_%28Batsch%29_K%C3%BChner_178829.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/03.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20201127Galerina_marginata1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/20201127Galerina_marginata1.jpg/960px-20201127Galerina_marginata1.jpg",
+    "stage": "gills",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/04.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20201127Galerina_marginata2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/20201127Galerina_marginata2.jpg/960px-20201127Galerina_marginata2.jpg",
+    "stage": "gills",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/05.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20201127Galerina_marginata3.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/20201127Galerina_marginata3.jpg/960px-20201127Galerina_marginata3.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/06.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20201210Galerina_marginata1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/20201210Galerina_marginata1.jpg/960px-20201210Galerina_marginata1.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/07.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20201210Galerina_marginata2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/20201210Galerina_marginata2.jpg/960px-20201210Galerina_marginata2.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/08.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20201210Galerina_marginata3.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/20201210Galerina_marginata3.jpg/960px-20201210Galerina_marginata3.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/09.webp",
+    "observer": "Paul van de Velde",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:2_Galerina_marginata.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/2_Galerina_marginata.jpg/960px-2_Galerina_marginata.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/10.webp",
+    "observer": "Jason Hollinger",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Deadly_Galerina_(2061857977).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Deadly_Galerina_%282061857977%29.jpg/960px-Deadly_Galerina_%282061857977%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/11.webp",
+    "observer": "Jason Hollinger",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Deadly_Galerina_(4501855396).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Deadly_Galerina_%284501855396%29.jpg/960px-Deadly_Galerina_%284501855396%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/12.webp",
+    "observer": "Ryan Hodnett",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Funeral_Bell_(Galerina_marginata)_-_Gatineau_Park_01.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Funeral_Bell_%28Galerina_marginata%29_-_Gatineau_Park_01.jpg/960px-Funeral_Bell_%28Galerina_marginata%29_-_Gatineau_Park_01.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/13.webp",
+    "observer": "Ryan Hodnett",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Funeral_Bell_(Galerina_marginata)_-_Gatineau_Park_02.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Funeral_Bell_%28Galerina_marginata%29_-_Gatineau_Park_02.jpg/960px-Funeral_Bell_%28Galerina_marginata%29_-_Gatineau_Park_02.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/14.webp",
+    "observer": "Ryan Hodnett",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Funeral_Bell_(Galerina_marginata)_-_Gatineau_Park_03.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Funeral_Bell_%28Galerina_marginata%29_-_Gatineau_Park_03.jpg/960px-Funeral_Bell_%28Galerina_marginata%29_-_Gatineau_Park_03.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/15.webp",
+    "observer": "Ryan Hodnett",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Funeral_Bell_(Galerina_marginata)_-_Gatineau_Park_04.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Funeral_Bell_%28Galerina_marginata%29_-_Gatineau_Park_04.jpg/960px-Funeral_Bell_%28Galerina_marginata%29_-_Gatineau_Park_04.jpg",
+    "stage": "gills",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/16.webp",
+    "observer": "Dan Molter (shroomydan) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerina_autumnalis_47575.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Galerina_autumnalis_47575.jpg/960px-Galerina_autumnalis_47575.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/17.webp",
+    "observer": "Dan Molter (shroomydan)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerina_autumnalis_61363.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Galerina_autumnalis_61363.jpg/960px-Galerina_autumnalis_61363.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/18.webp",
+    "observer": "Claude PAGE",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_(2005-09-28).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Galerina_marginata_%282005-09-28%29.jpg/960px-Galerina_marginata_%282005-09-28%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/19.webp",
+    "observer": "USFWS - Pacific Region",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_(23766255521).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Galerina_marginata_%2823766255521%29.jpg/960px-Galerina_marginata_%2823766255521%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/20.webp",
+    "observer": "Dick Culbert from Gibsons, B.C., Canada",
+    "license": "cc-by",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_(31845512164).jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/68/Galerina_marginata_%2831845512164%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/21.webp",
+    "observer": "jacilluch",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_(6427147267).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Galerina_marginata_%286427147267%29.jpg/960px-Galerina_marginata_%286427147267%29.jpg",
+    "stage": "young",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/22.webp",
+    "observer": "Dr. Hans-Günter Wagner",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_(%3F)_(48992862057).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Galerina_marginata_%28%3F%29_%2848992862057%29.jpg/960px-Galerina_marginata_%28%3F%29_%2848992862057%29.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/galerina_marginata/23.webp",
+    "observer": "walt sturgeon (Mycowalt) (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_(Batsch)_K%C3%BChner_274501.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Galerina_marginata_%28Batsch%29_K%C3%BChner_274501.jpg/960px-Galerina_marginata_%28Batsch%29_K%C3%BChner_274501.jpg",
+    "stage": "gills",
+    "source": "commons"
+   }
+  ],
+  "Conocybe rugosa": [
+   {
+    "file": "psychoactive/conocybe_rugosa/00.webp",
+    "observer": "Rhododendrites",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_conecap_(46789).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Common_conecap_%2846789%29.jpg/960px-Common_conecap_%2846789%29.jpg",
+    "stage": "young",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/conocybe_rugosa/01.webp",
+    "observer": "billyd (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Conocybe_rugosa_(Peck)_Watling_944497.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Conocybe_rugosa_%28Peck%29_Watling_944497.jpg/960px-Conocybe_rugosa_%28Peck%29_Watling_944497.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/conocybe_rugosa/02.webp",
+    "observer": "Lord Mayonnaise (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Conocybe_rugosa_141275.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Conocybe_rugosa_141275.jpg/960px-Conocybe_rugosa_141275.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/conocybe_rugosa/03.webp",
+    "observer": "Lord Mayonnaise (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Conocybe_rugosa_141276.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Conocybe_rugosa_141276.jpg/960px-Conocybe_rugosa_141276.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/conocybe_rugosa/04.webp",
+    "observer": "Lord Mayonnaise (Mushroom Observer)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Conocybe_rugosa_141277.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Conocybe_rugosa_141277.jpg/960px-Conocybe_rugosa_141277.jpg",
+    "stage": "gills",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/conocybe_rugosa/05.webp",
+    "observer": "Michael (inski)",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:Pholiotina_rugosa_62373.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Pholiotina_rugosa_62373.jpg/960px-Pholiotina_rugosa_62373.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/conocybe_rugosa/06.webp",
+    "observer": "Ranko",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:RNK_0819_little_brown_msh.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/RNK_0819_little_brown_msh.jpg/960px-RNK_0819_little_brown_msh.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/conocybe_rugosa/07.webp",
+    "observer": "Ranko",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:RNK_0821_little_brown_msh.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/RNK_0821_little_brown_msh.jpg/960px-RNK_0821_little_brown_msh.jpg",
+    "stage": "field",
+    "source": "commons"
+   }
+  ],
+  "Pholiotina rugosa": [
+   {
+    "file": "psychoactive/pholiotina_rugosa/00.webp",
+    "observer": "Mandy Hackney",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/620976799",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/620976799/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/01.webp",
+    "observer": "Mandy Hackney",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/620976828",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/620976828/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/02.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/175458666",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/175458666/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/03.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/175458682",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/175458682/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/04.webp",
+    "observer": "Joey Santore",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/175458699",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/175458699/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/05.webp",
+    "observer": "Luke Smithson",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/61770660",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/61770660/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/06.webp",
+    "observer": "Luke Smithson",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/61770661",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/61770661/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/07.webp",
+    "observer": "Luke Smithson",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/61770664",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/61770664/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/08.webp",
+    "observer": "Tim Sage",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/12435272",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/12435272/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/09.webp",
+    "observer": "Tim Sage",
+    "license": "cc-by-sa",
+    "page": "https://www.inaturalist.org/photos/12435274",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/12435274/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/10.webp",
+    "observer": "Nina Filippova",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/89928666",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/89928666/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/11.webp",
+    "observer": "Nina Filippova",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/89928674",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/89928674/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/12.webp",
+    "observer": "Annie Weissman",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/166858113",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/166858113/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/13.webp",
+    "observer": "Annie Weissman",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/166858146",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/166858146/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/14.webp",
+    "observer": "Annie Weissman",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/178953784",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/178953784/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/15.webp",
+    "observer": "Annie Weissman",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/178953787",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/178953787/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/16.webp",
+    "observer": "Annie Weissman",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/178953796",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/178953796/large.jpg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/17.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/5667556",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/5667556/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/18.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/5667557",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/5667557/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/19.webp",
+    "observer": "Alan Rockefeller",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/5667558",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/5667558/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/20.webp",
+    "observer": "Mark Richman",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/64282354",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/64282354/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/21.webp",
+    "observer": "Mark Richman",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/64282398",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/64282398/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/22.webp",
+    "observer": "Mark Richman",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/64282461",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/64282461/large.jpeg",
+    "stage": "gills",
+    "source": "inaturalist"
+   },
+   {
+    "file": "psychoactive/pholiotina_rugosa/23.webp",
+    "observer": "Kevin Popowich",
+    "license": "cc-by",
+    "page": "https://www.inaturalist.org/photos/380154423",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/380154423/large.jpeg",
+    "stage": "field",
+    "source": "inaturalist"
+   }
+  ],
+  "Datura stramonium": [
+   {
+    "file": "psychoactive/datura_stramonium/00.webp",
+    "observer": "Corin Royal Drummond",
+    "license": "cc-by-sa",
+    "page": "https://commons.wikimedia.org/wiki/File:11726151_c2bdddb328_Datura_seeds.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/11726151_c2bdddb328_Datura_seeds.jpg/960px-11726151_c2bdddb328_Datura_seeds.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/01.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20111006Datura_stramonium5.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/20111006Datura_stramonium5.jpg/960px-20111006Datura_stramonium5.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/02.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20111006Datura_stramonium_im_Karottenfeld_Hockenheim1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/20111006Datura_stramonium_im_Karottenfeld_Hockenheim1.jpg/960px-20111006Datura_stramonium_im_Karottenfeld_Hockenheim1.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/03.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20111006Datura_stramonium_im_Karottenfeld_Hockenheim2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/20111006Datura_stramonium_im_Karottenfeld_Hockenheim2.jpg/960px-20111006Datura_stramonium_im_Karottenfeld_Hockenheim2.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/04.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20120905Datura_stramonium2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/20120905Datura_stramonium2.jpg/960px-20120905Datura_stramonium2.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/05.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20120906Datura_stramonium1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/20120906Datura_stramonium1.jpg/960px-20120906Datura_stramonium1.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/06.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20120908Datura_stramonium2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/20120908Datura_stramonium2.jpg/960px-20120908Datura_stramonium2.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/07.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20120919Datura_stramonium3.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/20120919Datura_stramonium3.jpg/960px-20120919Datura_stramonium3.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/08.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20120919Datura_stramonium4.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/20120919Datura_stramonium4.jpg/960px-20120919Datura_stramonium4.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/09.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20120919Datura_stramonium5.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/20120919Datura_stramonium5.jpg/960px-20120919Datura_stramonium5.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/10.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20121003Datura_stramonium.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/20121003Datura_stramonium.jpg/960px-20121003Datura_stramonium.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/11.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20121007Datura_stramonium2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/20121007Datura_stramonium2.jpg/960px-20121007Datura_stramonium2.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/12.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20121007Datura_stramonium5.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/20121007Datura_stramonium5.jpg/960px-20121007Datura_stramonium5.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/13.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20121123Datura_stramonium1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/20121123Datura_stramonium1.jpg/960px-20121123Datura_stramonium1.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/14.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20121123Datura_stramonium2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/20121123Datura_stramonium2.jpg/960px-20121123Datura_stramonium2.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/15.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20121201Datura_stramonium1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/20121201Datura_stramonium1.jpg/960px-20121201Datura_stramonium1.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/16.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20121201Datura_stramonium2.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/20121201Datura_stramonium2.jpg/960px-20121201Datura_stramonium2.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/17.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20121201Datura_stramonium3.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/20121201Datura_stramonium3.jpg/960px-20121201Datura_stramonium3.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/18.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20130802Datura_stramonium.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/20130802Datura_stramonium.jpg/960px-20130802Datura_stramonium.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/19.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20130910Datura_stramonium.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/20130910Datura_stramonium.jpg/960px-20130910Datura_stramonium.jpg",
+    "stage": "habitat",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/20.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20130921Datura_stramonium.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20130921Datura_stramonium.jpg/960px-20130921Datura_stramonium.jpg",
+    "stage": "field",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/21.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20131017Datura_stramonium.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/20131017Datura_stramonium.jpg/960px-20131017Datura_stramonium.jpg",
+    "stage": "flower",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/22.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20131107Datura_stramonium.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/20131107Datura_stramonium.jpg/960px-20131107Datura_stramonium.jpg",
+    "stage": "fruit",
+    "source": "commons"
+   },
+   {
+    "file": "psychoactive/datura_stramonium/23.webp",
+    "observer": "AnRo0002",
+    "license": "cc0",
+    "page": "https://commons.wikimedia.org/wiki/File:20131209Stechapfel_Reilingen1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/20131209Stechapfel_Reilingen1.jpg/960px-20131209Stechapfel_Reilingen1.jpg",
+    "stage": "field",
+    "source": "commons"
+   }
+  ]
+ }
+}
