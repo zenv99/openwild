@@ -32,7 +32,8 @@ class OnlineCheck(private val app: Context, private val tokenProvider: () -> Str
     /** Uploads the photos; returns the scan id. Throws on failure or after [OnlineBudget.DEEP_UPLOAD_MS]. */
     suspend fun upload(regionId: String, photos: List<Photo>, offlineTop: String, progress: (Int, Int) -> Unit): String {
         val unlockToken = tokenProvider() ?: throw OnlineException(OnlineFailure.PAYMENT_REQUIRED, "Unlock required")
-        val pairs = photos.map { it.bitmap to it.part.name.lowercase() }
+        val pairs = org.openwild.app.core.OnlineConfirm.pickForUpload(photos, 6) { it.part.name }
+            .map { it.bitmap to it.part.name.lowercase() }
         val shareNow = share
         return blockingOnline(OnlineBudget.DEEP_UPLOAD_MS) { abort ->
             PhotoInbox.sendScan(regionId, pairs, offlineTop, shareNow, abort, unlockToken, progress)

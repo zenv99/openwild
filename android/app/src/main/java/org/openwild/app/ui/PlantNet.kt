@@ -94,7 +94,8 @@ class PlantNet(private val app: Context, private val tokenProvider: () -> String
         if (photos.isEmpty()) throw OnlineException(OnlineFailure.NOT_RECOGNIZED)
         // Encode before the clock starts for the network part; at most 5 photos, 1280 px, JPEG.
         val parts = withContext(Dispatchers.Default) {
-            photos.take(5).map { jpeg(it.bitmap) to PlantNetRequest.organ(it.part.name) }
+            org.openwild.app.core.OnlineConfirm.pickForUpload(photos, 5) { it.part.name }
+                .map { jpeg(it.bitmap) to PlantNetRequest.organ(it.part.name) }
         }
         return blockingOnline(OnlineBudget.PLANTNET_TOTAL_MS) { abort -> post(parts, abort) }
     }

@@ -240,6 +240,7 @@ fun OnlineIdCard(state: UiState, vm: AppViewModel) {
                     Text(stringResource(R.string.plantnet_fungi_note), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                AngleGuide(state.photos, fungi || sp.isFungus.getOrNull(res.result.top) == true, vm)
                 Button(
                     onClick = { if (!oid.deep.optedIn) asking = true else go() },
                     enabled = state.photos.isNotEmpty(),
@@ -266,7 +267,39 @@ fun OnlineIdCard(state: UiState, vm: AppViewModel) {
                         OnlineConsensus.Pick(sp.scientificNames[it.index], sp.commonNames[it.index], it.prob)
                     }
                     val outcome = remember(s, res) { OnlineId.merge(device, s) }
-                    ConsensusBlock(outcome)
+                    // Strict confirmation tiers: every check, the scores, the angles, and the side-by-side check.
+                    val confirmKey = s.plantNetAnswer to s.deepAnswer
+                    var verdict by remember(confirmKey) { mutableStateOf<org.openwild.app.core.OnlineConfirm.Verdict?>(null) }
+                    var sporePrint by remember(confirmKey) { mutableStateOf(org.openwild.app.core.OnlineConfirm.FeatureAnswer.UNCHECKED) }
+                    var keyFeatures by remember(confirmKey) { mutableStateOf(org.openwild.app.core.OnlineConfirm.FeatureAnswer.UNCHECKED) }
+                    var verifying by remember { mutableStateOf(false) }
+                    val confirmAnswers = mapOf(
+                        org.openwild.app.core.OnlineConfirm.Source.PLANTNET to org.openwild.app.core.OnlineConfirm.Answer(
+                            org.openwild.app.core.OnlineConfirm.Source.PLANTNET,
+                            s.plantNetAnswer?.hits?.map { it.scientific to it.score }.orEmpty(),
+                        ),
+                        org.openwild.app.core.OnlineConfirm.Source.DEEP to org.openwild.app.core.OnlineConfirm.Answer(
+                            org.openwild.app.core.OnlineConfirm.Source.DEEP,
+                            s.deepAnswer.map { it.scientific to it.score },
+                        ),
+                        org.openwild.app.core.OnlineConfirm.Source.OFFLINE to org.openwild.app.core.OnlineConfirm.Answer(
+                            org.openwild.app.core.OnlineConfirm.Source.OFFLINE,
+                            device.map { it.scientific to it.score },
+                        ),
+                    )
+                    val isFungus = fungi || res.candidates.firstOrNull()?.let { sp.isFungus.getOrNull(it.index) } == true
+                    val confirm = org.openwild.app.core.OnlineConfirm.evaluate(
+                        org.openwild.app.core.OnlineConfirm.Input(
+                            fungus = isFungus,
+                            plantNet = confirmAnswers.getValue(org.openwild.app.core.OnlineConfirm.Source.PLANTNET),
+                            deep = confirmAnswers.getValue(org.openwild.app.core.OnlineConfirm.Source.DEEP),
+                            offline = confirmAnswers.getValue(org.openwild.app.core.OnlineConfirm.Source.OFFLINE),
+                            angles = anglesTaken(state.photos),
+                            verdict = verdict,
+                            sporePrint = sporePrint,
+                            keyFeatures = keyFeatures,
+                        ),
+                    )
                     var compare by remember { mutableStateOf<OnlineSuggestion?>(null) }
                     val suggestions = outcome.ranked.map { row ->
                         val key = OnlineConsensus.key(row.scientific)
@@ -282,6 +315,26 @@ fun OnlineIdCard(state: UiState, vm: AppViewModel) {
                             exampleCredit = hit?.imageCredit ?: dc?.exampleCredit,
                             exampleIsGarden = hit == null && dc?.exampleIsGarden == true,
                         )
+                    }
+                    val confirmSuggestion = confirm.species?.let { name ->
+                        val key = org.openwild.app.core.OnlineConsensus.key(name)
+                        suggestions.firstOrNull { org.openwild.app.core.OnlineConsensus.key(it.scientific) == key }
+                            ?: OnlineSuggestion(name, null, 0.0, pack.indexOfScientificName(name))
+                    }
+                    ConfirmTierBlock(
+                        confirm,
+                        confirmAnswers,
+                        confirmSuggestion?.common?.takeIf { it.isNotBlank() }
+                            ?: confirmSuggestion?.packIndex?.let { sp.commonNames[it] }?.takeIf { it.isNotBlank() },
+                    ) { verifying = true }
+                    if (isFungus) {
+                        FungusFeatureChecklist(sporePrint, keyFeatures, { sporePrint = it }, { keyFeatures = it })
+                    }
+                    if (!s.running && confirm.tier != org.openwild.app.core.OnlineConfirm.Tier.CONFIRMED) {
+                        AngleGuide(state.photos, isFungus, vm)
+                    }
+                    if (verifying && confirmSuggestion != null) {
+                        VerifyMatchDialog(confirmSuggestion, state.photos, vm, onVerdict = { verdict = it }) { verifying = false }
                     }
                     UserPhotoPager(state.photos)
                     OnlineSuggestionList(suggestions, vm, state.photos) { compare = it }
@@ -413,7 +466,7 @@ private fun ConsensusBlock(o: OnlineConsensus.Outcome) {
                         Text(row.common ?: row.scientific, style = MaterialTheme.typography.labelLarge)
                         if (row.common != null) Text(row.scientific, style = MaterialTheme.typography.labelSmall, fontStyle = FontStyle.Italic)
                         row.bySource.forEach { (src, score) ->
-                            Text("${sourceName(src)} ${(score * 100).roundToInt()}%", style = MaterialTheme.typography.labelSmall,
+                            Text("${sourceName(src)} ${org.openwild.app.core.OnlineConfirm.displayPercent(score)}%", style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
