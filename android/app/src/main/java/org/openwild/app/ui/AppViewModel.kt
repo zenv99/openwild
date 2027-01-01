@@ -78,6 +78,9 @@ sealed interface Screen {
     data object Credits : Screen
     data object Explore : Screen
     data object About : Screen
+    /** "Psychoactive plants & fungi" collection, built from the pack flags. */
+    data object Psychoactive : Screen
+    data class PsychoactiveDetail(val index: Int) : Screen
 }
 
 /** Bottom-navigation destinations. */
@@ -317,7 +320,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setExploreQuery(q: String) = _state.update { it.copy(exploreQuery = q) }
     fun setExploreFilter(f: RegionPack.ExploreFilter) = _state.update { it.copy(exploreFilter = f) }
 
-    private fun replaceTop(s: Screen) = _state.update { it.copy(stack = it.stack.dropLast(1) + s) }
+    internal fun replaceTop(s: Screen) = _state.update { it.copy(stack = it.stack.dropLast(1) + s) }
 
     fun acceptDisclaimer() {
         prefs.edit().putBoolean("disclaimer", true).apply()

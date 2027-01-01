@@ -391,6 +391,25 @@ class RegionPack(file: File) : Closeable {
 
     fun photoCount(i: Int): Int = stageCounts[i]?.values?.sum() ?: 0
 
+    /** Species in the "Psychoactive plants & fungi" collection, read from this pack's content flags. */
+    fun psychoactiveCollection(): List<org.openwild.app.core.PsychoactiveCollection.Entry> {
+        val flags = safety
+        val entries = species.ids.indices.map { i ->
+            val c = content(i)
+            org.openwild.app.core.PsychoactiveCollection.Entry(
+                index = i,
+                psychoactive = flags[i]?.psychoactive == true || c?.psychoactive == true,
+                edibility = c?.edibility ?: flags[i]?.edibility ?: "unknown",
+                level = c?.level ?: "species",
+                fungus = species.isFungus[i],
+                photoCount = photoCount(i),
+                obsCount = species.obsCounts[i],
+            )
+        }
+        return org.openwild.app.core.PsychoactiveCollection.members(entries)
+    }
+
+
     /** Fewer than 3 photos in total: shown with a "Photos wanted" badge. */
     fun photosWanted(i: Int): Boolean = photoCount(i) < WANTED_MIN
 

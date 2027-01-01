@@ -676,4 +676,24 @@
     <string name="photo_zoom_reset">Reset 1×</string>
     <string name="photo_compare_reference">Reference</string>
     <string name="photo_compare_yours">Your photo</string>
+
+    <!-- Psychoactive plants & fungi collection -->
+    <string name="psycho_collection_kicker">Collection</string>
+    <string name="psycho_collection_title">Psychoactive plants &amp; fungi</string>
+    <string name="psycho_collection_sub">Study and compare the species in %1$s, with photos, identification features and lookalikes.</string>
+    <string name="psycho_collection_counts">%1$d species · %2$d photos</string>
+    <string name="psycho_collection_open">Open</string>
+    <string name="psycho_collection_empty">No psychoactive species are listed in this region pack.</string>
+    <string name="psycho_identification">Identification</string>
+    <string name="psycho_no_identification">No identification notes in this pack yet.</string>
+    <string name="psycho_habitat">Habitat</string>
+    <string name="psycho_note">Note</string>
+    <string name="psycho_no_lookalikes">No lookalikes are listed for this species in this pack.</string>
+    <string name="psycho_not_in_pack">Not in this pack</string>
+    <string name="psycho_in_collection">In this collection</string>
+    <string name="psycho_previous">Previous</string>
+    <string name="psycho_next">Next</string>
+    <string name="psycho_position">%1$d of %2$d</string>
+    <string name="psycho_full_page">Open full species page</string>
+    <string name="psycho_photo_n">Photo %1$d</string>
 </resources>

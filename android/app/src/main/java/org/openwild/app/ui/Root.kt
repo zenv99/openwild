@@ -58,6 +58,8 @@ import org.openwild.app.ui.screens.CreditsScreen
 import org.openwild.app.ui.screens.ExploreScreen
 import org.openwild.app.ui.screens.HomeScreen
 import org.openwild.app.ui.screens.PacksScreen
+import org.openwild.app.ui.screens.PsychoactiveCollectionScreen
+import org.openwild.app.ui.screens.PsychoactiveDetailScreen
 import org.openwild.app.ui.screens.ResultsScreen
 import org.openwild.app.ui.screens.SpeciesScreen
 import org.openwild.app.ui.screens.SurvivalScreen
@@ -139,6 +141,8 @@ private fun MainContent(state: UiState, vm: AppViewModel, snackbar: SnackbarHost
         Screen.Credits -> stringResource(R.string.credits)
         Screen.Explore -> stringResource(R.string.explore)
         Screen.About -> stringResource(R.string.nav_about)
+        Screen.Psychoactive -> stringResource(R.string.psycho_collection_title)
+        is Screen.PsychoactiveDetail -> vm.pack?.species?.scientificNames?.getOrNull(screen.index) ?: ""
     }
 
     Scaffold(
@@ -148,7 +152,7 @@ private fun MainContent(state: UiState, vm: AppViewModel, snackbar: SnackbarHost
                     title = {
                         Text(
                             title,
-                            fontStyle = if (screen is Screen.Species) FontStyle.Italic else FontStyle.Normal,
+                            fontStyle = if (screen is Screen.Species || screen is Screen.PsychoactiveDetail) FontStyle.Italic else FontStyle.Normal,
                             maxLines = 1,
                         )
                     },
@@ -206,6 +210,8 @@ private fun MainContent(state: UiState, vm: AppViewModel, snackbar: SnackbarHost
                     Screen.Credits -> CreditsScreen(vm)
                     Screen.Explore -> ExploreScreen(state, vm)
                     Screen.About -> AboutScreen(state, vm)
+                    Screen.Psychoactive -> PsychoactiveCollectionScreen(vm)
+                    is Screen.PsychoactiveDetail -> PsychoactiveDetailScreen(s.index, state, vm)
                 }
             }
         }

@@ -129,6 +129,9 @@ fun ExploreScreen(state: UiState, vm: AppViewModel) {
             )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
+            PsychoactiveCollectionCard(pack, vm)
+        }
+        item(span = { GridItemSpan(maxLineSpan) }) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(filters) { (f, label) ->
                     val icon = when (f) {
