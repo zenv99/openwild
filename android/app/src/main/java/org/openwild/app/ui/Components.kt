@@ -122,18 +122,18 @@ fun Pill(
 }
 
 /**
- * Safety badge for lists and photos. A reported food use is not a verdict that the plant is safe to eat,
- * and mushrooms never get that badge. The on-photo word is "Food"; the spoken description stays the full phrase.
+ * Safety badge for lists and photos. A reported food use is not a verdict that the plant
+ * or mushroom is safe to eat. The on-photo word is "Food"; the spoken description stays the full phrase.
  */
 @Composable
-fun DangerBadge(flags: RegionPack.SafetyFlags?, fungus: Boolean = false) {
+fun DangerBadge(flags: RegionPack.SafetyFlags?) {
     when {
         flags == null -> Unit
         flags.isDeadly -> Pill(stringResource(R.string.badge_deadly), Color.White, Danger)
         flags.psychoactive -> Pill(stringResource(R.string.badge_psychoactive), Psychedelic, PsychedelicBg)
         flags.toxicity == "serious" -> Pill(stringResource(R.string.badge_toxic), Danger, DangerBg)
         flags.toxicity == "mild" -> Pill(stringResource(R.string.badge_caution), Caution, CautionBg)
-        !fungus && flags.edibility.startsWith("edible") -> Pill(
+        flags.edibility.startsWith("edible") -> Pill(
             stringResource(R.string.badge_food_reported),
             Safe,
             SafeBg,
@@ -214,11 +214,9 @@ fun Field(label: String, value: String?) {
 @Composable
 fun noticeText(n: Notice): String = stringResource(
     when (n) {
-        Notice.NOT_CONFIDENT_EATING -> R.string.notice_not_confident_eating
         Notice.NOT_CONFIDENT_DO_NOT_EAT -> R.string.notice_not_confident
         Notice.NOT_IN_LIBRARY -> R.string.notice_not_in_library
         Notice.NO_SAFETY_DATA -> R.string.notice_no_safety_data
-        Notice.NEED_UNDERSIDE_PHOTO -> R.string.notice_need_underside
         Notice.MUSHROOM_POOR_SURVIVAL_FOOD -> R.string.notice_mushroom_survival
         Notice.LEGAL_WARNING -> R.string.legal_warning
         Notice.NOT_EXPERT_REVIEWED -> R.string.notice_not_reviewed

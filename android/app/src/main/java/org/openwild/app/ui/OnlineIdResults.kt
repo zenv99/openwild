@@ -190,7 +190,7 @@ private fun OnlineSuggestionRow(
             Text(common ?: s.scientific, style = MaterialTheme.typography.titleSmall)
             if (common != null) Text(s.scientific, fontStyle = FontStyle.Italic, style = MaterialTheme.typography.bodySmall)
             val idx = s.packIndex
-            if (idx != null && pack != null) DangerBadge(pack.safety[idx], fungus = pack.species.isFungus[idx])
+            if (idx != null && pack != null) DangerBadge(pack.safety[idx])
             else Text(stringResource(R.string.online_not_in_pack), style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             s.exampleCredit?.takeIf { it.isNotBlank() }?.let {
@@ -283,7 +283,7 @@ fun OnlineCompareDialog(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             suggestion.packIndex?.let { idx ->
-                pack?.let { DangerBadge(it.safety[idx], fungus = it.species.isFungus[idx]) }
+                pack?.let { DangerBadge(it.safety[idx]) }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -201,7 +201,7 @@ fun SpeciesTile(pack: RegionPack, i: Int, modifier: Modifier = Modifier, onClick
                 .align(Alignment.TopStart)
                 .padding(8.dp)
                 .wrapContentWidth(align = Alignment.Start, unbounded = false),
-        ) { DangerBadge(flags, fungus = pack.species.isFungus[i]) }
+        ) { DangerBadge(flags) }
         if (pack.photosWanted(i)) PhotosWantedBadge(Modifier.align(Alignment.TopEnd).padding(8.dp))
         // Cover borrowed from a relative, or an example on a genus/family warning: say so on the card.
         val borrowed = remember(key) { pack.photoCount(i) == 0 }
@@ -278,7 +278,7 @@ fun SpeciesPhotoHeader(pack: RegionPack, i: Int, name: String, onAdd: ((String?)
         val flags = pack.safety[i]
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (flags?.isDeadly == true || flags?.toxicity == "serious") {
-                DangerBadge(flags, fungus = pack.species.isFungus[i])
+                DangerBadge(flags)
             }
             NeedPhotoBox(Modifier.fillMaxWidth().height(220.dp), big = true, onClick = onAdd?.let { { it(null) } })
         }
@@ -313,7 +313,7 @@ fun SpeciesPhotoHeader(pack: RegionPack, i: Int, name: String, onAdd: ((String?)
             val flags = pack.safety[i]
             if (flags?.isDeadly == true || flags?.toxicity == "serious") {
                 Box(Modifier.align(Alignment.TopEnd).padding(10.dp)) {
-                    DangerBadge(flags, fungus = pack.species.isFungus[i])
+                    DangerBadge(flags)
                 }
             }
             ZoomHintBadge(

@@ -1,7 +1,7 @@
 # GROUP SAFETY RULES — NOT YET EXPERT REVIEWED.
 # Applied to any species in a pack that has NO species-level entry in content/curated/:
-# species entry > genus rule > family rule. Rules only ever WARN: they never unlock eating
-# information (SafetyPolicy shows "Treat as unsafe"). Keep warnings general and conservative.
+# species entry > genus rule > family rule. Rules only ever WARN
+# (SafetyPolicy shows "Treat as unsafe"). Keep warnings general and conservative.
 #
 # Fields: taxon, rank (genus|family), kingdom, toxicity (mild|serious|deadly), psychoactive (optional),
 #         warning (what the danger is), onset, what_to_do, source

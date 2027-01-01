@@ -210,7 +210,7 @@ fun ExploreScreen(state: UiState, vm: AppViewModel) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        DangerBadge(flags, fungus = pack.species.isFungus[i])
+                        DangerBadge(flags)
                         if (pack.photosWanted(i)) PhotosWantedBadge()
                     }
                 }

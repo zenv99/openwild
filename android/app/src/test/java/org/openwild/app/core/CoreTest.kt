@@ -85,39 +85,49 @@ class SafetyPolicyTest {
 
     @Test
     fun highTierPlantShowsEverything() {
-        val v = SafetyPolicy.visibility(Tier.HIGH, edible, isFungus = false, photoCount = 1, hasUndersidePhoto = false)
-        assertTrue(v.showBenefits && v.showFeeling && v.showHarms)
+        val v = SafetyPolicy.visibility(Tier.HIGH, edible, isFungus = false)
+        assertTrue(v.showHarms && v.showLookalikes)
         assertTrue(v.notices.isEmpty())
     }
 
     @Test
-    fun mediumTierHidesEatingInfo() {
-        val v = SafetyPolicy.visibility(Tier.MEDIUM, edible, false, 3, false)
-        assertFalse(v.showBenefits || v.showFeeling)
-        assertTrue(v.showHarms)
-        assertTrue(Notice.NOT_CONFIDENT_EATING in v.notices)
+    fun mediumTierKeepsExistingHarmInformation() {
+        val v = SafetyPolicy.visibility(Tier.MEDIUM, edible, false)
+        assertTrue(v.showHarms && v.showLookalikes)
+        assertTrue(v.notices.isEmpty())
     }
 
     @Test
-    fun fungusNeedsUndersideAndTwoPhotos() {
-        val one = SafetyPolicy.visibility(Tier.HIGH, edible, true, 1, true)
-        assertFalse(one.showBenefits)
-        assertTrue(Notice.NEED_UNDERSIDE_PHOTO in one.notices)
-        val ok = SafetyPolicy.visibility(Tier.HIGH, edible, true, 2, true)
-        assertTrue(ok.showBenefits)
-        assertTrue(Notice.MUSHROOM_POOR_SURVIVAL_FOOD in ok.notices)
+    fun everyFungusKeepsSurvivalFoodNotice() {
+        for (tier in Tier.entries) {
+            val v = SafetyPolicy.visibility(tier, edible, true)
+            assertTrue(Notice.MUSHROOM_POOR_SURVIVAL_FOOD in v.notices)
+        }
+        val plant = SafetyPolicy.visibility(Tier.LOW, edible, false)
+        assertFalse(Notice.MUSHROOM_POOR_SURVIVAL_FOOD in plant.notices)
+    }
+
+    @Test
+    fun browsingAndUnknownTierShowHarmsAndIdentificationNotice() {
+        val v = SafetyPolicy.visibility(Tier.LOW, edible, false)
+        assertTrue(v.showHarms && v.showLookalikes)
+        assertEquals(listOf(Notice.NOT_CONFIDENT_DO_NOT_EAT), v.notices)
+        for (fungus in listOf(false, true)) {
+            val unknown = SafetyPolicy.visibility(Tier.UNKNOWN, deadly, fungus)
+            assertTrue(unknown.showHarms)
+            assertTrue(Notice.NOT_IN_LIBRARY in unknown.notices)
+        }
     }
 
     @Test
     fun noContentMeansUnsafe() {
-        val v = SafetyPolicy.visibility(Tier.HIGH, null, false, 3, false)
-        assertFalse(v.showBenefits)
+        val v = SafetyPolicy.visibility(Tier.HIGH, null, false)
         assertTrue(Notice.NO_SAFETY_DATA in v.notices)
     }
 
     @Test
     fun psychoactiveAlwaysCarriesLegalWarning() {
-        val v = SafetyPolicy.visibility(Tier.LOW, psychoactive, true, 1, false)
+        val v = SafetyPolicy.visibility(Tier.LOW, psychoactive, true)
         assertTrue(Notice.LEGAL_WARNING in v.notices)
         assertTrue(Notice.NOT_EXPERT_REVIEWED in v.notices)
     }
@@ -200,10 +210,10 @@ class ProjectionAndGroupTest {
     }
 
     @Test
-    fun groupLevelWarningNeverUnlocksEating() {
+    fun groupLevelWarningRemainsVisible() {
         val genusOnly = SpeciesContent(edibility = "edible", toxicity = "mild", level = "genus", groupTaxon = "Russula")
-        val v = SafetyPolicy.visibility(Tier.HIGH, genusOnly, isFungus = false, photoCount = 3, hasUndersidePhoto = true)
-        assertFalse(v.showBenefits || v.showFeeling)
+        val v = SafetyPolicy.visibility(Tier.HIGH, genusOnly, isFungus = false)
+        assertTrue(v.showHarms)
         assertTrue(Notice.GROUP_LEVEL_ONLY in v.notices)
     }
 }

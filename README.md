@@ -29,7 +29,7 @@ Every build gets a new version number and a release (`v1.0.N`), checked automati
 - **Contribute privately.** Share a sighting (e.g. to iNaturalist) or report a wrong ID — only when you tap it. Nothing is ever sent automatically.
 - **"If eaten" for every species.** Benefits, harms (with symptom onset timing and what to do), and what it feels like — including clear legal warnings for psychoactive species.
 - **Survival mode.** Puts safe high-value plants, deadly species, and water/fire/shelter/medicinal uses first.
-- **Safety first, always.** Harms before benefits. Deadly lookalikes always shown. Full "If eaten" details only at High confidence. See [SAFETY.md](SAFETY.md).
+- **Safety first, always.** Harms before benefits. Deadly lookalikes always shown. Full "If eaten" details on every species page. See [SAFETY.md](SAFETY.md).
 
 ## Repository layout
 

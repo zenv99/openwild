@@ -73,7 +73,7 @@ import kotlin.math.roundToInt
  * photo with each candidate's photos by growth stage. Tap "This is it" when you find it, or search every
  * species in the region. The choice is saved on the phone; sending it is a separate, optional tap.
  *
- * Safety: choosing a plant here never unlocks eating details. Species pages opened from here stay LOW tier.
+ * Choosing a species here is not a confident photo ID. Species pages opened from here stay LOW tier.
  */
 @Composable
 fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
@@ -186,7 +186,7 @@ fun MatchBrowserScreen(start: Int, state: UiState, vm: AppViewModel) {
                             if (sp.commonNames[c.index] != null) {
                                 Text(sp.scientificNames[c.index], fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            DangerBadge(pack.safety[c.index], fungus = sp.isFungus[c.index])
+                            DangerBadge(pack.safety[c.index])
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
