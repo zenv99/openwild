@@ -4385,3 +4385,5 @@ gbif_key,scientific_name,kingdom,family,genus,common_name,common_names,gbif_coun
 ,Senegalia kostermansii,Plantae,Fabaceae,Senegalia,,,0,wcvp
 ,Senegalia verheijenii,Plantae,Fabaceae,Senegalia,,,0,wcvp
 ,Tectaria teijsmanniana,Plantae,Polypodiaceae,Tectaria,,,0,wcvp
+5242510,Psilocybe cubensis,Fungi,Hymenogastraceae,Psilocybe,Bluestain smoothcap,"{""eng"": ""Bluestain smoothcap"", ""ind"": ""Jamur letong""}",0,curated
+5459481,Psilocybe aerugineomaculans,Fungi,Hymenogastraceae,Psilocybe,,{},0,curated

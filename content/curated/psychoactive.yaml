@@ -8,21 +8,144 @@
   psychoactive: true
   if_eaten:
     harms:
-      toxic_parts: [whole mushroom]
+      toxic_parts:
+      - whole mushroom
       cooking_makes_safe: false
-      symptoms: "Nausea, vomiting, anxiety, panic, confusion, fast heartbeat."
-      onset: "Usually within 20–60 minutes; effects commonly last several hours."
-      severity: "Physical toxicity is low, but the main dangers are misidentification (deadly Galerina and Pholiotina look similar) and dangerous behaviour while affected."
-      what_to_do: "Stay with the person in a safe, calm place. Seek medical care for chest pain, seizures, severe agitation, or if a deadly lookalike could have been eaten."
+      symptoms: Nausea, vomiting, anxiety, panic, confusion, hallucinations, dilated pupils, fast heartbeat and raised blood pressure. Amatoxin poisoning from Galerina and similar species causes severe vomiting, diarrhoea and abdominal pain, sometimes followed by apparent recovery and then liver and kidney failure.
+      onset: Psilocybin symptoms usually begin within about 15 minutes to a few hours. Amatoxin symptoms are often delayed for 6–24 hours.
+      severity: Misidentification can lead to fatal amatoxin poisoning. Confusion and impaired coordination can also cause accidents.
+      what_to_do: Get emergency medical help immediately if the mushroom was unidentified or could contain amatoxins, even before symptoms begin. Also get urgent help for seizures, loss of consciousness, trouble breathing, chest pain, high fever, severe agitation, psychosis, delayed diarrhoea or vomiting, or if a child has eaten a mushroom.
     feeling:
-      effects: "Reported effects include altered perception and visual distortions, changes in mood and sense of time, and intense emotions. Effects are unpredictable."
-      risks: "Panic, paranoia, impaired judgement and coordination. In a survival situation this can be life-threatening (falls, getting lost, water)."
-  survival: {priority: avoid}
+      effects: Reported effects include altered perception, visual distortions, changes in mood and sense of time, and unpredictable emotions.
+      risks: Panic, paranoia, impaired judgement and coordination can lead to falls, getting lost or other accidents.
+  survival:
+    priority: avoid
   lookalikes:
-    - {name: Galerina marginata, danger: deadly}
-    - {name: Pholiotina rugosa, danger: deadly}
-  sources: ["Wikipedia: Psilocybe cubensis"]
-  review: {status: unreviewed}
+  - name: Galerina marginata
+    danger: deadly
+  - name: Pholiotina rugosa
+    danger: deadly
+  - name: Panaeolus cyanescens
+    danger: psychoactive
+  sources:
+  - 'Wikipedia: Psilocybe cubensis'
+  - 'Wikipedia: Galerina marginata'
+  - 'Wikipedia: Conocybe rugosa'
+  - 'Wikipedia: Panaeolus'
+  - 'Wikipedia: Panaeolus cyanescens'
+  - 'Merck Manual: Mushroom Poisoning — https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/mushroom-poisoning'
+  - 'New Scientist: In Frank Herbert’s Dune, fungi are hidden in plain sight — https://www.newscientist.com/article/2421914-in-frank-herberts-dune-fungi-are-hidden-in-plain-sight/'
+  - 'Tricycle: The Zen of ''Dune'' Sci-Fi Series — https://tricycle.org/article/zen-dune-sci-fi/'
+  review:
+    status: unreviewed
+- scientific_name: Psilocybe subaeruginascens
+  edibility: psychoactive
+  toxicity: mild
+  psychoactive: true
+  if_eaten:
+    harms:
+      toxic_parts:
+      - whole mushroom
+      cooking_makes_safe: false
+      symptoms: Nausea, vomiting, anxiety, panic, confusion, hallucinations, dilated pupils, fast heartbeat and raised blood pressure. Amatoxin poisoning from Galerina and similar species causes severe vomiting, diarrhoea and abdominal pain, sometimes followed by apparent recovery and then liver and kidney failure.
+      onset: Psilocybin symptoms usually begin within about 15 minutes to a few hours. Amatoxin symptoms are often delayed for 6–24 hours.
+      severity: Misidentification can lead to fatal amatoxin poisoning. Confusion and impaired coordination can also cause accidents.
+      what_to_do: Get emergency medical help immediately if the mushroom was unidentified or could contain amatoxins, even before symptoms begin. Also get urgent help for seizures, loss of consciousness, trouble breathing, chest pain, high fever, severe agitation, psychosis, delayed diarrhoea or vomiting, or if a child has eaten a mushroom.
+    feeling:
+      effects: Reported effects include altered perception, visual distortions, changes in mood and sense of time, and unpredictable emotions.
+      risks: Panic, paranoia, impaired judgement and coordination can lead to falls, getting lost or other accidents.
+  survival:
+    priority: avoid
+  lookalikes:
+  - name: Galerina marginata
+    danger: deadly
+  - name: Pholiotina rugosa
+    danger: deadly
+  - name: Panaeolus cyanescens
+    danger: psychoactive
+  sources:
+  - 'Wikipedia: Psilocybe subaeruginascens'
+  - 'Horak & Desjardin (2006), Agaricales of Indonesia 6: Psilocybe — http://www.sydowia.at/syd58-1/T3-Horak.htm'
+  - 'Wikipedia: Galerina marginata'
+  - 'Wikipedia: Conocybe rugosa'
+  - 'Wikipedia: Panaeolus'
+  - 'Wikipedia: Panaeolus cyanescens'
+  - 'Merck Manual: Mushroom Poisoning — https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/mushroom-poisoning'
+  - 'New Scientist: In Frank Herbert’s Dune, fungi are hidden in plain sight — https://www.newscientist.com/article/2421914-in-frank-herberts-dune-fungi-are-hidden-in-plain-sight/'
+  - 'Tricycle: The Zen of ''Dune'' Sci-Fi Series — https://tricycle.org/article/zen-dune-sci-fi/'
+  review:
+    status: unreviewed
+- scientific_name: Psilocybe aerugineomaculans
+  edibility: psychoactive
+  toxicity: mild
+  psychoactive: true
+  if_eaten:
+    harms:
+      toxic_parts:
+      - whole mushroom
+      cooking_makes_safe: false
+      symptoms: Nausea, vomiting, anxiety, panic, confusion, hallucinations, dilated pupils, fast heartbeat and raised blood pressure. Amatoxin poisoning from Galerina and similar species causes severe vomiting, diarrhoea and abdominal pain, sometimes followed by apparent recovery and then liver and kidney failure.
+      onset: Psilocybin symptoms usually begin within about 15 minutes to a few hours. Amatoxin symptoms are often delayed for 6–24 hours.
+      severity: Misidentification can lead to fatal amatoxin poisoning. Confusion and impaired coordination can also cause accidents.
+      what_to_do: Get emergency medical help immediately if the mushroom was unidentified or could contain amatoxins, even before symptoms begin. Also get urgent help for seizures, loss of consciousness, trouble breathing, chest pain, high fever, severe agitation, psychosis, delayed diarrhoea or vomiting, or if a child has eaten a mushroom.
+    feeling:
+      effects: Reported effects include altered perception, visual distortions, changes in mood and sense of time, and unpredictable emotions.
+      risks: Panic, paranoia, impaired judgement and coordination can lead to falls, getting lost or other accidents.
+  survival:
+    priority: avoid
+  lookalikes:
+  - name: Galerina marginata
+    danger: deadly
+  - name: Pholiotina rugosa
+    danger: deadly
+  - name: Panaeolus cyanescens
+    danger: psychoactive
+  sources:
+  - 'GBIF: Psilocybe aerugineomaculans — https://www.gbif.org/species/5459481'
+  - 'Horak & Desjardin (2006), Agaricales of Indonesia 6: Psilocybe — http://www.sydowia.at/syd58-1/T3-Horak.htm'
+  - 'Wikipedia: Galerina marginata'
+  - 'Wikipedia: Conocybe rugosa'
+  - 'Wikipedia: Panaeolus'
+  - 'Wikipedia: Panaeolus cyanescens'
+  - 'Merck Manual: Mushroom Poisoning — https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/mushroom-poisoning'
+  - 'New Scientist: In Frank Herbert’s Dune, fungi are hidden in plain sight — https://www.newscientist.com/article/2421914-in-frank-herberts-dune-fungi-are-hidden-in-plain-sight/'
+  - 'Tricycle: The Zen of ''Dune'' Sci-Fi Series — https://tricycle.org/article/zen-dune-sci-fi/'
+  review:
+    status: unreviewed
+- scientific_name: Panaeolus cyanescens
+  edibility: psychoactive
+  toxicity: mild
+  psychoactive: true
+  if_eaten:
+    harms:
+      toxic_parts:
+      - whole mushroom
+      cooking_makes_safe: false
+      symptoms: Nausea, vomiting, anxiety, panic, confusion, hallucinations, dilated pupils, fast heartbeat and raised blood pressure. Amatoxin poisoning from Galerina and similar species causes severe vomiting, diarrhoea and abdominal pain, sometimes followed by apparent recovery and then liver and kidney failure.
+      onset: Psilocybin symptoms usually begin within about 15 minutes to a few hours. Amatoxin symptoms are often delayed for 6–24 hours.
+      severity: Misidentification can lead to fatal amatoxin poisoning. Confusion and impaired coordination can also cause accidents.
+      what_to_do: Get emergency medical help immediately if the mushroom was unidentified or could contain amatoxins, even before symptoms begin. Also get urgent help for seizures, loss of consciousness, trouble breathing, chest pain, high fever, severe agitation, psychosis, delayed diarrhoea or vomiting, or if a child has eaten a mushroom.
+    feeling:
+      effects: Reported effects include altered perception, visual distortions, changes in mood and sense of time, and unpredictable emotions.
+      risks: Panic, paranoia, impaired judgement and coordination can lead to falls, getting lost or other accidents.
+  survival:
+    priority: avoid
+  lookalikes:
+  - name: Galerina marginata
+    danger: deadly
+  - name: Pholiotina rugosa
+    danger: deadly
+  sources:
+  - 'Wikipedia: Panaeolus cyanescens'
+  - 'Wikipedia: Galerina marginata'
+  - 'Wikipedia: Conocybe rugosa'
+  - 'Wikipedia: Panaeolus'
+  - 'Wikipedia: Panaeolus cyanescens'
+  - 'Merck Manual: Mushroom Poisoning — https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/mushroom-poisoning'
+  - 'New Scientist: In Frank Herbert’s Dune, fungi are hidden in plain sight — https://www.newscientist.com/article/2421914-in-frank-herberts-dune-fungi-are-hidden-in-plain-sight/'
+  - 'Tricycle: The Zen of ''Dune'' Sci-Fi Series — https://tricycle.org/article/zen-dune-sci-fi/'
+  review:
+    status: unreviewed
 
 - scientific_name: Amanita muscaria
   edibility: psychoactive
