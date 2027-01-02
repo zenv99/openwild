@@ -1,14 +1,14 @@
 {
- "photos_tested": 24671,
- "species_tested": 4372,
- "species_total": 4519,
+ "photos_tested": 44278,
+ "species_tested": 8260,
+ "species_total": 8921,
  "top_k": {
-  "top1": 0.372,
-  "top3": 0.4956,
-  "top5": 0.5505,
-  "top10": 0.6207
+  "top1": 0.3484,
+  "top3": 0.463,
+  "top5": 0.5141,
+  "top10": 0.5795
  },
- "median_rank": 4.0,
+ "median_rank": 5.0,
  "most_confused": [
   {
    "true": "Lepidium hyssopifolium",
@@ -23,6 +23,11 @@
   {
    "true": "Ranunculus oz",
    "shown_first": "Myosurus australis",
+   "times": 6
+  },
+  {
+   "true": "Linospadix monostachyos",
+   "shown_first": "Linospadix monostachyus",
    "times": 6
   },
   {
@@ -41,14 +46,14 @@
    "times": 6
   },
   {
-   "true": "Ammannia multiflora",
-   "shown_first": "Ammannia auriculata",
-   "times": 5
+   "true": "Linospadix monostachyus",
+   "shown_first": "Linospadix monostachyos",
+   "times": 6
   },
   {
-   "true": "Carpobrotus modestus",
-   "shown_first": "Carpobrotus rossii",
-   "times": 4
+   "true": "Clematis pickeringii",
+   "shown_first": "Clematis rhodocarpoides",
+   "times": 5
   },
   {
    "true": "Phytolacca octandra",
@@ -56,18 +61,8 @@
    "times": 4
   },
   {
-   "true": "Xanthorrhoea australis",
-   "shown_first": "Xanthorrhoea preissii",
-   "times": 4
-  },
-  {
-   "true": "Solanum diversiflorum",
-   "shown_first": "Solanum petrophilum",
-   "times": 4
-  },
-  {
-   "true": "Clematis pickeringii",
-   "shown_first": "Clematis rhodocarpoides",
+   "true": "Solanum horridum",
+   "shown_first": "Solanum perarmatum",
    "times": 4
   },
   {
@@ -76,23 +71,28 @@
    "times": 4
   },
   {
+   "true": "Cordyline fruticosa",
+   "shown_first": "Cordyline cannifolia",
+   "times": 4
+  },
+  {
+   "true": "Olearia erubescens",
+   "shown_first": "Olearia myrsinoides",
+   "times": 4
+  },
+  {
    "true": "Typhonium praetermissum",
    "shown_first": "Lazarum praetermissum",
    "times": 4
   },
   {
-   "true": "Lazarum praetermissum",
-   "shown_first": "Typhonium praetermissum",
+   "true": "Ammannia multiflora",
+   "shown_first": "Ammannia auriculata",
    "times": 4
   },
   {
    "true": "Clematis queenslandica",
    "shown_first": "Clematis pickeringii",
-   "times": 4
-  },
-  {
-   "true": "Cycas orientis",
-   "shown_first": "Cycas armstrongii",
    "times": 4
   },
   {
@@ -106,6 +106,11 @@
    "times": 4
   },
   {
+   "true": "Clematis rhodocarpoides",
+   "shown_first": "Clematis pickeringii",
+   "times": 4
+  },
+  {
    "true": "Banksia littoralis",
    "shown_first": "Banksia attenuata",
    "times": 4
@@ -116,8 +121,8 @@
    "times": 4
   },
   {
-   "true": "Billardiera scandens",
-   "shown_first": "Leichhardtia australis",
+   "true": "Cymbonotus lawsonianus",
+   "shown_first": "Cymbonotus preissianus",
    "times": 3
   },
   {
@@ -131,23 +136,8 @@
    "times": 3
   },
   {
-   "true": "Streptoglossa odora",
-   "shown_first": "Streptoglossa decurrens",
-   "times": 3
-  },
-  {
    "true": "Dendrocnide moroides",
    "shown_first": "Dendrocnide cordifolia",
-   "times": 3
-  },
-  {
-   "true": "Leucobryum aduncum",
-   "shown_first": "Sclerodontium pallidum",
-   "times": 3
-  },
-  {
-   "true": "Eremophila goodwinii",
-   "shown_first": "Eremophila gilesii",
    "times": 3
   },
   {
@@ -186,28 +176,38 @@
    "times": 3
   },
   {
-   "true": "Eustrephus latifolius",
-   "shown_first": "Geitonoplesium cymosum",
+   "true": "Lonicera periclymenum",
+   "shown_first": "Lonicera japonica",
    "times": 3
   },
   {
-   "true": "Urtica incisa",
-   "shown_first": "Laportea interrupta",
+   "true": "Caladenia moschata",
+   "shown_first": "Caladenia gracilis",
    "times": 3
   },
   {
-   "true": "Typha domingensis",
-   "shown_first": "Typha orientalis",
+   "true": "Olearia myrsinoides",
+   "shown_first": "Olearia erubescens",
    "times": 3
   },
   {
-   "true": "Heliotropium curassavicum",
-   "shown_first": "Euploca ovalifolia",
+   "true": "Pluteus atromarginatus",
+   "shown_first": "Pluteus cervinus",
    "times": 3
   },
   {
-   "true": "Cymbopogon bombycinus",
-   "shown_first": "Cymbopogon obtectus",
+   "true": "Petrophile multisecta",
+   "shown_first": "Petrophile striata",
+   "times": 3
+  },
+  {
+   "true": "Diuris laxiflora",
+   "shown_first": "Diuris corymbosa",
+   "times": 3
+  },
+  {
+   "true": "Aphelia gracilis",
+   "shown_first": "Aphelia pumilio",
    "times": 3
   }
  ],
@@ -223,6 +223,21 @@
    "top1": 0.0
   },
   {
+   "species": "Eucalyptus pulchella",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Hakea divaricata",
+   "photos": 10,
+   "top1": 0.0
+  },
+  {
+   "species": "Daucus glochidiatus",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Billardiera scandens",
    "photos": 9,
    "top1": 0.0
@@ -233,7 +248,22 @@
    "top1": 0.0
   },
   {
+   "species": "Bolboschoenus caldwellii",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Eucalyptus marginata",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Leptomeria drupacea",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Acacia binervia",
    "photos": 9,
    "top1": 0.0
   },
@@ -253,7 +283,42 @@
    "top1": 0.0
   },
   {
+   "species": "Notelaea venosa",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Anisopogon avenaceus",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Eucalyptus bosistoana",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Watsonia meriana",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Eucalyptus nitida",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Cryptocarya rigida",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Dianella caerulea",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Senecio quadridentatus",
    "photos": 9,
    "top1": 0.0
   },
@@ -264,6 +329,11 @@
   },
   {
    "species": "Setaria parviflora",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Xanthorrhoea australis",
    "photos": 9,
    "top1": 0.0
   },
@@ -283,7 +353,22 @@
    "top1": 0.0
   },
   {
+   "species": "Cordyline stricta",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Melaleuca radula",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
    "species": "Solanum diversiflorum",
+   "photos": 9,
+   "top1": 0.0
+  },
+  {
+   "species": "Eucalyptus pulverulenta",
    "photos": 9,
    "top1": 0.0
   },
@@ -293,122 +378,37 @@
    "top1": 0.0
   },
   {
-   "species": "Eucalyptus ovata",
+   "species": "Eucalyptus sieberi",
    "photos": 9,
    "top1": 0.0
   },
   {
-   "species": "Lepidium africanum",
+   "species": "Stylidium graminifolium",
    "photos": 9,
    "top1": 0.0
   },
   {
-   "species": "Capparis lasiantha",
+   "species": "Eucalyptus foecunda",
    "photos": 9,
    "top1": 0.0
   },
   {
-   "species": "Crotalaria montana",
+   "species": "Billardiera mutabilis",
    "photos": 9,
    "top1": 0.0
   },
   {
-   "species": "Mimusops elengi",
+   "species": "Machaerina rubiginosa",
    "photos": 9,
    "top1": 0.0
   },
   {
-   "species": "Eremophila longifolia",
+   "species": "Epilobium hirtigerum",
    "photos": 9,
    "top1": 0.0
   },
   {
-   "species": "Paspalum distichum",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Petalostigma quadriloculare",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Solanum aviculare",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Syzygium australe",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Paspalum scrobiculatum",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Pongamia pinnata",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Convolvulus arvensis",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Eragrostis pilosa",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Eucalyptus todtiana",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Melaleuca preissiana",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Cercis siliquastrum",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Eucalyptus tetrodonta",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Xanthosia tridentata",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Schinus areira",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Distimake dissectus",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Tribulus terrestris",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Sporobolus pyramidalis",
-   "photos": 9,
-   "top1": 0.0
-  },
-  {
-   "species": "Vitex glabrata",
+   "species": "Alloteropsis semialata",
    "photos": 9,
    "top1": 0.0
   }
